@@ -10,11 +10,29 @@ import { GlobalAudience } from '@/components/GlobalAudience';
 import { Dashboard } from '@/components/Dashboard';
 import { TournamentJoin } from '@/components/TournamentJoin';
 import { ConnectorPath } from '@/components/ConnectorPath';
+import { ScrollytellingProvider, useScrollytelling } from '@/context/ScrollytellingContext';
+import { AudioControls } from '@/components/AudioControls';
+import { IndustrySelector } from '@/components/IndustrySelector';
+import { StepOverlay } from '@/components/StepOverlay';
+import { dayradePitch } from '@/content/journeys/dayradePitch';
 import { Lock, Unlock, CheckCircle, Repeat } from 'lucide-react';
 
-export default function Home() {
+const COMPONENT_MAP: Record<string, React.ComponentType<any>> = {
+  source: SourceCluster,
+  ai: AIEngine,
+  film: FilmStrip,
+  viral: ViralClips,
+  platform: PlatformCluster,
+  engagement: AutoEngagement,
+  global: GlobalAudience,
+  dashboard: Dashboard,
+  join: TournamentJoin,
+};
+
+function HomeContent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const { journey, goToSection } = useScrollytelling();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,30 +41,29 @@ export default function Home() {
         const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = Math.max(0, Math.min(1, scrollTop / scrollHeight));
         setScrollProgress(progress);
+
+        // Update current section based on scroll position
+        const sectionEls = document.querySelectorAll('[data-section-id]');
+        const viewportCenter = window.innerHeight / 2;
+        
+        sectionEls.forEach((el, index) => {
+          const rect = el.getBoundingClientRect();
+          const sectionCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(sectionCenter - viewportCenter);
+          
+          if (distance < rect.height / 2) {
+            goToSection(index);
+          }
+        });
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [goToSection]);
 
-  // Component definition map to make rendering cleaner
-  const SECTIONS = [
-    { component: SourceCluster, id: "source" },
-    { component: AIEngine, id: "ai" },
-    { component: FilmStrip, id: "film" },
-    { component: ViralClips, id: "viral" },
-    { component: PlatformCluster, id: "platform" },
-    { component: AutoEngagement, id: "engagement" },
-    { component: GlobalAudience, id: "global" },
-    { component: Dashboard, id: "dashboard" },
-    { component: (props: any) => <SimpleNode {...props} title="Verification Locked" subtitle="Tournament Entry Required" icon={Lock} color="text-red-400" />, id: "locked" },
-    { component: (props: any) => <SimpleNode {...props} title="Access Granted" subtitle="Welcome to the Arena" icon={Unlock} color="text-green-400" />, id: "unlocked" },
-    { component: (props: any) => <SimpleNode {...props} title="Verified Creator" subtitle="Identity Confirmed" icon={CheckCircle} color="text-cyan-400" />, id: "verified" },
-    { component: TournamentJoin, id: "join" },
-    { component: (props: any) => <SimpleNode {...props} title="Continuous Loop" subtitle="The cycle never ends" icon={Repeat} color="text-white/60" />, id: "loop" },
-  ];
+  const sections = journey?.sections || [];
 
   return (
     <div className="min-h-screen bg-black relative overflow-hidden font-body selection:bg-cyan-500/30">
@@ -60,10 +77,16 @@ export default function Home() {
               linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
             `,
             backgroundSize: '48px 48px',
-            maskImage: 'radial-gradient(circle at center, black 40%, transparent 100%)' // Inverted mask logic via opacity
+            maskImage: 'radial-gradient(circle at center, black 40%, transparent 100%)'
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />
+      </div>
+
+      {/* Fixed Controls */}
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-4">
+        <IndustrySelector />
+        <AudioControls />
       </div>
 
       <div ref={containerRef} className="relative z-10">
@@ -75,9 +98,9 @@ export default function Home() {
           
           <div className="text-center mb-32 space-y-6 pt-20">
             <h1 className="text-4xl md:text-7xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50 tracking-tight">
-              SCROLLYTELLING
+              DAYRADE
               <span className="block text-xl md:text-2xl font-mono font-normal text-cyan-400 mt-4 tracking-widest uppercase">
-                Interactive Narrative Engine
+                Content Distribution Engine
               </span>
             </h1>
             <p className="text-white/40 max-w-lg mx-auto">
@@ -85,26 +108,67 @@ export default function Home() {
             </p>
           </div>
 
-          {SECTIONS.map((section, index) => {
-            const SectionComponent = section.component;
-            const isLast = index === SECTIONS.length - 1;
+          {sections.map((section, index) => {
+            const Component = COMPONENT_MAP[section.componentId];
+            const isLast = index === sections.length - 1;
             
-            // Calculate approximate progress range for this section
-            const startProgress = index / SECTIONS.length;
-            const endProgress = (index + 1) / SECTIONS.length;
+            const startProgress = index / sections.length;
+            const endProgress = (index + 1) / sections.length;
+
+            // Handle SimpleNode sections
+            if (!Component) {
+              let icon = Repeat;
+              let color = 'text-white/60';
+              
+              if (section.componentId === 'locked') {
+                icon = Lock;
+                color = 'text-red-400';
+              } else if (section.componentId === 'unlocked') {
+                icon = Unlock;
+                color = 'text-green-400';
+              } else if (section.componentId === 'verified') {
+                icon = CheckCircle;
+                color = 'text-cyan-400';
+              }
+
+              return (
+                <div key={section.id} className="relative" data-section-id={section.id}>
+                  <div id={`chapter-${index + 1}`}>
+                    <SimpleNode
+                      scrollProgress={scrollProgress}
+                      chapterProgress={startProgress}
+                      title={section.title}
+                      subtitle={section.shortSubtitle}
+                      icon={icon}
+                      color={color}
+                    />
+                  </div>
+                  
+                  {!isLast && (
+                    <div className="h-32 md:h-64 relative">
+                      <ConnectorPath 
+                        scrollProgress={scrollProgress} 
+                        startProgress={startProgress} 
+                        endProgress={endProgress}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            }
 
             return (
-              <div key={section.id} className="relative">
+              <div key={section.id} className="relative" data-section-id={section.id}>
                 <div id={`chapter-${index + 1}`}>
-                  <SectionComponent 
+                  <Component 
                     scrollProgress={scrollProgress} 
-                    chapterProgress={startProgress} // Simplified for demo
+                    chapterProgress={startProgress}
                   />
                 </div>
                 
                 {!isLast && (
-                  <div className="h-32 md:h-64 relative"> {/* Spacer for connector */}
-                     <ConnectorPath 
+                  <div className="h-32 md:h-64 relative">
+                    <ConnectorPath 
                       scrollProgress={scrollProgress} 
                       startProgress={startProgress} 
                       endProgress={endProgress}
@@ -116,10 +180,21 @@ export default function Home() {
           })}
           
           <div className="h-64 text-center text-white/20 text-sm flex items-end justify-center pb-8">
-            © 2024 Scrollytelling Hero. All systems operational.
+            Human-in-the-loop review required for all automated content publishing.
           </div>
         </div>
       </div>
+
+      {/* Step Overlay */}
+      <StepOverlay />
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <ScrollytellingProvider journey={dayradePitch}>
+      <HomeContent />
+    </ScrollytellingProvider>
   );
 }
