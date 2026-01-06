@@ -12,6 +12,7 @@ import League from "@/pages/League";
 import ROI from "@/pages/ROI";
 import Terms from "@/pages/Terms";
 import Apply from "@/pages/Apply";
+import Internal from "@/pages/Internal";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/roi" component={ROI} />
       <Route path="/terms" component={Terms} />
       <Route path="/apply" component={Apply} />
+      <Route path="/internal" component={Internal} />
       <Route component={NotFound} />
     </Switch>
   );
