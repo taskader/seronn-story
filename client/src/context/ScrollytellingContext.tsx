@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useRef, useEffect, ReactNode } from 'react';
-import { JourneyData, JourneySection, JourneyStep, IndustryType } from '@/content/journeys/dayradePitch';
+import { JourneyData, JourneySection, JourneyStep, IndustryType } from '@/content/journeys/types';
 
 interface ScrollytellingState {
   currentSectionIndex: number;

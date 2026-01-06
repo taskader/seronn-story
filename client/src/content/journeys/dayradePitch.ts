@@ -1,39 +1,6 @@
-export type IndustryType = 'propFirm' | 'brokerExchange' | 'cryptoCasino';
+import { JourneyData } from './types';
 
-export interface IndustryCopy {
-  headline?: string;
-  body?: string;
-}
-
-export interface JourneyStep {
-  headline: string;
-  body: string;
-  optionalPopupId?: 'sponsorship' | 'employeeOffset' | 'conversionJourney';
-  industryCopy?: Partial<Record<IndustryType, IndustryCopy>>;
-}
-
-export interface ROICallout {
-  pillar: 'Sponsorship' | 'Employee Offset' | 'Customer Acquisition' | 'Brand Amplification' | 'Category Ownership Upside';
-  text: string;
-}
-
-export interface JourneySection {
-  id: string;
-  title: string;
-  shortSubtitle: string;
-  narrationScript: string;
-  narrationAudioSrc?: string;
-  componentId: string;
-  steps: JourneyStep[];
-  roiCallouts: ROICallout[];
-  complianceNote?: string;
-}
-
-export interface JourneyData {
-  id: string;
-  name: string;
-  sections: JourneySection[];
-}
+export type { IndustryType, IndustryCopy, JourneyStep, ROICallout, JourneySection, JourneyData } from './types';
 
 export const dayradePitch: JourneyData = {
   id: 'dayrade-pitch',

@@ -92,5 +92,34 @@ export async function registerRoutes(
     }
   });
 
+  // Access request endpoint
+  const accessRequestSchema = z.object({
+    companyName: z.string().min(2),
+    contactName: z.string().min(2),
+    email: z.string().email(),
+    phone: z.string().optional(),
+    industry: z.enum(['propFirm', 'brokerExchange', 'cryptoCasino', 'other']),
+    companySize: z.string().min(1),
+    currentVolume: z.string().optional(),
+    message: z.string().optional()
+  });
+
+  app.post('/api/access-requests', async (req, res) => {
+    try {
+      const data = accessRequestSchema.parse(req.body);
+      const accessRequest = await storage.createAccessRequest(data);
+      res.status(201).json(accessRequest);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      console.error('Access request error:', err);
+      res.status(500).json({ message: 'Failed to submit request' });
+    }
+  });
+
   return httpServer;
 }
