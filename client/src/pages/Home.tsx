@@ -32,7 +32,8 @@ const COMPONENT_MAP: Record<string, React.ComponentType<any>> = {
 function HomeContent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { journey, goToSection } = useScrollytelling();
+  const lastSectionRef = useRef<number>(-1);
+  const { journey, goToSection, currentSectionIndex } = useScrollytelling();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,19 +43,29 @@ function HomeContent() {
         const progress = Math.max(0, Math.min(1, scrollTop / scrollHeight));
         setScrollProgress(progress);
 
-        // Update current section based on scroll position
+        // Find the section closest to viewport center
         const sectionEls = document.querySelectorAll('[data-section-id]');
         const viewportCenter = window.innerHeight / 2;
+        
+        let closestIndex = -1;
+        let closestDistance = Infinity;
         
         sectionEls.forEach((el, index) => {
           const rect = el.getBoundingClientRect();
           const sectionCenter = rect.top + rect.height / 2;
           const distance = Math.abs(sectionCenter - viewportCenter);
           
-          if (distance < rect.height / 2) {
-            goToSection(index);
+          if (distance < closestDistance && distance < rect.height) {
+            closestDistance = distance;
+            closestIndex = index;
           }
         });
+        
+        // Only update if the section actually changed
+        if (closestIndex !== -1 && closestIndex !== lastSectionRef.current) {
+          lastSectionRef.current = closestIndex;
+          goToSection(closestIndex);
+        }
       }
     };
 
