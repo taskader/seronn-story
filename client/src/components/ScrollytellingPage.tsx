@@ -4,20 +4,60 @@ import { AudioControls } from '@/components/AudioControls';
 import { IndustrySelector } from '@/components/IndustrySelector';
 import { StepOverlay } from '@/components/StepOverlay';
 import { ConnectorPath } from '@/components/ConnectorPath';
+import { SimpleNode } from '@/components/SimpleNode';
+import { SourceCluster } from '@/components/SourceCluster';
+import { AIEngine } from '@/components/AIEngine';
+import { FilmStrip } from '@/components/FilmStrip';
+import { ViralClips } from '@/components/ViralClips';
+import { PlatformCluster } from '@/components/PlatformCluster';
+import { AutoEngagement } from '@/components/AutoEngagement';
+import { GlobalAudience } from '@/components/GlobalAudience';
+import { Dashboard } from '@/components/Dashboard';
+import { TournamentJoin } from '@/components/TournamentJoin';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
+import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award } from 'lucide-react';
+
+const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
+  source: SourceCluster,
+  ai: AIEngine,
+  film: FilmStrip,
+  viral: ViralClips,
+  platform: PlatformCluster,
+  engagement: AutoEngagement,
+  global: GlobalAudience,
+  dashboard: Dashboard,
+  join: TournamentJoin,
+};
+
+const ICON_MAP: Record<string, { icon: React.ComponentType<any>; color: string }> = {
+  locked: { icon: Lock, color: 'text-red-400' },
+  unlocked: { icon: Unlock, color: 'text-green-400' },
+  verified: { icon: CheckCircle, color: 'text-cyan-400' },
+  users: { icon: Users, color: 'text-blue-400' },
+  trophy: { icon: Trophy, color: 'text-yellow-400' },
+  zap: { icon: Zap, color: 'text-orange-400' },
+  target: { icon: Target, color: 'text-red-400' },
+  megaphone: { icon: Megaphone, color: 'text-purple-400' },
+  crown: { icon: Crown, color: 'text-yellow-500' },
+  sparkles: { icon: Sparkles, color: 'text-pink-400' },
+  trending: { icon: TrendingUp, color: 'text-green-400' },
+  layers: { icon: Layers, color: 'text-indigo-400' },
+  radio: { icon: Radio, color: 'text-cyan-400' },
+  gift: { icon: Gift, color: 'text-pink-400' },
+  shield: { icon: Shield, color: 'text-green-400' },
+  star: { icon: Star, color: 'text-yellow-400' },
+  award: { icon: Award, color: 'text-amber-400' },
+  default: { icon: Repeat, color: 'text-white/60' },
+};
 
 interface PageContentProps {
   journey: JourneyData;
-  renderSection: (section: JourneySection, index: number, props: {
-    scrollProgress: number;
-    chapterProgress: number;
-  }) => ReactNode;
   heroTitle: string;
   heroSubtitle: string;
   heroDescription?: string;
 }
 
-function PageContent({ journey, renderSection, heroTitle, heroSubtitle, heroDescription }: PageContentProps) {
+function PageContent({ journey, heroTitle, heroSubtitle, heroDescription }: PageContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const lastSectionRef = useRef<number>(-1);
@@ -103,17 +143,48 @@ function PageContent({ journey, renderSection, heroTitle, heroSubtitle, heroDesc
           </div>
 
           {sections.map((section, index) => {
+            const Component = COMPONENT_REGISTRY[section.componentId];
             const isLast = index === sections.length - 1;
             const startProgress = index / sections.length;
             const endProgress = (index + 1) / sections.length;
 
+            if (!Component) {
+              const iconConfig = ICON_MAP[section.componentId] || ICON_MAP.default;
+              const IconComponent = iconConfig.icon;
+
+              return (
+                <div key={section.id} className="relative" data-section-id={section.id}>
+                  <div id={`chapter-${index + 1}`}>
+                    <SimpleNode
+                      scrollProgress={scrollProgress}
+                      chapterProgress={startProgress}
+                      title={section.title}
+                      subtitle={section.shortSubtitle}
+                      icon={IconComponent}
+                      color={iconConfig.color}
+                    />
+                  </div>
+                  
+                  {!isLast && (
+                    <div className="h-32 md:h-64 relative">
+                      <ConnectorPath 
+                        scrollProgress={scrollProgress} 
+                        startProgress={startProgress} 
+                        endProgress={endProgress}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return (
               <div key={section.id} className="relative" data-section-id={section.id}>
                 <div id={`chapter-${index + 1}`}>
-                  {renderSection(section, index, {
-                    scrollProgress,
-                    chapterProgress: startProgress
-                  })}
+                  <Component 
+                    scrollProgress={scrollProgress} 
+                    chapterProgress={startProgress}
+                  />
                 </div>
                 
                 {!isLast && (
@@ -142,21 +213,16 @@ function PageContent({ journey, renderSection, heroTitle, heroSubtitle, heroDesc
 
 interface ScrollytellingPageProps {
   journey: JourneyData;
-  renderSection: (section: JourneySection, index: number, props: {
-    scrollProgress: number;
-    chapterProgress: number;
-  }) => ReactNode;
   heroTitle: string;
   heroSubtitle: string;
   heroDescription?: string;
 }
 
-export function ScrollytellingPage({ journey, renderSection, heroTitle, heroSubtitle, heroDescription }: ScrollytellingPageProps) {
+export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescription }: ScrollytellingPageProps) {
   return (
     <ScrollytellingProvider journey={journey}>
       <PageContent 
         journey={journey}
-        renderSection={renderSection}
         heroTitle={heroTitle}
         heroSubtitle={heroSubtitle}
         heroDescription={heroDescription}

@@ -2,23 +2,27 @@ import { JourneyData } from './types';
 
 export const overviewJourney: JourneyData = {
   id: 'overview',
-  name: 'Executive Overview',
+  name: 'Dayrade Platform Overview',
   sections: [
     {
       id: 'intro',
-      title: 'The Opportunity',
-      shortSubtitle: 'Finance Meets Entertainment',
-      narrationScript: 'Imagine owning the definitive platform where trading meets entertainment. Dayrade transforms your brand into a media powerhouse that attracts, engages, and converts traders at scale.',
-      componentId: 'hero',
+      title: 'Finance Meets Esports',
+      shortSubtitle: 'A New Category',
+      narrationScript: 'Imagine owning the platform where trading competition meets media entertainment. Dayrade transforms your brand into a self-sustaining ecosystem that acquires customers, builds audience, and creates lasting value.',
+      componentId: 'source',
       steps: [
         {
           headline: 'Trading Tournaments Meet Media Empire',
-          body: 'Dayrade combines competitive trading with autonomous content production, creating a self-sustaining ecosystem that acquires customers, builds brand, and generates revenue.',
+          body: 'Dayrade combines competitive trading with autonomous content production. Participants compete, content flows, audiences grow, and customers convert.',
           industryCopy: {
-            propFirm: { body: 'Attract and evaluate funded trader candidates through gamified competitions that showcase skill and commitment.' },
-            brokerExchange: { body: 'Drive platform adoption through competitive trading that demonstrates your execution quality and market access.' },
-            cryptoCasino: { body: 'Blend prediction markets with trading tournaments for an entertainment experience that drives deposits and engagement.' }
+            propFirm: { body: 'Attract and evaluate funded trader candidates through gamified competitions that showcase skill and commitment before capital allocation.' },
+            brokerExchange: { body: 'Drive platform adoption through competitive trading that demonstrates your execution quality, market access, and trading experience.' },
+            cryptoCasino: { body: 'Blend prediction markets with trading tournaments for an entertainment experience that drives deposits, engagement, and retention.' }
           }
+        },
+        {
+          headline: 'Spirit Animal Identity System',
+          body: 'Users create anthropomorphic animal personas that reflect their trading style. This unlocks massive creative range beyond traditional bulls, bears, and candles.',
         }
       ],
       roiCallouts: [
@@ -30,72 +34,96 @@ export const overviewJourney: JourneyData = {
       id: 'pillars',
       title: 'Five Value Pillars',
       shortSubtitle: 'ROI Across Every Dimension',
-      narrationScript: 'Our partnership delivers value across five distinct pillars: sponsorship revenue, employee cost offset, customer acquisition, brand amplification, and category ownership upside.',
-      componentId: 'pillars',
+      narrationScript: 'Our partnership delivers value across five distinct pillars: sponsorship inventory, employee cost offset, customer acquisition, brand amplification, and category ownership upside.',
+      componentId: 'dashboard',
       steps: [
         {
-          headline: 'Sponsorship Opportunities',
-          body: 'Premium inventory across dashboard overlays, broadcast graphics, podcasts, ancillary shows, and social media placements.',
+          headline: 'Sponsorship Inventory',
+          body: 'Premium placement across dashboard overlays, broadcast graphics, podcasts, ancillary shows, and social media. Non-competing co-sponsors welcome.',
           optionalPopupId: 'sponsorship'
         },
         {
           headline: 'Employee Offset',
-          body: 'Our automation replaces roles across production, editing, research, community management, support, and operations.',
+          body: 'Our automation is designed to replace roles across production, editing, research, community management, support, and tournament operations.',
           optionalPopupId: 'employeeOffset'
         },
         {
           headline: 'Customer Acquisition',
-          body: 'Qualified acquisition events by vertical with exclusive access logic, attribution tracking, and proven conversion mechanics.'
+          body: 'Qualified acquisition events by vertical with exclusive partner handoff. Viewer becomes user, user becomes verified, verified becomes player, player becomes your customer.'
         },
         {
           headline: 'Brand Amplification',
-          body: 'Multi-platform distribution blitz with commentary, ancillary shows, and community engagement loops.'
+          body: 'Always-on content from tournaments, daily shows, post-match analysis, shorts, highlights, and participant-generated content across 12+ platforms.'
         },
         {
-          headline: 'Category Ownership',
-          body: 'Become the de facto finance esports league with media asset potential and expansion to other asset classes.'
+          headline: 'Category Ownership Upside',
+          body: 'Potential to become the de facto finance esports league with media asset value and expansion across asset classes.'
         }
       ],
       roiCallouts: [
         { pillar: 'Sponsorship', text: 'Multiple revenue streams from media inventory' },
-        { pillar: 'Employee Offset', text: '6+ FTE roles automated' },
-        { pillar: 'Customer Acquisition', text: '3x conversion vs paid ads' },
+        { pillar: 'Employee Offset', text: '6+ FTE roles can be offset' },
+        { pillar: 'Customer Acquisition', text: 'Higher conversion vs paid ads' },
         { pillar: 'Brand Amplification', text: '12+ platform simultaneous presence' },
         { pillar: 'Category Ownership Upside', text: 'First-mover in finance esports' }
       ]
     },
     {
-      id: 'scale',
-      title: 'Built for Scale',
-      shortSubtitle: 'Global Reach, Local Impact',
-      narrationScript: 'Content publishes across twelve platforms in eight languages, reaching over four billion potential users. All with human oversight ensuring quality and compliance.',
-      componentId: 'scale',
+      id: 'commentators',
+      title: 'Influencer Commentators',
+      shortSubtitle: 'Owned Talent Network',
+      narrationScript: 'Our commentators are not just talent. They are influencer brands we develop and grow. The same characters appear across live tournaments, daily shows, post-match analysis, shorts, and social.',
+      componentId: 'ai',
       steps: [
         {
-          headline: '12 Platforms, 8 Languages',
-          body: 'Instagram, YouTube, TikTok, X, LinkedIn, Reddit, Discord, and more. Native content in English, Chinese, Arabic, Spanish, Portuguese, Hindi, and beyond.'
+          headline: 'Character-Driven Content',
+          body: 'Consistent personalities that audiences follow across tournament broadcasts, daily market shows, post-match recaps, and social media engagement.'
         },
         {
-          headline: 'Human-in-the-Loop Compliance',
-          body: 'Every piece of automated content passes through editorial review before publication. Brand safety and regulatory compliance guaranteed.'
+          headline: 'Cross-Platform Presence',
+          body: 'Each commentator persona maintains presence on YouTube, TikTok, Instagram, X, and podcast channels, building audience loyalty over time.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Access 4B+ users in non-English markets' },
-        { pillar: 'Brand Amplification', text: 'Unified presence across all channels' }
+        { pillar: 'Brand Amplification', text: 'Owned talent creates consistent brand voice' },
+        { pillar: 'Category Ownership Upside', text: 'Talent IP value grows with audience' }
+      ]
+    },
+    {
+      id: 'distribution',
+      title: 'Multi-Platform Distribution',
+      shortSubtitle: 'Everywhere Your Audience Lives',
+      narrationScript: 'Content publishes simultaneously across twelve platforms in multiple languages, reaching potential users globally. All with human oversight ensuring quality and compliance.',
+      componentId: 'platform',
+      steps: [
+        {
+          headline: '12+ Platform Publishing',
+          body: 'X, Threads, Instagram, Facebook, YouTube, TikTok, Reddit, Discord, Twitch, Bluesky, and expanding. Native content for each platform algorithm.'
+        },
+        {
+          headline: 'Streaming on Twitch & YouTube',
+          body: 'Live tournament broadcasts on Twitch and YouTube first, with optional expansion to additional streaming platforms.'
+        },
+        {
+          headline: 'Human-in-the-Loop Compliance',
+          body: 'All outbound media can be reviewed by a human gate before publishing. Brand safety and partner approval workflows built in.'
+        }
       ],
-      complianceNote: 'Human review required before all automated publishing'
+      roiCallouts: [
+        { pillar: 'Brand Amplification', text: 'Unified presence across all major channels' }
+      ],
+      complianceNote: 'Human review available before all automated publishing'
     },
     {
       id: 'cta',
-      title: 'Get Started',
-      shortSubtitle: 'Request Access',
-      narrationScript: 'Ready to transform your trading platform into a media powerhouse? Request access to see the full capabilities and discuss partnership terms.',
-      componentId: 'cta',
+      title: 'Request Partner Access',
+      shortSubtitle: 'See the Full Picture',
+      narrationScript: 'Ready to explore a partnership? Request access to see our deep-dive materials, live demos, and ROI projections tailored to your business.',
+      componentId: 'join',
       steps: [
         {
-          headline: 'See the Full Picture',
-          body: 'Request access to explore our deep-dive materials, live demos, and detailed ROI projections tailored to your business.'
+          headline: 'Request Access',
+          body: 'Submit your details to explore our internal materials, pricing, and partnership terms. We will follow up to discuss fit and next steps.'
         }
       ],
       roiCallouts: []

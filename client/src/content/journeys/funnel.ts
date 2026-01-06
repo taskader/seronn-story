@@ -2,162 +2,186 @@ import { JourneyData } from './types';
 
 export const funnelJourney: JourneyData = {
   id: 'funnel',
-  name: 'Viewer to Player',
+  name: 'Customer Acquisition Funnel',
   sections: [
     {
       id: 'viewer',
       title: 'Viewer Stage',
-      shortSubtitle: 'First Contact',
-      narrationScript: 'The journey begins when a viewer encounters your branded content on social media. High-quality market analysis and tournament highlights capture attention and establish credibility.',
-      componentId: 'viewer',
+      shortSubtitle: 'Content Discovery',
+      narrationScript: 'The journey begins when a viewer encounters your branded content on social media. Tournament highlights, market commentary, and Spirit Animal content capture attention.',
+      componentId: 'viral',
       steps: [
         {
           headline: 'Content Discovery',
-          body: 'Viewers discover your brand through viral content on Instagram, TikTok, YouTube, X, and other platforms.',
+          body: 'Viewers discover your brand through tournament highlights, market commentary, and Spirit Animal content on X, Instagram, TikTok, YouTube, and other platforms.',
           industryCopy: {
-            propFirm: { body: 'Aspiring funded traders discover your brand through market analysis and success stories from funded traders.' },
-            brokerExchange: { body: 'Active traders discover your platform through market commentary and execution quality showcases.' },
-            cryptoCasino: { body: 'Crypto enthusiasts discover your platform through market predictions and winning trade highlights.' }
+            propFirm: { body: 'Aspiring funded traders discover your brand through tournament performance showcases and trader success stories.' },
+            brokerExchange: { body: 'Active traders discover your platform through market commentary and execution quality demonstrations.' },
+            cryptoCasino: { body: 'Crypto enthusiasts discover your platform through prediction tournaments and winning trade highlights.' }
           }
         },
         {
-          headline: 'Engagement Hooks',
-          body: 'Comment responses, polls, and interactive content convert passive viewers into engaged followers.'
+          headline: 'What Viewers Can Do',
+          body: 'Watch everything. Cannot interact, cannot earn meaningful rewards, cannot build identity. Content is the hook.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Brand Amplification', text: 'Organic reach builds awareness at zero media cost' }
+        { pillar: 'Brand Amplification', text: 'Organic reach builds awareness at minimal cost' }
       ]
     },
     {
       id: 'user',
       title: 'User Stage',
       shortSubtitle: 'Platform Entry',
-      narrationScript: 'Engaged viewers become users when they create an account on your tournament dashboard. Gamified onboarding increases completion rates significantly.',
-      componentId: 'user',
+      narrationScript: 'Engaged viewers become users when they create an account. They get a handle, social card, basic Spirit Animal avatar, and can start earning reward points.',
+      componentId: 'dashboard',
       steps: [
         {
-          headline: 'Frictionless Registration',
-          body: 'Social login, progressive profiling, and gamified onboarding maximize conversion from viewer to registered user.',
+          headline: 'Account Creation',
+          body: 'Users get a handle, social card, basic Spirit Animal avatar. They can comment on content, earn reward points, and build their presence.',
           optionalPopupId: 'funnelMechanics'
         },
         {
-          headline: 'Welcome Rewards',
-          body: 'New users receive tournament entry credits, practice mode access, and community introduction to drive early engagement.'
+          headline: 'Reward Points Begin',
+          body: 'Points accumulate from engagement. Enough to feel valuable, not enough to play real tournaments at scale. Points can unlock avatar upgrades, badges, and entry credits.'
         },
         {
-          headline: 'Skill Assessment',
-          body: 'Practice tournaments establish baseline skill levels and introduce users to the competitive format.'
+          headline: 'What Users Can Do',
+          body: 'Comment, earn points, customize avatar, participate in community. Cannot enter real tournaments or earn prizes.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Gamified onboarding increases sign-up completion by 65%' }
+        { pillar: 'Customer Acquisition', text: 'Gamified entry drives account creation' }
       ]
     },
     {
       id: 'verified',
       title: 'Verified Stage',
       shortSubtitle: 'Identity Confirmation',
-      narrationScript: 'Users who complete identity verification unlock access to real tournaments and prizes. Verification creates a layer of qualified leads with confirmed intent.',
+      narrationScript: 'Users who complete verification get the verification badge. They can join verified-only ladders, get better reward rates, and become eligible for certain drops and features.',
       componentId: 'verified',
       steps: [
         {
-          headline: 'Identity Verification',
-          body: 'KYC/AML compliant verification unlocks access to real tournaments, prizes, and advanced features.',
+          headline: 'Verification Badge',
+          body: 'Complete identity verification to unlock the verified badge. Higher trust, better rewards, access to verified-only features.',
           industryCopy: {
-            propFirm: { body: 'Verified users demonstrate serious intent to pursue funded trading accounts.' },
-            brokerExchange: { body: 'Verification satisfies regulatory requirements and qualifies users for live trading accounts.' },
-            cryptoCasino: { body: 'Verified users gain access to real crypto prizes and premium tournament tiers.' }
+            propFirm: { body: 'Verified users demonstrate serious intent. They are pre-qualified for funded trader evaluation pathways.' },
+            brokerExchange: { body: 'Verification satisfies regulatory requirements and qualifies users for live trading account fast-track.' },
+            cryptoCasino: { body: 'Verified users gain access to real crypto prizes, prediction tournaments, and premium tiers.' }
           }
         },
         {
-          headline: 'Tier Unlocks',
-          body: 'Verification unlocks premium tournament tiers, larger prize pools, and exclusive content access.'
+          headline: 'What Verified Users Unlock',
+          body: 'Verified-only ladders and challenges, better reward point rates, eligibility for certain drops and exclusive content.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Verified users are 8x more likely to convert to paying customers' }
+        { pillar: 'Customer Acquisition', text: 'Verified users show significantly higher conversion to partner customers' }
       ]
     },
     {
       id: 'player',
       title: 'Player Stage',
-      shortSubtitle: 'Active Competitor',
-      narrationScript: 'Verified users become players when they enter their first real tournament. Tournament players show dramatically higher engagement and lifetime value compared to passive users.',
-      componentId: 'player',
+      shortSubtitle: 'Tournament Entry',
+      narrationScript: 'Verified users become players when they enter tournaments. Players compete, earn badges, build ranked identity, and become eligible for prizes and partner account handoff.',
+      componentId: 'join',
       steps: [
         {
           headline: 'Tournament Entry',
-          body: 'Players compete in daily, weekly, and monthly tournaments with real prizes, recognition, and advancement opportunities.',
+          body: 'Players enter real tournaments with real prizes. Competition across Novice, Enthusiast, and Pro divisions with promotion paths.',
           industryCopy: {
-            propFirm: { body: 'Top performers earn funded account evaluations and fast-track to capital allocation.' },
-            brokerExchange: { body: 'Winners receive trading credits, reduced commissions, and premium account upgrades.' },
-            cryptoCasino: { body: 'Compete for crypto prizes, NFT rewards, and exclusive platform benefits.' }
+            propFirm: { body: 'Top performers earn pathway to funded account evaluation and capital allocation consideration.' },
+            brokerExchange: { body: 'Winners receive trading credits, premium conditions, and fast-track to full account benefits.' },
+            cryptoCasino: { body: 'Compete for crypto prizes, exclusive NFTs, and platform benefits.' }
           }
         },
         {
-          headline: 'Skill Progression',
-          body: 'Players advance through divisions based on performance, unlocking higher-stakes competitions and exclusive rewards.'
+          headline: 'Badges & Recognition',
+          body: 'Player badge plus performance badges: Player of the Day, Best Risk Management, Most Improved, Comeback of the Week, and more.'
+        },
+        {
+          headline: 'Exclusive Partner Account Requirement',
+          body: 'To claim tournament prizes and advance to higher divisions, players must complete partner account creation. This is the qualified acquisition event.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Tournament players have 12x engagement vs. passive users' }
+        { pillar: 'Customer Acquisition', text: 'Tournament players show dramatically higher engagement and LTV' }
       ]
     },
     {
       id: 'rewards',
-      title: 'Rewards & Badges',
-      shortSubtitle: 'Recognition System',
-      narrationScript: 'Achievement badges, streak rewards, and seasonal recognition create deep engagement loops that drive retention and advocacy.',
-      componentId: 'rewards',
+      title: 'Rewards System',
+      shortSubtitle: 'Points & Redemptions',
+      narrationScript: 'Reward points are the currency of engagement. Users earn enough to feel invested, but must advocate to earn at scale. Points unlock entries, avatars, badges, merch, and more.',
+      componentId: 'gift',
       steps: [
         {
-          headline: 'Achievement Badges',
-          body: 'Earn badges for tournament wins, streaks, community contributions, and skill milestones.',
+          headline: 'Earning Points',
+          body: 'Points from tournament performance, sharing content, inviting friends, posting achievements, and community participation.',
           optionalPopupId: 'rewardsSystem'
         },
         {
-          headline: 'Streak Rewards',
-          body: 'Daily and weekly participation streaks unlock bonus rewards and exclusive tournament access.'
+          headline: 'Redemption Options',
+          body: 'Tournament entry credits, avatar generation and upgrades, badges and cosmetics, side challenges, merch design credits, profile boosts, and community perks.'
         },
         {
-          headline: 'Seasonal Recognition',
-          body: 'Quarterly and annual leaderboards recognize top performers with premium rewards and platform privileges.'
+          headline: 'Advocacy Engine',
+          body: 'To earn points at scale, users must advocate: share social cards, invite friends, post achievements. This creates organic growth loops.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Badge collectors have 3x retention rate' },
-        { pillar: 'Brand Amplification', text: 'Badge sharing drives organic referrals' }
+        { pillar: 'Customer Acquisition', text: 'Advocacy behaviors drive organic referral growth' },
+        { pillar: 'Brand Amplification', text: 'Participant-generated content extends reach' }
       ]
     },
     {
-      id: 'advocacy',
-      title: 'Advocacy Loops',
-      shortSubtitle: 'User-Driven Growth',
-      narrationScript: 'Engaged players become advocates, sharing their achievements and inviting others to join. Referral programs and social sharing create viral growth loops.',
-      componentId: 'advocacy',
+      id: 'badges',
+      title: 'Badge System',
+      shortSubtitle: 'Recognition & Status',
+      narrationScript: 'Badges create visible status. Verification badge, player badge, plus performance and community badges that users display and share.',
+      componentId: 'award',
       steps: [
         {
-          headline: 'Social Sharing',
-          body: 'One-click sharing of wins, badges, and achievements to social platforms drives organic reach and credibility.'
+          headline: 'Identity Badges',
+          body: 'Verified, Player, and tier badges show status. These are earned through actions, not purchased.'
         },
         {
-          headline: 'Referral Programs',
-          body: 'Invite friends for mutual rewards, creating network effects that accelerate platform growth.',
-          industryCopy: {
-            propFirm: { body: 'Referral bonuses include additional evaluation attempts and reduced profit splits.' },
-            brokerExchange: { body: 'Referrers and invitees both receive trading credits and commission discounts.' },
-            cryptoCasino: { body: 'Referral rewards include crypto bonuses and exclusive tournament entries.' }
-          }
+          headline: 'Performance Badges',
+          body: 'Player of the Day, Best Risk Management, Most Improved, Comeback of the Week, Streak Master, and seasonal achievement badges.'
         },
         {
-          headline: 'Community Leadership',
-          body: 'Top advocates become community moderators and content contributors, deepening their platform investment.'
+          headline: 'Community Badges',
+          body: 'Funniest Comment, Best Post, Top Contributor, Community MVP. Recognition for engagement beyond trading.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Referral-driven users have 40% higher LTV' },
-        { pillar: 'Employee Offset', text: 'Community advocates reduce support burden' }
+        { pillar: 'Brand Amplification', text: 'Badge sharing creates organic reach' },
+        { pillar: 'Customer Acquisition', text: 'Badge collectors show higher retention' }
+      ]
+    },
+    {
+      id: 'handoff',
+      title: 'Partner Customer',
+      shortSubtitle: 'Exclusive Handoff',
+      narrationScript: 'The final stage: player becomes partner customer. Exclusive handoff with attribution tracking. The qualified acquisition you paid for.',
+      componentId: 'target',
+      steps: [
+        {
+          headline: 'Exclusive Partner Handoff',
+          body: 'Players who complete partner account creation become your exclusive customers. Full attribution and tracking. No competition from other partners.'
+        },
+        {
+          headline: 'Qualified Acquisition Events',
+          body: 'You pay for qualified actions, not impressions. Crypto casino: first deposit plus verification. Prop firm: paid challenge purchase. Broker: verified account plus first trade.',
+          industryCopy: {
+            propFirm: { body: 'QAE is defined as paid challenge purchase, not funded trader conversion. You pay for qualified intent, not post-funding performance.' },
+            brokerExchange: { body: 'QAE is verified trading account plus first trade execution. Proven interest, not just registration.' },
+            cryptoCasino: { body: 'QAE is first deposit plus verification threshold. Real money commitment, not just account creation.' }
+          }
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Customer Acquisition', text: 'Pay for qualified actions, not impressions' }
       ]
     }
   ]

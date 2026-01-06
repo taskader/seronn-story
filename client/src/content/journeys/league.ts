@@ -5,54 +5,54 @@ export const leagueJourney: JourneyData = {
   name: 'League Format',
   sections: [
     {
-      id: 'structure',
-      title: 'League Structure',
-      shortSubtitle: 'Three-Division System',
-      narrationScript: 'The Dayrade League operates across three divisions, creating a clear progression path from amateur to professional. This structure maximizes engagement across all skill levels.',
-      componentId: 'structure',
+      id: 'divisions',
+      title: 'Three Divisions',
+      shortSubtitle: 'Novice, Enthusiast, Pro',
+      narrationScript: 'The league operates across three divisions: Novice, Enthusiast, and Pro. Clear progression path with promotion based on performance, not payment.',
+      componentId: 'trophy',
       steps: [
         {
-          headline: 'Bronze Division',
-          body: 'Entry-level competition for new players. Practice tournaments, skill-building challenges, and community events.',
+          headline: 'Novice Division',
+          body: 'Entry-level competition for new players. Lower stakes, skill-building focus, community integration. Promotion to Enthusiast based on tournament performance.',
           optionalPopupId: 'leagueStructure'
         },
         {
-          headline: 'Silver Division',
-          body: 'Intermediate competition with real prizes. Verified players compete for weekly and monthly rewards.'
+          headline: 'Enthusiast Division',
+          body: 'Intermediate competition with real prizes. Verified players compete for weekly and monthly rewards. Demonstrating consistency matters.'
         },
         {
-          headline: 'Gold Division',
-          body: 'Elite competition for top performers. Premium prize pools, exclusive content, and advancement opportunities.',
+          headline: 'Pro Division',
+          body: 'Elite competition for top performers. Premium prize pools, broadcast features, and advancement opportunities.',
           industryCopy: {
-            propFirm: { body: 'Gold Division winners receive direct pathways to funded accounts and capital allocation.' },
-            brokerExchange: { body: 'Gold Division competitors unlock institutional-level trading conditions and account benefits.' },
-            cryptoCasino: { body: 'Gold Division players compete for premium crypto prizes and platform equity opportunities.' }
+            propFirm: { body: 'Pro Division success can indicate readiness for funded account consideration.' },
+            brokerExchange: { body: 'Pro Division competitors may unlock premium trading conditions and platform features.' },
+            cryptoCasino: { body: 'Pro Division players compete for premium crypto prizes and exclusive opportunities.' }
           }
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Division system provides clear progression motivation' },
+        { pillar: 'Customer Acquisition', text: 'Division system creates clear progression motivation' },
         { pillar: 'Sponsorship', text: 'Division-specific sponsorship tiers available' }
       ]
     },
     {
       id: 'seasons',
-      title: 'Seasonal Format',
-      shortSubtitle: 'Quarterly Competition',
-      narrationScript: 'Each season runs for a quarter, with players competing for seasonal rankings and end-of-season prizes. Fresh starts and promotional opportunities drive continued engagement.',
-      componentId: 'seasons',
+      title: 'Seasonal Structure',
+      shortSubtitle: 'Fresh Starts & Championships',
+      narrationScript: 'Seasons create rhythm. Fresh leaderboards, promotional opportunities, and championship events drive continued engagement and re-activation.',
+      componentId: 'star',
       steps: [
         {
-          headline: 'Quarterly Seasons',
-          body: 'Four seasons per year with fresh leaderboards, seasonal themes, and escalating prize pools.'
+          headline: 'Seasonal Resets',
+          body: 'Periodic fresh starts with new leaderboards and themes. Re-engagement opportunities for lapsed users, fresh challenges for active players.'
         },
         {
           headline: 'Seasonal Championships',
-          body: 'End-of-season tournaments bring together top performers for championship events and premium prizes.'
+          body: 'End-of-season events bring together top performers for championship tournaments with premium prizes and broadcast attention.'
         },
         {
-          headline: 'Promotion & Relegation',
-          body: 'Top performers in each division are promoted to the next tier, while bottom performers face relegation or requalification.'
+          headline: 'Promotion & Badges',
+          body: 'Top performers in each division earn promotion to the next tier. Seasonal badges recognize achievement and create social proof.'
         }
       ],
       roiCallouts: [
@@ -63,29 +63,21 @@ export const leagueJourney: JourneyData = {
     {
       id: 'formats',
       title: 'Tournament Formats',
-      shortSubtitle: 'Variety & Engagement',
-      narrationScript: 'Multiple tournament formats keep competition fresh and accessible. From quick daily challenges to extended monthly competitions, there is a format for every player.',
-      componentId: 'formats',
+      shortSubtitle: 'Variety Keeps It Fresh',
+      narrationScript: 'Multiple formats keep competition accessible and engaging. We support various tournament durations and structures to match different player preferences and schedules.',
+      componentId: 'layers',
       steps: [
         {
-          headline: 'Daily Challenges',
-          body: 'Quick 15-minute to 1-hour competitions with instant results and small prizes. High participation, low barrier.'
-        },
-        {
-          headline: 'Weekly Tournaments',
-          body: 'Multi-day competitions with cumulative scoring. Larger prizes and higher stakes drive engagement.'
-        },
-        {
-          headline: 'Monthly Championships',
-          body: 'Extended competitions with the largest prize pools. Serious competitors demonstrate consistency and skill.'
+          headline: 'Format Flexibility',
+          body: 'The platform supports various tournament formats, from quick sessions to extended competitions. Format mix tailored to partner goals and audience preferences.'
         },
         {
           headline: 'Special Events',
-          body: 'Themed tournaments, celebrity challenges, and partner-sponsored events create buzz and new user acquisition.',
+          body: 'Themed tournaments, partner-sponsored events, and celebrity challenges create buzz and drive new user acquisition.',
           industryCopy: {
-            propFirm: { body: 'Special events include evaluation challenges where winners receive instant funded accounts.' },
-            brokerExchange: { body: 'Partner-sponsored events feature exclusive trading conditions and platform integrations.' },
-            cryptoCasino: { body: 'NFT drops, airdrop events, and crypto celebrity challenges drive platform excitement.' }
+            propFirm: { body: 'Special events can include evaluation challenges where top performers receive expedited consideration.' },
+            brokerExchange: { body: 'Partner-sponsored events feature exclusive trading conditions and platform showcases.' },
+            cryptoCasino: { body: 'Special drops, prediction events, and community challenges drive platform excitement.' }
           }
         }
       ],
@@ -95,28 +87,28 @@ export const leagueJourney: JourneyData = {
       ]
     },
     {
-      id: 'expansion',
+      id: 'asset-expansion',
       title: 'Asset Class Expansion',
-      shortSubtitle: 'Beyond Forex',
-      narrationScript: 'The league format expands to cover multiple asset classes, creating opportunities in equities, crypto, commodities, and more. Each asset class brings new audience segments.',
-      componentId: 'expansion',
+      shortSubtitle: 'Beyond Equities',
+      narrationScript: 'The beta focuses on US equities. The system is designed for expansion to crypto, FX, index CFDs where allowed, commodities, rates, and ETFs as separate league instances.',
+      componentId: 'trending',
       steps: [
         {
-          headline: 'Multi-Asset Leagues',
-          body: 'Separate leagues for forex, equities, crypto, commodities, and indices. Players can specialize or compete across asset classes.'
+          headline: 'Current Focus: US Equities',
+          body: 'The beta operates on US equities, demonstrating the tournament format and content engine with a well-regulated, liquid market.'
         },
         {
-          headline: 'Cross-Asset Championships',
-          body: 'Elite events that test performance across multiple asset classes, crowning true market masters.'
-        },
-        {
-          headline: 'New Market Integration',
-          body: 'Rapid integration of new asset classes and markets as they emerge, keeping the platform relevant and growing.',
+          headline: 'Expansion Ready',
+          body: 'League instances for crypto, FX, commodities, indices, and other asset classes can be launched as replicas of the same system.',
           industryCopy: {
-            propFirm: { body: 'Multi-asset leagues help identify traders with diverse skill sets for allocation across strategies.' },
+            propFirm: { body: 'Multi-asset leagues can help identify traders with diverse skill sets across strategy types.' },
             brokerExchange: { body: 'Asset class expansion aligns with your multi-market product offerings.' },
-            cryptoCasino: { body: 'New token listings and prediction markets create fresh tournament opportunities.' }
+            cryptoCasino: { body: 'Crypto leagues, prediction markets, and new token coverage create fresh opportunities.' }
           }
+        },
+        {
+          headline: 'Side Challenges',
+          body: 'Predictive side challenges using reward points create additional engagement without requiring licensed wagering infrastructure.'
         }
       ],
       roiCallouts: [
@@ -126,28 +118,28 @@ export const leagueJourney: JourneyData = {
     },
     {
       id: 'media',
-      title: 'Media Rights',
+      title: 'Media Value',
       shortSubtitle: 'Content & Broadcast',
-      narrationScript: 'League competitions generate premium content for broadcast, streaming, and social distribution. Media rights create additional revenue streams and brand exposure.',
-      componentId: 'media',
+      narrationScript: 'League competitions generate premium content for broadcast, streaming, and social. Owned media with consistent characters and production values.',
+      componentId: 'film',
       steps: [
         {
           headline: 'Live Tournament Coverage',
-          body: 'Real-time streaming of major events with commentary, analysis, and player spotlights.'
+          body: 'Real-time streaming on Twitch and YouTube with commentary from our influencer characters. Analysis, player spotlights, and moment capture.'
         },
         {
           headline: 'Highlight Distribution',
-          body: 'Automated highlight generation and distribution across all social platforms maximizes reach.'
+          body: 'Automated highlight generation and distribution across all social platforms. Key moments, upsets, and storylines captured and shared.'
         },
         {
-          headline: 'Documentary Content',
-          body: 'Long-form content following top players, season storylines, and championship drama builds audience investment.'
+          headline: 'Ancillary Shows',
+          body: 'Daily shows, post-match analysis, podcasts, and documentary content. Always-on content schedule builds audience between events.'
         }
       ],
       roiCallouts: [
-        { pillar: 'Sponsorship', text: 'Broadcast sponsorship and product placement opportunities' },
+        { pillar: 'Sponsorship', text: 'Broadcast and podcast sponsorship inventory' },
         { pillar: 'Brand Amplification', text: 'Premium content positions your brand as industry leader' },
-        { pillar: 'Category Ownership Upside', text: 'Media asset value grows with league popularity' }
+        { pillar: 'Category Ownership Upside', text: 'Media asset value grows with league audience' }
       ]
     }
   ]

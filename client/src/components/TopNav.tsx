@@ -5,11 +5,8 @@ import { Lock } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '/', label: 'Overview' },
-  { href: '/engine', label: 'Engine' },
-  { href: '/funnel', label: 'Funnel' },
-  { href: '/league', label: 'League' },
-  { href: '/roi', label: 'ROI' },
   { href: '/terms', label: 'Terms' },
+  { href: '/faq', label: 'FAQ' },
 ];
 
 export function TopNav() {
