@@ -1,31 +1,64 @@
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Loader2, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useScrollytelling } from '@/context/ScrollytellingContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 
 export function AudioControls() {
-  const { audioEnabled, isPlaying, toggleAudio, currentSection } = useScrollytelling();
-  const hasAudio = currentSection?.narrationAudioSrc;
+  const { audioEnabled, isPlaying, isLoadingAudio, audioError, toggleAudio, currentSection } = useScrollytelling();
+  const hasScript = currentSection?.narrationScript;
 
   return (
     <div className="flex items-center gap-2">
-      <Button
-        size="icon"
-        variant="ghost"
-        onClick={toggleAudio}
-        className="text-white/60 hover:text-white"
-        data-testid="button-audio-toggle"
-      >
-        {audioEnabled ? (
-          <Volume2 className="w-4 h-4" />
-        ) : (
-          <VolumeX className="w-4 h-4" />
-        )}
-      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            size="icon"
+            variant="ghost"
+            onClick={toggleAudio}
+            className="text-white/60 hover:text-white"
+            data-testid="button-audio-toggle"
+          >
+            {audioEnabled ? (
+              <Volume2 className="w-4 h-4" />
+            ) : (
+              <VolumeX className="w-4 h-4" />
+            )}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>{audioEnabled ? 'Disable narration' : 'Enable AI narration'}</p>
+        </TooltipContent>
+      </Tooltip>
       
-      <AnimatePresence>
-        {audioEnabled && isPlaying && hasAudio && (
+      <AnimatePresence mode="wait">
+        {audioEnabled && isLoadingAudio && hasScript && (
           <motion.div
+            key="loading"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -10 }}
+            className="flex items-center gap-2"
+          >
+            <Loader2 className="w-3 h-3 text-cyan-400 animate-spin" />
+            <span className="text-white/40 text-xs font-mono">Generating...</span>
+          </motion.div>
+        )}
+        {audioEnabled && audioError && (
+          <motion.div
+            key="error"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -10 }}
+            className="flex items-center gap-2"
+          >
+            <AlertCircle className="w-3 h-3 text-red-400" />
+            <span className="text-red-400/80 text-xs font-mono">Audio unavailable</span>
+          </motion.div>
+        )}
+        {audioEnabled && isPlaying && !isLoadingAudio && !audioError && hasScript && (
+          <motion.div
+            key="playing"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -10 }}
@@ -46,6 +79,17 @@ export function AudioControls() {
               ))}
             </div>
             <span className="text-white/40 text-xs font-mono">Now playing</span>
+          </motion.div>
+        )}
+        {audioEnabled && !isPlaying && !isLoadingAudio && !audioError && (
+          <motion.div
+            key="ready"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -10 }}
+            className="flex items-center gap-2"
+          >
+            <span className="text-white/40 text-xs font-mono">Audio on</span>
           </motion.div>
         )}
       </AnimatePresence>

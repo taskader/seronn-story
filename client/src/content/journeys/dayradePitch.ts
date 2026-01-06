@@ -21,7 +21,8 @@ export interface JourneySection {
   id: string;
   title: string;
   shortSubtitle: string;
-  narrationAudioSrc: string;
+  narrationScript: string;
+  narrationAudioSrc?: string;
   componentId: string;
   steps: JourneyStep[];
   roiCallouts: ROICallout[];
@@ -42,7 +43,7 @@ export const dayradePitch: JourneyData = {
       id: 'source',
       title: 'Content Sources',
       shortSubtitle: 'Premium Financial Intelligence',
-      narrationAudioSrc: '',
+      narrationScript: 'We begin with premium financial intelligence. Our system aggregates curated market data from trusted sources like Bloomberg, Reuters, and specialized trading publications, transforming raw information into content-ready material.',
       componentId: 'source',
       steps: [
         {
@@ -63,7 +64,7 @@ export const dayradePitch: JourneyData = {
       id: 'ai',
       title: 'AI Production Engine',
       shortSubtitle: 'Automated Content Creation',
-      narrationAudioSrc: '',
+      narrationScript: 'Next, our AI production engine transforms raw market data into engaging, shareable content. This autonomous system replaces six or more traditional content production roles, with every piece passing through human editorial review before publication.',
       componentId: 'ai',
       steps: [
         {
@@ -86,7 +87,7 @@ export const dayradePitch: JourneyData = {
       id: 'film',
       title: 'Content Processing',
       shortSubtitle: 'Multi-Format Production',
-      narrationAudioSrc: '',
+      narrationScript: 'Content flows through our multi-format processing pipeline, automatically adapting for shorts, reels, stories, and long-form across every major platform. This eliminates manual video editing and resizing workflows.',
       componentId: 'film',
       steps: [
         {
@@ -102,7 +103,7 @@ export const dayradePitch: JourneyData = {
       id: 'viral',
       title: 'Viral Optimization',
       shortSubtitle: 'Engagement-First Design',
-      narrationAudioSrc: '',
+      narrationScript: 'Each piece of content is tuned for maximum reach using proven engagement patterns and trending formats. This organic approach reduces paid acquisition costs by forty to sixty percent.',
       componentId: 'viral',
       steps: [
         {
@@ -123,7 +124,7 @@ export const dayradePitch: JourneyData = {
       id: 'platform',
       title: 'Multi-Platform Distribution',
       shortSubtitle: 'Auto-Publishing Network',
-      narrationAudioSrc: '',
+      narrationScript: 'Content publishes simultaneously across twelve platforms including Instagram, YouTube, TikTok, X, LinkedIn, Reddit, and Discord. This creates premium sponsorship inventory across every channel, with human approval gates before all automated publishing.',
       componentId: 'platform',
       steps: [
         {
@@ -142,7 +143,7 @@ export const dayradePitch: JourneyData = {
       id: 'engagement',
       title: 'Automated Engagement',
       shortSubtitle: 'Smart Community Management',
-      narrationAudioSrc: '',
+      narrationScript: 'Our AI monitors and responds to relevant comments across all platforms, driving traffic back to your tournament dashboard. Comment-driven traffic converts at three times the rate of paid advertising, all with human oversight on every automated response.',
       componentId: 'engagement',
       steps: [
         {
@@ -165,7 +166,7 @@ export const dayradePitch: JourneyData = {
       id: 'global',
       title: 'Global Content Empire',
       shortSubtitle: 'Multilingual Reach',
-      narrationAudioSrc: '',
+      narrationScript: 'We produce native language content including podcasts, videos, and engagement in Chinese, Arabic, Spanish, Portuguese, Hindi, and more. This unlocks access to over four billion potential users in non-English speaking markets.',
       componentId: 'global',
       steps: [
         {
@@ -187,7 +188,7 @@ export const dayradePitch: JourneyData = {
       id: 'dashboard',
       title: 'Tournament Dashboard',
       shortSubtitle: 'Engagement Hub',
-      narrationAudioSrc: '',
+      narrationScript: 'All traffic flows to your branded tournament dashboard, where users compete, engage, and convert. Gamified onboarding increases sign-up completion by sixty-five percent, with full white-label brand customization.',
       componentId: 'dashboard',
       steps: [
         {
@@ -202,58 +203,10 @@ export const dayradePitch: JourneyData = {
       ]
     },
     {
-      id: 'locked',
-      title: 'Verification Gate',
-      shortSubtitle: 'Tournament Entry Required',
-      narrationAudioSrc: '',
-      componentId: 'locked',
-      steps: [
-        {
-          headline: 'Identity Verification',
-          body: 'Users must complete verification to access premium tournament features and rewards.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Verified users have 8x higher lifetime value' }
-      ]
-    },
-    {
-      id: 'unlocked',
-      title: 'Access Granted',
-      shortSubtitle: 'Welcome to the Arena',
-      narrationAudioSrc: '',
-      componentId: 'unlocked',
-      steps: [
-        {
-          headline: 'Full Platform Access',
-          body: 'Verified players unlock tournaments, leaderboards, rewards, and exclusive content.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Category Ownership Upside', text: 'Build defensible community moat with verified user base' }
-      ]
-    },
-    {
-      id: 'verified',
-      title: 'Verified Creator',
-      shortSubtitle: 'Identity Confirmed',
-      narrationAudioSrc: '',
-      componentId: 'verified',
-      steps: [
-        {
-          headline: 'Creator Credentials',
-          body: 'Verified creators earn badges, social cards, and enhanced visibility across the platform.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Brand Amplification', text: 'User-generated content amplifies brand reach 10x' }
-      ]
-    },
-    {
       id: 'join',
       title: 'Tournament Entry',
       shortSubtitle: 'Join the Competition',
-      narrationAudioSrc: '',
+      narrationScript: 'Players compete in daily, weekly, and monthly tournaments with real prizes and recognition. Tournament players show twelve times higher engagement compared to passive users, creating premium sponsorship opportunities.',
       componentId: 'join',
       steps: [
         {
@@ -269,23 +222,6 @@ export const dayradePitch: JourneyData = {
       roiCallouts: [
         { pillar: 'Customer Acquisition', text: 'Tournament players have 12x engagement vs. passive users' },
         { pillar: 'Sponsorship', text: 'Premium tournament sponsorship packages available' }
-      ]
-    },
-    {
-      id: 'loop',
-      title: 'Continuous Growth',
-      shortSubtitle: 'The Cycle Never Ends',
-      narrationAudioSrc: '',
-      componentId: 'loop',
-      steps: [
-        {
-          headline: 'Perpetual Content Engine',
-          body: 'The system runs 24/7, continuously creating, distributing, and engaging to drive growth.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Category Ownership Upside', text: 'Compounding content library builds long-term defensibility' },
-        { pillar: 'Employee Offset', text: 'Zero incremental headcount for 10x content output' }
       ]
     }
   ]

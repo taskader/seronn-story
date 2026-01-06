@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useRef, ReactNode } from 'react';
+import { createContext, useContext, useState, useCallback, useRef, useEffect, ReactNode } from 'react';
 import { JourneyData, JourneySection, JourneyStep, IndustryType } from '@/content/journeys/dayradePitch';
 
 interface ScrollytellingState {
@@ -6,6 +6,8 @@ interface ScrollytellingState {
   currentStepIndex: number;
   audioEnabled: boolean;
   isPlaying: boolean;
+  isLoadingAudio: boolean;
+  audioError: string | null;
   industry: IndustryType;
 }
 
@@ -36,52 +38,94 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
     currentStepIndex: 0,
     audioEnabled: false,
     isPlaying: false,
+    isLoadingAudio: false,
+    audioError: null,
     industry: 'propFirm'
   });
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCache = useRef<Record<string, string>>({});
 
   const currentSection = journey.sections[state.currentSectionIndex] || null;
   const currentStep = currentSection?.steps[state.currentStepIndex] || null;
   const totalSections = journey.sections.length;
   const totalSteps = currentSection?.steps.length || 0;
 
-  const playAudio = useCallback((src: string) => {
-    if (!state.audioEnabled || !src) return;
+  const generateAndPlayAudio = useCallback(async (section: JourneySection, isEnabled: boolean) => {
+    if (!isEnabled || !section.narrationScript) return;
+
+    const sectionId = section.id;
     
-    try {
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-      audioRef.current = new Audio(src);
-      audioRef.current.play().catch(() => {
-        // Silently fail if audio can't play
-      });
-      setState(prev => ({ ...prev, isPlaying: true }));
-      audioRef.current.onended = () => {
-        setState(prev => ({ ...prev, isPlaying: false }));
-      };
-    } catch {
-      // Don't block on audio errors
+    if (audioRef.current) {
+      audioRef.current.pause();
     }
-  }, [state.audioEnabled]);
+
+    if (audioCache.current[sectionId]) {
+      const audio = new Audio(audioCache.current[sectionId]);
+      audioRef.current = audio;
+      setState(prev => ({ ...prev, isPlaying: true, isLoadingAudio: false, audioError: null }));
+      audio.play().catch(() => {});
+      audio.onended = () => setState(prev => ({ ...prev, isPlaying: false }));
+      return;
+    }
+
+    setState(prev => ({ ...prev, isLoadingAudio: true, isPlaying: false, audioError: null }));
+
+    try {
+      const response = await fetch('/api/audio/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sectionId: section.id,
+          script: section.narrationScript,
+          voice: 'onyx'
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Failed to generate audio');
+      }
+
+      const data = await response.json();
+      const audioUrl = data.url;
+      audioCache.current[sectionId] = audioUrl;
+
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+      
+      audio.onerror = () => {
+        setState(prev => ({ ...prev, isPlaying: false, audioError: 'Audio playback failed' }));
+      };
+      
+      setState(prev => ({ ...prev, isPlaying: true, isLoadingAudio: false, audioError: null }));
+      audio.play().catch(() => {
+        setState(prev => ({ ...prev, isPlaying: false, audioError: 'Audio playback failed' }));
+      });
+      audio.onended = () => setState(prev => ({ ...prev, isPlaying: false }));
+    } catch (err) {
+      console.error('Audio generation error:', err);
+      const message = err instanceof Error ? err.message : 'Audio generation failed';
+      setState(prev => ({ ...prev, isLoadingAudio: false, audioError: message }));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (state.audioEnabled && currentSection?.narrationScript) {
+      generateAndPlayAudio(currentSection, state.audioEnabled);
+    }
+  }, [state.currentSectionIndex, state.audioEnabled, currentSection, generateAndPlayAudio]);
 
   const next = useCallback(() => {
     setState(prev => {
       const section = journey.sections[prev.currentSectionIndex];
       if (!section) return prev;
 
-      // If there are more steps in current section
       if (prev.currentStepIndex < section.steps.length - 1) {
         return { ...prev, currentStepIndex: prev.currentStepIndex + 1 };
       }
 
-      // Move to next section
       if (prev.currentSectionIndex < journey.sections.length - 1) {
-        const nextSection = journey.sections[prev.currentSectionIndex + 1];
-        if (nextSection?.narrationAudioSrc) {
-          playAudio(nextSection.narrationAudioSrc);
-        }
         return { 
           ...prev, 
           currentSectionIndex: prev.currentSectionIndex + 1, 
@@ -91,16 +135,14 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
       return prev;
     });
-  }, [journey, playAudio]);
+  }, [journey]);
 
   const back = useCallback(() => {
     setState(prev => {
-      // If there are previous steps in current section
       if (prev.currentStepIndex > 0) {
         return { ...prev, currentStepIndex: prev.currentStepIndex - 1 };
       }
 
-      // Move to previous section (last step)
       if (prev.currentSectionIndex > 0) {
         const prevSection = journey.sections[prev.currentSectionIndex - 1];
         return { 
@@ -116,24 +158,20 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
   const goToSection = useCallback((index: number) => {
     if (index >= 0 && index < journey.sections.length) {
-      const section = journey.sections[index];
-      if (section?.narrationAudioSrc && state.audioEnabled) {
-        playAudio(section.narrationAudioSrc);
-      }
       setState(prev => ({ 
         ...prev, 
         currentSectionIndex: index, 
         currentStepIndex: 0 
       }));
     }
-  }, [journey, state.audioEnabled, playAudio]);
+  }, [journey]);
 
   const toggleAudio = useCallback(() => {
     setState(prev => {
       if (prev.audioEnabled && audioRef.current) {
         audioRef.current.pause();
       }
-      return { ...prev, audioEnabled: !prev.audioEnabled, isPlaying: false };
+      return { ...prev, audioEnabled: !prev.audioEnabled, isPlaying: false, isLoadingAudio: false, audioError: null };
     });
   }, []);
 

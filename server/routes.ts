@@ -3,6 +3,11 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
+import OpenAI from "openai";
+import fs from "fs";
+import path from "path";
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function registerRoutes(
   httpServer: Server,
@@ -28,6 +33,62 @@ export async function registerRoutes(
         });
       }
       throw err;
+    }
+  });
+
+  // Audio narration generation endpoint
+  const audioSchema = z.object({
+    sectionId: z.string(),
+    script: z.string(),
+    voice: z.enum(['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer']).default('onyx'),
+  });
+
+  const audioDir = path.join(process.cwd(), 'public', 'audio');
+  if (!fs.existsSync(audioDir)) {
+    fs.mkdirSync(audioDir, { recursive: true });
+  }
+
+  app.post('/api/audio/generate', async (req, res) => {
+    try {
+      const { sectionId, script, voice } = audioSchema.parse(req.body);
+      
+      const filename = `${sectionId}.mp3`;
+      const filepath = path.join(audioDir, filename);
+      
+      // Check if already cached
+      if (fs.existsSync(filepath)) {
+        return res.json({ url: `/api/audio/${sectionId}`, cached: true });
+      }
+
+      // Generate audio with OpenAI TTS
+      const mp3 = await openai.audio.speech.create({
+        model: 'tts-1',
+        voice: voice,
+        input: script,
+      });
+
+      const buffer = Buffer.from(await mp3.arrayBuffer());
+      fs.writeFileSync(filepath, buffer);
+
+      res.json({ url: `/api/audio/${sectionId}`, cached: false });
+    } catch (err) {
+      console.error('Audio generation error:', err);
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: 'Invalid request body' });
+      }
+      res.status(500).json({ message: 'Failed to generate audio' });
+    }
+  });
+
+  app.get('/api/audio/:sectionId', async (req, res) => {
+    const { sectionId } = req.params;
+    const filename = `${sectionId}.mp3`;
+    const filepath = path.join(audioDir, filename);
+    
+    if (fs.existsSync(filepath)) {
+      res.sendFile(filepath);
+    } else {
+      res.status(404).json({ message: 'Audio not found' });
     }
   });
 
