@@ -2,11 +2,22 @@
 
 ## Overview
 
-This is a scrollytelling pitch site for Dayrade, a trading tournament platform. The application presents an animated, scroll-driven narrative showcasing AI-powered content production capabilities including automated video editing, social media distribution, multi-language podcasts, and engagement automation. The site serves as a sales pitch tool that can be tailored per industry vertical (Prop Firms, Broker/Exchanges, Crypto Casinos).
+This is a multi-page scrollytelling pitch site for Dayrade, a trading tournament platform. The application presents an animated, scroll-driven narrative showcasing AI-powered content production capabilities including automated video editing, social media distribution, multi-language podcasts, and engagement automation. The site serves as a sales pitch tool that can be tailored per industry vertical (Prop Firms, Broker/Exchanges, Crypto Casinos).
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Site Structure
+
+The site is organized into 7 distinct pages, each with its own scrollytelling experience:
+- **/** - Overview page introducing Dayrade platform capabilities
+- **/engine** - Content Engine details on automated production pipeline
+- **/funnel** - Tournament Funnel showing customer acquisition mechanics
+- **/league** - League System explaining tournament structure and rewards
+- **/roi** - ROI Calculator with interactive 5-pillar value projections
+- **/terms** - Partnership Terms and commercial structure overview
+- **/apply** - Access Request form for potential partners
 
 ## System Architecture
 
@@ -15,11 +26,14 @@ Preferred communication style: Simple, everyday language.
 - **Wouter** for client-side routing (lightweight alternative to React Router)
 - **Framer Motion** for scroll-linked animations and complex transitions
 - **Shadcn/UI** component library with Radix UI primitives
-- **TanStack Query** for server state management
+- **TanStack Query** for server state management and mutations
 - **Tailwind CSS** with custom design tokens for a dark cinematic aesthetic
+- **TopNav** component with sticky navigation across all pages
 
 ### Scrollytelling System
 - Data-driven journey schema in `client/src/content/journeys/` defines ordered sections with steps, ROI callouts, and industry-specific copy overrides
+- Journey schemas exist for: overview, engine, funnel, league
+- Reusable `ScrollytellingPage` and `GenericSection` components for consistent rendering
 - React Context (`ScrollytellingContext`) manages navigation state, audio playback, and industry selection
 - Components render dynamically based on schema definitions with optional popup triggers for proof points
 
@@ -27,13 +41,15 @@ Preferred communication style: Simple, everyday language.
 - **Express.js** server with TypeScript
 - RESTful API pattern with typed routes defined in `shared/routes.ts`
 - Zod schemas for request/response validation
+- OpenAI TTS integration for audio narration generation
 - Production build bundles server with esbuild for optimized cold starts
 
 ### Data Storage
 - **PostgreSQL** database via `DATABASE_URL` environment variable
 - **Drizzle ORM** for type-safe database operations
 - Schema defined in `shared/schema.ts` with Zod integration via drizzle-zod
-- Currently stores email subscribers for waitlist functionality
+- **subscribers** table for waitlist emails
+- **access_requests** table for partnership inquiries
 
 ### Build System
 - Vite handles frontend bundling with React plugin
