@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, ComponentType } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Volume2, VolumeX, Play, X, Lock, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { Volume2, VolumeX, Lock, ExternalLink, Play as PlayIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
   SERONN_DAYRADE_LANDING, 
@@ -60,26 +60,80 @@ function getStepContent(step: LandingStep, industry: IndustryMode): LandingStep 
   };
 }
 
+function KeyboardArrows({ isHovered }: { isHovered: boolean }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <div 
+        className={`w-8 h-8 rounded border flex items-center justify-center transition-all ${
+          isHovered ? 'border-white/30 bg-white/5' : 'border-transparent'
+        }`}
+      >
+        {isHovered && (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M6 2L10 8H2L6 2Z" fill="currentColor" className="text-white/30" />
+          </svg>
+        )}
+      </div>
+      
+      <div className="flex gap-1">
+        <div 
+          className={`w-8 h-8 rounded border flex items-center justify-center transition-all ${
+            isHovered ? 'border-white/30 bg-white/5' : 'border-transparent'
+          }`}
+        >
+          {isHovered && (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6L8 2V10L2 6Z" fill="currentColor" className="text-white/30" />
+            </svg>
+          )}
+        </div>
+        
+        <div 
+          className={`w-8 h-8 rounded border flex items-center justify-center transition-all ${
+            isHovered 
+              ? 'border-cyan-400 bg-cyan-500/20 text-cyan-400' 
+              : 'border-white/20 bg-white/5 text-white/60'
+          }`}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M6 10L2 4H10L6 10Z" fill="currentColor" />
+          </svg>
+        </div>
+        
+        <div 
+          className={`w-8 h-8 rounded border flex items-center justify-center transition-all ${
+            isHovered ? 'border-white/30 bg-white/5' : 'border-transparent'
+          }`}
+        >
+          {isHovered && (
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M10 6L4 10V2L10 6Z" fill="currentColor" className="text-white/30" />
+            </svg>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PitchLanding() {
-  const [currentStep, setCurrentStep] = useState(0);
   const [industry, setIndustry] = useState<IndustryMode>('prop');
   const [audioEnabled, setAudioEnabled] = useState(false);
+  const [autoMode, setAutoMode] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalStep, setModalStep] = useState<LandingStep | null>(null);
+  const [currentSection, setCurrentSection] = useState(0);
+  const [buttonHovered, setButtonHovered] = useState(false);
   const [termsUnlocked, setTermsUnlocked] = useState(() => {
     return localStorage.getItem('termsUnlocked') === 'true';
   });
-  const [maxReachedStep, setMaxReachedStep] = useState(() => {
-    const saved = localStorage.getItem('maxReachedStep');
-    return saved ? parseInt(saved, 10) : 0;
-  });
   
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   
   const steps = SERONN_DAYRADE_LANDING.steps;
-  const currentStepData = getStepContent(steps[currentStep], industry);
-  const VisualComponent = VISUAL_REGISTRY[currentStepData.visualKey];
 
   const stopSpeech = useCallback(() => {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -88,7 +142,14 @@ export default function PitchLanding() {
     setIsPlaying(false);
   }, []);
 
-  const speakNarration = useCallback((text: string) => {
+  const scrollToSection = useCallback((index: number) => {
+    const section = sectionRefs.current[index];
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  const speakNarration = useCallback((text: string, sectionIndex: number) => {
     if (!audioEnabled || typeof window === 'undefined' || !window.speechSynthesis) return;
     
     stopSpeech();
@@ -99,63 +160,55 @@ export default function PitchLanding() {
     utterance.volume = 0.8;
     
     utterance.onstart = () => setIsPlaying(true);
-    utterance.onend = () => setIsPlaying(false);
+    utterance.onend = () => {
+      setIsPlaying(false);
+      if (autoMode && sectionIndex < steps.length - 1) {
+        setTimeout(() => scrollToSection(sectionIndex + 1), 500);
+      }
+    };
     utterance.onerror = () => setIsPlaying(false);
     
     speechRef.current = utterance;
     window.speechSynthesis.speak(utterance);
-  }, [audioEnabled, stopSpeech]);
+  }, [audioEnabled, autoMode, stopSpeech, scrollToSection, steps.length]);
 
   useEffect(() => {
-    if (audioEnabled && currentStepData.narration.text) {
-      speakNarration(currentStepData.narration.text);
-    }
-    return () => stopSpeech();
-  }, [currentStep, audioEnabled, currentStepData.narration.text, speakNarration, stopSpeech]);
-
-  useEffect(() => {
-    if (currentStep > maxReachedStep) {
-      setMaxReachedStep(currentStep);
-      localStorage.setItem('maxReachedStep', currentStep.toString());
-    }
-    if (currentStep >= 17 && !termsUnlocked) {
-      localStorage.setItem('termsUnlocked', 'true');
-      setTermsUnlocked(true);
-    }
-  }, [currentStep, termsUnlocked, maxReachedStep]);
-
-  const goToStep = useCallback((stepIndex: number) => {
-    if (stepIndex <= maxReachedStep) {
-      setCurrentStep(stepIndex);
-    }
-  }, [maxReachedStep]);
-
-  const goToNextStep = useCallback(() => {
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(prev => prev + 1);
-    }
-  }, [currentStep, steps.length]);
-
-  const goToPrevStep = useCallback(() => {
-    if (currentStep > 0) {
-      setCurrentStep(prev => prev - 1);
-    }
-  }, [currentStep]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === ' ') {
-        e.preventDefault();
-        goToNextStep();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        goToPrevStep();
+    const handleScroll = () => {
+      const scrollTop = containerRef.current?.scrollTop || window.scrollY;
+      const windowHeight = window.innerHeight;
+      
+      for (let i = 0; i < sectionRefs.current.length; i++) {
+        const section = sectionRefs.current[i];
+        if (section) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= windowHeight * 0.5 && rect.bottom >= windowHeight * 0.5) {
+            if (currentSection !== i) {
+              setCurrentSection(i);
+              
+              if (i >= 17 && !termsUnlocked) {
+                localStorage.setItem('termsUnlocked', 'true');
+                setTermsUnlocked(true);
+              }
+            }
+            break;
+          }
+        }
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToNextStep, goToPrevStep]);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentSection, termsUnlocked]);
+
+  useEffect(() => {
+    if (audioEnabled && currentSection >= 0 && currentSection < steps.length) {
+      const stepData = getStepContent(steps[currentSection], industry);
+      if (stepData.narration.text) {
+        speakNarration(stepData.narration.text, currentSection);
+      }
+    }
+    return () => stopSpeech();
+  }, [currentSection, audioEnabled, industry, steps, speakNarration, stopSpeech]);
 
   const toggleAudio = () => {
     if (audioEnabled) {
@@ -164,12 +217,27 @@ export default function PitchLanding() {
     setAudioEnabled(!audioEnabled);
   };
 
-  const progress = ((currentStep + 1) / steps.length) * 100;
+  const toggleAutoMode = () => {
+    setAutoMode(!autoMode);
+  };
+
+  const handleContinueClick = () => {
+    if (currentSection < steps.length - 1) {
+      scrollToSection(currentSection + 1);
+    }
+  };
+
+  const openModal = (step: LandingStep) => {
+    setModalStep(step);
+    setModalOpen(true);
+  };
+
+  const progress = ((currentSection + 1) / steps.length) * 100;
 
   return (
     <div 
       ref={containerRef} 
-      className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black text-white relative overflow-hidden"
+      className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black text-white"
     >
       <div className="fixed top-0 left-0 right-0 h-1 bg-white/10 z-50">
         <motion.div 
@@ -205,6 +273,18 @@ export default function PitchLanding() {
           </div>
 
           <div className="flex items-center gap-3">
+            <button
+              onClick={toggleAutoMode}
+              className={`px-3 py-1 rounded-full text-xs font-medium transition-all border ${
+                autoMode 
+                  ? 'bg-purple-500/20 text-purple-400 border-purple-500/30' 
+                  : 'text-white/40 border-white/10 hover:text-white/60'
+              }`}
+              data-testid="button-auto-mode"
+            >
+              Auto
+            </button>
+            
             <Button 
               size="icon" 
               variant="ghost" 
@@ -232,109 +312,116 @@ export default function PitchLanding() {
       </header>
 
       <div className="fixed left-4 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col gap-2">
-        {steps.map((step, index) => {
-          const isAccessible = index <= maxReachedStep;
-          return (
-            <button
-              key={step.id}
-              onClick={() => goToStep(index)}
-              disabled={!isAccessible}
-              className={`w-2 h-2 rounded-full transition-all ${
-                index === currentStep 
-                  ? 'bg-cyan-400 scale-150' 
-                  : index <= maxReachedStep 
-                    ? 'bg-cyan-400/40 cursor-pointer' 
-                    : 'bg-white/10 cursor-not-allowed'
-              }`}
-              data-testid={`step-dot-${index}`}
-            />
-          );
-        })}
+        {steps.map((step, index) => (
+          <button
+            key={step.id}
+            onClick={() => scrollToSection(index)}
+            className={`w-2 h-2 rounded-full transition-all ${
+              index === currentSection 
+                ? 'bg-cyan-400 scale-150' 
+                : index < currentSection 
+                  ? 'bg-cyan-400/40' 
+                  : 'bg-white/20'
+            }`}
+            data-testid={`step-dot-${index}`}
+          />
+        ))}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentStep}
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -50 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="min-h-screen flex flex-col items-center justify-center px-4 pt-20 pb-32"
-        >
-          <div className="max-w-4xl w-full text-center mb-8">
+      {steps.map((step, index) => {
+        const stepData = getStepContent(step, industry);
+        const VisualComponent = VISUAL_REGISTRY[stepData.visualKey];
+        
+        return (
+          <section
+            key={step.id}
+            id={`section-${index}`}
+            ref={el => { sectionRefs.current[index] = el; }}
+            className="min-h-screen flex flex-col items-center justify-center px-4 py-20"
+          >
             <motion.div 
-              className="text-white/40 text-sm font-mono mb-4"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
+              className="max-w-4xl w-full"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6 }}
             >
-              {currentStep + 1} / {steps.length}
+              <div className="text-center mb-8">
+                <div className="text-white/40 text-sm font-mono mb-4">
+                  {index + 1} / {steps.length}
+                </div>
+
+                {stepData.bigLines.map((line, i) => (
+                  <h2
+                    key={i}
+                    className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 mb-4"
+                  >
+                    {line}
+                  </h2>
+                ))}
+              </div>
+
+              <div className="w-full max-w-3xl mx-auto mb-8">
+                {VisualComponent && (
+                  <VisualComponent scrollProgress={index / steps.length} chapterProgress={1} />
+                )}
+              </div>
+
+              <div className="max-w-2xl mx-auto grid gap-3">
+                {stepData.bodyBullets.map((bullet, i) => (
+                  <div key={i} className="flex items-start gap-3 text-left">
+                    <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0" />
+                    <span className="text-white/70 text-sm md:text-base">{bullet}</span>
+                  </div>
+                ))}
+              </div>
+
+              {stepData.modal && (
+                <div className="mt-8 text-center">
+                  <Button 
+                    variant="outline" 
+                    onClick={() => openModal(stepData)}
+                    className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
+                    data-testid={`button-view-example-${index}`}
+                  >
+                    <PlayIcon className="w-4 h-4 mr-2" />
+                    {stepData.modal.label}
+                  </Button>
+                </div>
+              )}
             </motion.div>
+          </section>
+        );
+      })}
 
-            {currentStepData.bigLines.map((line, i) => (
-              <motion.h1
-                key={i}
-                className="text-3xl md:text-5xl lg:text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + i * 0.1 }}
-              >
-                {line}
-              </motion.h1>
-            ))}
-          </div>
-
-          <motion.div 
-            className="w-full max-w-3xl mb-8"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            {VisualComponent && (
-              <VisualComponent scrollProgress={currentStep / steps.length} chapterProgress={1} />
-            )}
-          </motion.div>
-
-          <motion.div 
-            className="max-w-2xl grid gap-3"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            {currentStepData.bodyBullets.map((bullet, i) => (
-              <motion.div
-                key={i}
-                className="flex items-start gap-3 text-left"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0" />
-                <span className="text-white/70 text-sm md:text-base">{bullet}</span>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {currentStepData.modal && (
-            <motion.div
-              className="mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
+      <section className="min-h-[50vh] flex flex-col items-center justify-center px-4 pb-20">
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <Link href="/apply">
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white border-0"
+              data-testid="button-request-access"
             >
-              <Button 
-                variant="outline" 
-                onClick={() => setModalOpen(true)}
-                className="border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
-                data-testid="button-view-example"
-              >
-                <Play className="w-4 h-4 mr-2" />
-                {currentStepData.modal.label}
-              </Button>
-            </motion.div>
+              <ExternalLink className="w-4 h-4 mr-2" />
+              Request Partner Vault Access
+            </Button>
+          </Link>
+          {termsUnlocked && (
+            <div className="mt-4">
+              <Link href="/terms">
+                <Button variant="ghost" size="sm" className="text-white/60" data-testid="link-view-terms">
+                  Or view unlocked terms
+                </Button>
+              </Link>
+            </div>
           )}
         </motion.div>
-      </AnimatePresence>
+      </section>
 
       {isPlaying && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40">
@@ -349,70 +436,46 @@ export default function PitchLanding() {
                 />
               ))}
             </div>
-            <span className="text-white/60 text-xs">Playing narration...</span>
+            <span className="text-white/60 text-xs">
+              {autoMode ? 'Auto-playing...' : 'Playing narration...'}
+            </span>
           </div>
         </div>
       )}
 
-      {currentStep < steps.length - 1 && (
-        <motion.button
-          onClick={goToNextStep}
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          data-testid="button-next-step"
+      {currentSection < steps.length - 1 && (
+        <button
+          onClick={handleContinueClick}
+          onMouseEnter={() => setButtonHovered(true)}
+          onMouseLeave={() => setButtonHovered(false)}
+          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 text-white/60 hover:text-white transition-colors group"
+          data-testid="button-continue"
         >
-          <span className="text-sm">Continue</span>
-          <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-md">
-            <ChevronDown className="w-6 h-6" />
-          </div>
-        </motion.button>
-      )}
-
-      {currentStep === steps.length - 1 && (
-        <motion.div
-          className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <Link href="/apply">
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white border-0"
-              data-testid="button-request-access"
-            >
-              <ExternalLink className="w-4 h-4 mr-2" />
-              Request Partner Vault Access
-            </Button>
-          </Link>
-          {termsUnlocked && (
-            <Link href="/terms">
-              <Button variant="ghost" size="sm" className="text-white/60" data-testid="link-view-terms">
-                Or view unlocked terms
-              </Button>
-            </Link>
-          )}
-        </motion.div>
+          <KeyboardArrows isHovered={buttonHovered} />
+          <span className={`text-xs transition-opacity ${buttonHovered ? 'opacity-100' : 'opacity-60'}`}>
+            click now to continue
+          </span>
+        </button>
       )}
 
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
         <DialogContent className="bg-slate-900 border-white/10 max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-white">
-              {currentStepData.modal?.label || "Example"}
+              {modalStep?.modal?.label || "Example"}
             </DialogTitle>
           </DialogHeader>
           <div className="aspect-video bg-black/50 rounded-lg flex items-center justify-center border border-white/10">
-            {currentStepData.modal?.type === 'video' ? (
+            {modalStep?.modal?.type === 'video' ? (
               <div className="text-center">
-                <Play className="w-16 h-16 text-white/40 mx-auto mb-4" />
+                <PlayIcon className="w-16 h-16 text-white/40 mx-auto mb-4" />
                 <p className="text-white/60 text-sm">Video placeholder</p>
-                <p className="text-white/40 text-xs mt-1">{currentStepData.modal.src}</p>
+                <p className="text-white/40 text-xs mt-1">{modalStep.modal.src}</p>
               </div>
-            ) : currentStepData.modal?.type === 'demo' ? (
+            ) : modalStep?.modal?.type === 'demo' ? (
               <div className="text-center">
                 <div className="text-white/60 text-sm mb-2">Interactive Demo</div>
-                <p className="text-white/40 text-xs">{currentStepData.modal.demoKey}</p>
+                <p className="text-white/40 text-xs">{modalStep.modal.demoKey}</p>
               </div>
             ) : (
               <div className="text-white/40">Image placeholder</div>
