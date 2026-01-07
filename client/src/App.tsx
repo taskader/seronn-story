@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { TopNav } from "@/components/TopNav";
 import { AccessProvider, ProtectedRoute } from "@/context/AccessContext";
 import NotFound from "@/pages/not-found";
-import Overview from "@/pages/Overview";
+import PitchLanding from "@/pages/PitchLanding";
 import Terms from "@/pages/Terms";
 import Apply from "@/pages/Apply";
 import FAQ from "@/pages/FAQ";
@@ -17,15 +17,19 @@ import InternalOnboarding from "@/pages/InternalOnboarding";
 import InternalSponsorship from "@/pages/InternalSponsorship";
 import InternalROI from "@/pages/InternalROI";
 import InternalTerms from "@/pages/InternalTerms";
+import Vault from "@/pages/Vault";
+import VaultAccess from "@/pages/VaultAccess";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Overview} />
+      <Route path="/" component={PitchLanding} />
       <Route path="/terms" component={Terms} />
       <Route path="/faq" component={FAQ} />
       <Route path="/apply" component={Apply} />
       <Route path="/access/:token" component={AccessGrant} />
+      <Route path="/vault-access" component={VaultAccess} />
+      <Route path="/vault" component={Vault} />
       
       <Route path="/internal">
         <ProtectedRoute><InternalHub /></ProtectedRoute>
