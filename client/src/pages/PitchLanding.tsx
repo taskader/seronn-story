@@ -210,6 +210,25 @@ export default function PitchLanding() {
     return () => stopSpeech();
   }, [currentSection, audioEnabled, industry, steps, speakNarration, stopSpeech]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentSection < steps.length - 1) {
+          scrollToSection(currentSection + 1);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentSection > 0) {
+          scrollToSection(currentSection - 1);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [currentSection, steps.length, scrollToSection]);
+
   const toggleAudio = () => {
     if (audioEnabled) {
       stopSpeech();
