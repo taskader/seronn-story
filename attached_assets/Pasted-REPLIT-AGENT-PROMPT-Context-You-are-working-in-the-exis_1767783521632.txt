@@ -1,0 +1,417 @@
+REPLIT AGENT PROMPT
+
+Context
+You are working in the existing Launch-Pad repo. The last iteration replaced beautiful animated illustrations with generic text. Undo that regression. Restore the animated illustration components and build a single landing page scrollytelling narrative with audio that autoplays per step.
+
+Non negotiables
+- Do not replace animations with text-only sections.
+- Reuse existing animated illustration components in the repo (clusters, engine visuals, pipelines, etc). If a specific visual is missing, create a new animated illustration component in the same style, do not downgrade.
+- Copy must be accurate to what is described here. Do not invent stats, partners, citations, or random schedules.
+- No licensed wagering language. Use “points-based predictive side challenges” only.
+- Include “human-in-the-loop approval” wherever outbound media or responses are mentioned.
+- Public and gated content must be different. Vault is deeper, public is punchy.
+
+Goal
+Build a single landing page experience that:
+1) Opens with a clean splash and 3 to 6 giant highlight lines
+2) User clicks an audio toggle (or audio starts if enabled)
+3) User uses Down to advance step by step
+4) On each step, the matching narration autoplays and the matching animated illustration renders
+5) Optional “View Example” opens a modal with either:
+   - a short embedded video placeholder
+   - or a screenshot placeholder
+   - or a mini interactive demo component
+6) At the end, show an “Unlock Terms” progress bar (based on steps completed)
+7) Terms section is locked until the user reaches the final step
+8) Full Term Sheet and Vault content require an Access Code gate (simple, localStorage)
+
+Industry Modes
+There are 3 modes that change copy only (layout stays identical):
+- Prop Firm
+- Broker/Exchange
+- Crypto Casino
+Add a simple selector (tabs). Mode switches QAE definition and partner-specific value statements in a few steps.
+
+Implementation plan
+A) Create a new manifest file that contains the entire landing flow: step order, on-screen copy, narration text, visual component key, and popup key.
+B) Update the scrollytelling system to render from this manifest.
+C) Restore and map animated illustration components for each step using visual keys.
+D) Implement audio autoplay per step. Use real audio files if present, else fall back to browser SpeechSynthesis using the narration text.
+E) Implement modals for “View Example”.
+F) Implement gating:
+   - Terms unlock: localStorage.termsUnlocked=true when final step reached
+   - Vault unlock: access code input sets localStorage.vaultAccess=true
+G) Add a separate Vault route with deeper journeys rendered in the same scrollytelling style.
+
+Create this manifest exactly
+Create file: client/src/content/pitch/seronnDayradeLanding.ts
+
+Export a constant named SERONN_DAYRADE_LANDING with this shape:
+- meta: { title, subtitle }
+- industries: ["prop", "broker", "casino"]
+- qaeDefinitions: per industry
+- steps: array of step objects
+Step object fields:
+- id: string
+- title: string (short)
+- bigLines: string[] (1 to 3 lines, for large text)
+- bodyBullets: string[] (3 to 6 bullets)
+- narration: { text: string, secondsEstimate?: number }
+- visualKey: string (must map to an animated illustration component)
+- modal?: { label: string, type: "video"|"image"|"demo", src?: string, demoKey?: string }
+- industryOverrides?: { prop?: PartialStepCopy, broker?: PartialStepCopy, casino?: PartialStepCopy }
+PartialStepCopy fields allowed:
+- bigLines, bodyBullets, narration.text
+
+Now define the content:
+
+META
+title: "Seronn built Dayrade"
+subtitle: "An autonomous finance esports engine that turns markets into a broadcast league and turns viewers into verified players for one exclusive partner."
+
+QAE DEFINITIONS
+prop: "Qualified Acquisition Event: Paid challenge purchase (evaluation), not funded trader."
+broker: "Qualified Acquisition Event: Verified account plus first trade executed (illustrative minimum notional threshold)."
+casino: "Qualified Acquisition Event: First time deposit with basic verification (illustrative minimum deposit threshold)."
+
+LANDING STEPS (in this exact order)
+
+STEP 0
+id: "splash"
+title: "The world’s biggest game becomes a sport"
+bigLines:
+- "Finance is the biggest game in the world"
+- "Dayrade turns it into a broadcast league"
+- "Built to run autonomously, at scale"
+bodyBullets:
+- "Three divisions: Novice, Enthusiast, Pro"
+- "Always-on shows, clips, and community engagement"
+- "A seamless funnel from viewer to verified player"
+- "One partner can own the category"
+narration.text:
+"Welcome. This is Dayrade, built by Seronn. We turn live markets into a real sport with divisions, storylines, and broadcast content. The engine is designed to run autonomously at scale with a responsible human approval layer. The result is a league that converts viewers into verified players and ultimately into customers of one exclusive partner."
+visualKey: "HeroStadium" (if not present, create a premium animated hero illustration in the same style)
+
+STEP 1
+id: "signals"
+title: "Signals in"
+bigLines:
+- "We capture what traders care about"
+bodyBullets:
+- "We watch the most active public day trading conversations"
+- "Topics, tickers, catalysts, and sentiment"
+- "Sources include major social channels and communities"
+- "This becomes the daily content and tournament narrative"
+narration.text:
+"Every day starts with signals. We monitor the most active public day trading conversations and extract the topics traders are already obsessed with. That becomes the raw material for the show, the clips, and the league story."
+visualKey: "SourceCluster"
+modal: { label: "View Example", type: "demo", demoKey: "SignalsDemo" }
+
+STEP 2
+id: "compliance"
+title: "Human approval layer"
+bigLines:
+- "Automation with responsible controls"
+bodyBullets:
+- "We apply brand safety and compliance checks"
+- "Human-in-the-loop approval for outbound media is available"
+- "We avoid sensitive claims and keep messaging brand-safe"
+- "This is designed for enterprise partners"
+narration.text:
+"Before anything goes out, we apply brand safety and compliance checks. We also support a human-in-the-loop approval step for outbound publishing and responses. That is how we keep this enterprise safe while remaining autonomous."
+visualKey: "ComplianceGate"
+
+STEP 3
+id: "script"
+title: "Daily show plan"
+bigLines:
+- "Signals become a structured script"
+bodyBullets:
+- "Daily outline built from what the market is doing now"
+- "Segments for setups, risk, and narrative"
+- "Commentator roles and beats are assigned"
+- "Designed to be repeatable, consistent, and fast"
+narration.text:
+"We convert signals into a structured show plan. The goal is consistency and speed. The system builds segments, assigns beats, and prepares the commentator flow so production is predictable and scalable."
+visualKey: "AIEngine"
+
+STEP 4
+id: "podcast"
+title: "Autonomous show production"
+bigLines:
+- "We build our own influencer talent"
+bodyBullets:
+- "On-air commentators are persistent character brands"
+- "They appear in the main show, shorts, and post-match analysis"
+- "This replaces the need to pay external influencers"
+- "A full media operation without full media headcount"
+narration.text:
+"The show is produced using on-air commentator characters designed as influencer brands. Instead of paying for influencers, we build our own talent. Those characters are used everywhere: the main show, shorts, and analysis formats."
+visualKey: "PodcastStudio"
+modal: { label: "Watch Sample", type: "video", src: "/media/sample-podcast.mp4" }
+
+STEP 5
+id: "clips"
+title: "Clip factory"
+bigLines:
+- "One show becomes many assets"
+bodyBullets:
+- "Shorts are generated automatically from the show"
+- "Captions, hooks, and formats are created per platform"
+- "Thumbnails and titles are generated"
+- "Everything stays brand-safe with the approval layer"
+narration.text:
+"Next, the show becomes a clip factory. We generate shorts with captions, hooks, and platform-specific formatting. The output looks like a full production team made it, but it is automated and reviewable."
+visualKey: "ViralClips"
+modal: { label: "View Clip Set", type: "demo", demoKey: "ClipsDemo" }
+
+STEP 6
+id: "distribution"
+title: "Distribution matrix"
+bigLines:
+- "Full social coverage"
+bodyBullets:
+- "Content is distributed across major social platforms"
+- "Scheduling is automated and consistent"
+- "Every piece points back to the league and the partner"
+- "Brand amplification becomes always-on"
+narration.text:
+"Distribution is automated across the full platform set. The purpose is always-on brand amplification that drives viewers back into the league experience and toward signup."
+visualKey: "PlatformCluster"
+
+STEP 7
+id: "engagement"
+title: "Auto engagement"
+bigLines:
+- "Comments become conversations"
+bodyBullets:
+- "We monitor replies and engagement"
+- "We draft responses designed to increase reach"
+- "Human-in-the-loop approval is available before posting"
+- "Community interaction is continuous, not occasional"
+narration.text:
+"Engagement is where most brands fall behind. We monitor replies and generate responses designed to increase reach and continue the conversation. A human approval step can be used before anything posts."
+visualKey: "AutoEngagement"
+modal: { label: "See Engagement Flow", type: "demo", demoKey: "EngagementDemo" }
+
+STEP 8
+id: "multilingual"
+title: "Multilingual expansion"
+bigLines:
+- "The same engine, every language"
+bodyBullets:
+- "We can generate content in multiple languages"
+- "Localized hooks and platform conventions"
+- "Expands reach without expanding headcount"
+- "Turns one league into global distribution"
+narration.text:
+"The engine can run in multiple languages. That means global expansion without scaling teams linearly. One league can generate global distribution with localized content."
+visualKey: "GlobalAudience"
+
+STEP 9
+id: "viewer"
+title: "Viewer entry"
+bigLines:
+- "Anyone can watch"
+bodyBullets:
+- "Visitors can view the league and content without signing up"
+- "Watching builds curiosity and trust"
+- "Interaction is gated behind signup"
+- "This keeps the funnel low friction"
+narration.text:
+"People can watch without signing up. That removes friction. But interaction is gated behind signup, so curiosity turns into registration for tangible benefits."
+visualKey: "TournamentJoin"
+
+STEP 10
+id: "viewer-to-user"
+title: "Why they sign up"
+bigLines:
+- "Identity and rewards, instantly"
+bodyBullets:
+- "They choose their handle and get a personal player card page"
+- "They receive a spirit-animal avatar that reflects style and identity"
+- "They receive starter reward points"
+- "They can follow, react, and post inside the platform"
+- "Starter points are valuable but not enough to enter tournaments"
+narration.text:
+"Signup is not a generic account. It is identity. Users pick a handle, receive a player card page, and get a spirit-animal avatar. They also get starter reward points and the ability to follow and post. Points are valuable, but intentionally not enough for tournament entry. That creates a reason to engage and share."
+visualKey: "IdentityCard"
+modal: { label: "See Player Card", type: "demo", demoKey: "PlayerCardDemo" }
+
+STEP 11
+id: "user-ui"
+title: "User interaction"
+bigLines:
+- "The UI nudges engagement"
+bodyBullets:
+- "Users can interact, react, follow, and post"
+- "They earn points through participation and sharing"
+- "They unlock cosmetics, upgrades, and perks"
+- "The platform converts users into advocates early"
+narration.text:
+"Once someone is a user, the UI nudges participation. They interact, earn points, and unlock upgrades. The system is designed to turn users into advocates early, instead of pushing them to buy immediately."
+visualKey: "Dashboard"
+
+STEP 12
+id: "user-to-verified"
+title: "Why they verify"
+bigLines:
+- "Status unlocks"
+bodyBullets:
+- "Verified badge tier increases credibility"
+- "Higher earning potential for reward points"
+- "Access to advanced features and side challenges using points"
+- "Sets up the transition to player eligibility"
+narration.text:
+"Verification is about status and unlocks. Verified users gain credibility, earn more points, and can access advanced features like points-based predictive side challenges. It also prepares them for player eligibility."
+visualKey: "VerificationGate"
+
+STEP 13
+id: "verified-to-player"
+title: "One click to become a client"
+bigLines:
+- "Seamless partner onboarding"
+bodyBullets:
+- "Verification clears the path to player status"
+- "Player onboarding becomes a single, simple action"
+- "This is where users become clients of the exclusive partner"
+- "Frictionless, not brute force selling"
+narration.text:
+"Verified users are now ready to become players. This is where the partner integration shines. Player onboarding becomes a single, simple action, and that is the moment they become a client of the exclusive partner. It is seamless and guided, not brute force selling."
+visualKey: "OneClickOnboard"
+
+STEP 14
+id: "league"
+title: "The league"
+bigLines:
+- "A real sport structure"
+bodyBullets:
+- "Divisions: Novice, Enthusiast, Pro"
+- "Season structure, storylines, and progression"
+- "Live broadcasts plus post-match analysis"
+- "Special formats are already supported"
+narration.text:
+"Now the league. Three divisions, seasons, progression, and live broadcasts with post-match analysis. Special tournament formats are already supported so the league stays fresh and competitive."
+visualKey: "LeagueLadder"
+modal: { label: "See League Format", type: "demo", demoKey: "LeagueDemo" }
+
+STEP 15
+id: "rewards-utility"
+title: "Reward points feel valuable"
+bigLines:
+- "Points unlock real value"
+bodyBullets:
+- "Free or discounted tournament entry"
+- "Avatar upgrades and variants"
+- "Profile cosmetics and limited badges"
+- "Merch design unlocks: hats and shirts (users pay materials)"
+- "Highlight boosts and featured placement perks"
+narration.text:
+"Points are not cosmetic only. They unlock real value like free entry, avatar upgrades, limited badges, and merch design unlocks. Users pay for materials, but we generate the design. That makes ownership real and turns users into walking brand assets."
+visualKey: "RewardsLoop"
+
+STEP 16
+id: "pillars"
+title: "Partner ROI stack"
+bigLines:
+- "Five independent ROI lanes"
+bodyBullets:
+- "Sponsorship inventory across broadcast, dashboard, and shows"
+- "Employee offset via autonomous operations with approval controls"
+- "Customer acquisition through the exclusive path to play"
+- "Brand amplification through always-on content"
+- "Ownership upside if the category goes supernova"
+narration.text:
+"The partner ROI stacks in five independent lanes: sponsorship inventory, employee offset, customer acquisition, brand amplification, and category ownership upside. Even if one lane underperforms, the others support the investment."
+visualKey: "ROIPillars"
+
+STEP 17
+id: "unlock-terms"
+title: "Unlock terms"
+bigLines:
+- "Terms unlock after the full walkthrough"
+bodyBullets:
+- "This keeps the public pitch compelling and focused"
+- "Pricing appears only after full context"
+- "Full term sheet requires Partner Vault access"
+- "Book a call for final pricing and structure"
+narration.text:
+"Terms unlock after the full walkthrough so the story lands first. Once unlocked, you can review the commercial structure. Full term sheet access is reserved for vetted partners."
+visualKey: "TermsLock"
+
+STEP 18
+id: "cta"
+title: "Request Partner Vault access"
+bigLines:
+- "If you want the term sheet, request access"
+bodyBullets:
+- "Enter your details and LinkedIn profile"
+- "We confirm you match the outreach target list"
+- "You receive an access code"
+- "Then you can see the full vault journeys and term sheet"
+narration.text:
+"To access the Partner Vault, request access. Provide your LinkedIn profile and details. We confirm you match the outreach list and issue an access code. Then you can review the full journeys and term sheet."
+visualKey: "AccessGate"
+modal: { label: "Request Access", type: "demo", demoKey: "AccessFormDemo" }
+
+Industry overrides required
+Add overrides on steps 13, 16, and QAE text:
+- Prop: emphasize challenge purchase and trader credibility
+- Broker: emphasize verified account and first trade executed
+- Casino: emphasize first deposit and retention
+
+Create or restore visuals
+Map visualKey strings to actual animated illustration components:
+- SourceCluster exists
+- PlatformCluster exists
+- AIEngine exists
+- ViralClips exists
+- AutoEngagement exists
+- GlobalAudience exists
+- TournamentJoin exists
+- Dashboard exists
+For missing ones, create new illustration components in the same style:
+HeroStadium, ComplianceGate, PodcastStudio, IdentityCard, VerificationGate, OneClickOnboard, LeagueLadder, RewardsLoop, ROIPillars, TermsLock, AccessGate
+
+Audio behavior
+- Add an Audio toggle button. When enabled, each time the step changes, autoplay narration:
+  - If a recorded audio file exists for that step, play it
+  - Else use SpeechSynthesis to speak narration.text
+- Add a small “Now Playing” indicator with the step title.
+
+Down button behavior
+- The landing page should have a large Down button that moves to next step.
+- Scrolling should also advance steps as it currently does, but Down button must always work.
+
+Unlock behavior
+- Terms are hidden until step 17 is reached.
+- When step 17 is reached, set localStorage.termsUnlocked=true and show a Terms section below or as the final panel.
+- Partner Vault is separate and requires access code:
+  - Create /access route to enter code
+  - If code matches env var VITE_PARTNER_ACCESS_CODE, set localStorage.vaultAccess=true
+  - Vault routes require vaultAccess=true
+
+Vault content
+Create /vault that uses the same scrollytelling style with deeper journeys:
+- Journey A: Sponsorship inventory surfaces (dashboard, broadcast overlays, podcasts, shorts)
+- Journey B: Employee offset map (roles replaced, human in loop, escalation)
+- Journey C: Onboarding and reward system deep dive (without technical IP)
+- Journey D: Commercial terms (full payment schedule and buyout option)
+Keep everything visual, with animations and modals.
+
+LinkedIn login
+Do NOT implement full LinkedIn OAuth right now. Instead:
+- Request Access form collects: name, company, role, email, LinkedIn URL
+- Copy explains: “We verify you match our outreach list and send an access code.”
+This is simple and fast.
+
+Fix the current regressions
+- Restore animated illustrations on the landing flow.
+- Remove any incorrect tournament schedule text like daily weekly quarterly nonsense.
+- Remove any invented facts.
+- Align all copy to the manifest above.
+
+Deliverable
+Implement the manifest, wire it to the landing page, restore visuals, enable audio autoplay, add modals, gating, and a Vault route. Keep styling premium and cinematic.
+
+Do not ask followup questions. Proceed with implementation.
