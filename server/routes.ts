@@ -96,7 +96,9 @@ export async function registerRoutes(
   const accessRequestSchema = z.object({
     companyName: z.string().min(2),
     contactName: z.string().min(2),
+    role: z.string().min(2).optional(),
     email: z.string().email(),
+    linkedinUrl: z.string().url().optional(),
     phone: z.string().optional(),
     industry: z.enum(['propFirm', 'brokerExchange', 'cryptoCasino', 'other']),
     companySize: z.string().min(1),

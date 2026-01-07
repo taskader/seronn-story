@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, ComponentType } from "react";
 import { motion } from "framer-motion";
-import { Volume2, VolumeX, Lock, ExternalLink, Play as PlayIcon } from "lucide-react";
+import { Volume2, VolumeX, Lock, ExternalLink, Play as PlayIcon, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
   SERONN_DAYRADE_LANDING, 
@@ -132,10 +132,48 @@ export default function PitchLanding() {
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
   const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   
   const steps = SERONN_DAYRADE_LANDING.steps;
 
+  useEffect(() => {
+    const loadVoices = () => {
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        voicesRef.current = window.speechSynthesis.getVoices();
+      }
+    };
+    loadVoices();
+    if (typeof window !== 'undefined' && window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }, []);
+
+  const getMaleVoice = useCallback(() => {
+    const voices = voicesRef.current;
+    const maleKeywords = ['male', 'guy', 'david', 'james', 'daniel', 'mark', 'google uk english male', 'microsoft david'];
+    const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+    
+    for (const keyword of maleKeywords) {
+      const found = englishVoices.find(v => v.name.toLowerCase().includes(keyword));
+      if (found) return found;
+    }
+    
+    const deepVoice = englishVoices.find(v => 
+      v.name.toLowerCase().includes('uk') || 
+      v.name.toLowerCase().includes('gb') ||
+      v.name.toLowerCase().includes('daniel')
+    );
+    if (deepVoice) return deepVoice;
+    
+    return englishVoices[0] || voices[0] || null;
+  }, []);
+
   const stopSpeech = useCallback(() => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+      debounceRef.current = null;
+    }
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
@@ -149,28 +187,51 @@ export default function PitchLanding() {
     }
   }, []);
 
-  const speakNarration = useCallback((text: string, sectionIndex: number) => {
+  const speakNarration = useCallback((text: string, sectionIndex: number, immediate = false) => {
     if (!audioEnabled || typeof window === 'undefined' || !window.speechSynthesis) return;
     
     stopSpeech();
     
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.volume = 0.8;
-    
-    utterance.onstart = () => setIsPlaying(true);
-    utterance.onend = () => {
-      setIsPlaying(false);
-      if (autoMode && sectionIndex < steps.length - 1) {
-        setTimeout(() => scrollToSection(sectionIndex + 1), 500);
+    const startSpeaking = () => {
+      const utterance = new SpeechSynthesisUtterance(text);
+      
+      const voice = getMaleVoice();
+      if (voice) {
+        utterance.voice = voice;
       }
+      
+      utterance.rate = 0.95;
+      utterance.pitch = 0.9;
+      utterance.volume = 0.9;
+      
+      utterance.onstart = () => setIsPlaying(true);
+      utterance.onend = () => {
+        setIsPlaying(false);
+        if (autoMode && sectionIndex < steps.length - 1) {
+          setTimeout(() => scrollToSection(sectionIndex + 1), 500);
+        }
+      };
+      utterance.onerror = () => setIsPlaying(false);
+      
+      speechRef.current = utterance;
+      window.speechSynthesis.speak(utterance);
     };
-    utterance.onerror = () => setIsPlaying(false);
     
-    speechRef.current = utterance;
-    window.speechSynthesis.speak(utterance);
-  }, [audioEnabled, autoMode, stopSpeech, scrollToSection, steps.length]);
+    if (immediate) {
+      startSpeaking();
+    } else {
+      debounceRef.current = setTimeout(startSpeaking, 400);
+    }
+  }, [audioEnabled, autoMode, stopSpeech, scrollToSection, steps.length, getMaleVoice]);
+
+  const replayNarration = useCallback(() => {
+    if (currentSection >= 0 && currentSection < steps.length) {
+      const stepData = getStepContent(steps[currentSection], industry);
+      if (stepData.narration.text) {
+        speakNarration(stepData.narration.text, currentSection, true);
+      }
+    }
+  }, [currentSection, steps, industry, speakNarration]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -442,22 +503,42 @@ export default function PitchLanding() {
         </motion.div>
       </section>
 
-      {isPlaying && (
+      {audioEnabled && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40">
-          <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
-            <div className="flex gap-0.5">
-              {[1, 2, 3, 4].map((i) => (
-                <motion.div
-                  key={i}
-                  className="w-1 bg-cyan-400 rounded-full"
-                  animate={{ height: [4, 12, 4] }}
-                  transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.1 }}
-                />
-              ))}
+          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+            {isPlaying ? (
+              <div className="flex gap-0.5">
+                {[1, 2, 3, 4].map((i) => (
+                  <motion.div
+                    key={i}
+                    className="w-1 bg-cyan-400 rounded-full"
+                    animate={{ height: [4, 12, 4] }}
+                    transition={{ duration: 0.5, repeat: Infinity, delay: i * 0.1 }}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="w-4 h-4 rounded-full border border-cyan-400/50" />
+            )}
+            <div className="flex flex-col">
+              <span className="text-white/80 text-xs font-medium">
+                {steps[currentSection]?.title || 'Section'}
+              </span>
+              <span className="text-white/40 text-[10px]">
+                {isPlaying ? (autoMode ? 'Auto-playing' : 'Now playing') : 'Audio ready'}
+              </span>
             </div>
-            <span className="text-white/60 text-xs">
-              {autoMode ? 'Auto-playing...' : 'Playing narration...'}
-            </span>
+            {!isPlaying && (
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={replayNarration}
+                className="h-7 w-7 text-cyan-400 hover:text-cyan-300"
+                data-testid="button-replay-narration"
+              >
+                <RotateCcw className="w-3 h-3" />
+              </Button>
+            )}
           </div>
         </div>
       )}

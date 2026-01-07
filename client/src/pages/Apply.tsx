@@ -17,7 +17,12 @@ import { useToast } from '@/hooks/use-toast';
 const applySchema = z.object({
   companyName: z.string().min(2, 'Company name is required'),
   contactName: z.string().min(2, 'Contact name is required'),
+  role: z.string().min(2, 'Role is required'),
   email: z.string().email('Valid email is required'),
+  linkedinUrl: z.string().url('Valid LinkedIn URL is required').refine(
+    (url) => url.includes('linkedin.com'),
+    'Must be a LinkedIn profile URL'
+  ),
   phone: z.string().optional(),
   industry: z.enum(['propFirm', 'brokerExchange', 'cryptoCasino', 'other']),
   companySize: z.string().min(1, 'Company size is required'),
@@ -36,7 +41,9 @@ export default function Apply() {
     defaultValues: {
       companyName: '',
       contactName: '',
+      role: '',
       email: '',
+      linkedinUrl: '',
       phone: '',
       industry: 'propFirm',
       companySize: '',
@@ -138,6 +145,35 @@ export default function Apply() {
               <div className="grid sm:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
+                  name="contactName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-white/60">Your Name</FormLabel>
+                      <FormControl>
+                        <Input {...field} className="bg-white/5 border-white/10 text-white" data-testid="input-name" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="role"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-white/60">Your Role</FormLabel>
+                      <FormControl>
+                        <Input {...field} placeholder="e.g., CEO, Head of Marketing" className="bg-white/5 border-white/10 text-white" data-testid="input-role" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
                   name="companyName"
                   render={({ field }) => (
                     <FormItem>
@@ -151,12 +187,12 @@ export default function Apply() {
                 />
                 <FormField
                   control={form.control}
-                  name="contactName"
+                  name="linkedinUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white/60">Your Name</FormLabel>
+                      <FormLabel className="text-white/60">LinkedIn Profile URL</FormLabel>
                       <FormControl>
-                        <Input {...field} className="bg-white/5 border-white/10 text-white" data-testid="input-name" />
+                        <Input {...field} placeholder="https://linkedin.com/in/yourname" className="bg-white/5 border-white/10 text-white" data-testid="input-linkedin" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

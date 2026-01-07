@@ -7,39 +7,39 @@ import { Link, useLocation } from 'wouter';
 
 const TERMS_SECTIONS = [
   {
-    title: 'Partnership Model',
+    title: 'Commercial Structure',
     items: [
-      'White-label platform with full brand customization',
-      'Revenue share on sponsorship inventory',
-      'Performance-based pricing aligned with your success',
-      'No upfront licensing fees for qualified partners'
+      'Upfront mobilization fee covers initial infrastructure and go-live preparation',
+      'Monthly managed operations fee for ongoing autonomous pipeline',
+      'Performance component tied to qualified acquisition events',
+      'Go-live milestone bonus upon successful launch'
     ]
   },
   {
-    title: 'Implementation',
+    title: 'Sponsorship Revenue',
     items: [
-      '4-6 week integration timeline',
-      'Dedicated onboarding team',
-      'API-first architecture for seamless integration',
-      'Custom dashboard configuration'
+      'Partner receives primary brand lane across all inventory',
+      'Co-sponsor revenue split: 70% to partner, 30% to Seronn',
+      'Partner approval required for all co-sponsors',
+      'Exclusive ad-free package available with price uplift'
     ]
   },
   {
-    title: 'Ongoing Support',
+    title: 'Buyout Option',
     items: [
+      'Available after year 3 of partnership',
+      'Formula: 3.0x-4.0x trailing twelve month fees paid',
+      'Minimum: remaining contract value or 2x annual fixed fee',
+      'Includes code, brand assets, and operational playbooks'
+    ]
+  },
+  {
+    title: 'Compliance & Support',
+    items: [
+      'Human-in-the-loop approval for outbound media',
       'Dedicated partner success manager',
-      'Monthly performance reviews',
-      'Priority feature requests',
-      'Direct access to product team'
-    ]
-  },
-  {
-    title: 'Compliance & Security',
-    items: [
-      'Human-in-the-loop content review',
-      'Brand safety guarantees',
-      'SOC 2 compliant infrastructure',
-      'Regulatory guidance for your jurisdiction'
+      'Brand safety guarantees built into pipeline',
+      'Full term sheet available in Partner Vault'
     ]
   }
 ];

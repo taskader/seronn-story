@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ChevronLeft, Lock, Radio, Users, UserPlus, FileText } from "lucide-react";
+import { ChevronDown, ChevronLeft, Lock, Radio, Users, UserPlus, FileText, Clapperboard, Trophy, Calculator } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation, Link } from "wouter";
 
-type Journey = 'sponsorship' | 'offset' | 'onboarding' | 'terms';
+type Journey = 'engine' | 'conversion' | 'rewards' | 'league' | 'roi';
 
 interface JourneyData {
   id: Journey;
@@ -19,162 +19,253 @@ interface JourneyData {
 
 const journeys: JourneyData[] = [
   {
-    id: 'sponsorship',
-    title: 'Sponsorship Inventory',
-    icon: Radio,
+    id: 'engine',
+    title: 'Content Engine',
+    icon: Clapperboard,
     color: 'from-purple-500 to-pink-500',
     steps: [
       {
-        title: 'Broadcast Overlays',
+        title: 'Signal Ingestion',
         content: [
-          'Logo placement during live tournament broadcasts',
-          'Sponsored segment integrations',
-          'Post-match analysis branding',
-          'Lower-third graphics with partner messaging',
+          'Monitor most active public day trading conversations',
+          'Extract topics, tickers, catalysts, and sentiment',
+          'Sources include major social channels and communities',
+          'This becomes raw material for show and tournament narrative',
         ],
       },
       {
-        title: 'Dashboard Surfaces',
+        title: 'Script Formation',
         content: [
-          'Partner banner on tournament dashboard',
-          'Leaderboard sponsorship integration',
-          'Profile page partner messaging',
-          'Reward redemption partner visibility',
+          'Daily outline built from real-time market activity',
+          'Segments for setups, risk management, and narrative',
+          'Commentator roles and beats are assigned automatically',
+          'Designed to be repeatable, consistent, and fast',
         ],
       },
       {
-        title: 'Podcast Integration',
+        title: 'Show Generation',
         content: [
-          'Host-read sponsor mentions',
-          'Pre-roll and mid-roll slots',
-          'Partner spotlight segments',
-          'Episode title sponsorship',
+          'AI commentators as persistent influencer brands',
+          'Appear in main show, shorts, and post-match analysis',
+          'Replaces need to pay external influencers',
+          'Full media operation without full media headcount',
         ],
       },
       {
-        title: 'Social Content',
+        title: 'Shorts Factory',
         content: [
-          'Branded clips and shorts',
-          'Partner tag in captions',
-          'Story takeover opportunities',
-          'Community post integration',
+          'Shorts generated automatically from the show',
+          'Captions, hooks, and formats created per platform',
+          'Thumbnails and titles are generated',
+          'Human-in-the-loop approval available before publishing',
+        ],
+      },
+      {
+        title: 'Distribution Matrix',
+        content: [
+          'X, YouTube, TikTok, Instagram, Threads, Facebook',
+          'Reddit, Discord, Twitch, Bluesky',
+          'Scheduling is automated and consistent',
+          'Every piece points back to the league and partner',
+        ],
+      },
+      {
+        title: 'Engagement Loop',
+        content: [
+          'Monitor replies and engagement across all platforms',
+          'Generate responses designed to increase reach',
+          'Human-in-the-loop approval before posting responses',
+          'Community interaction is continuous, not occasional',
         ],
       },
     ],
   },
   {
-    id: 'offset',
-    title: 'Employee Offset',
-    icon: Users,
+    id: 'conversion',
+    title: 'Conversion Funnel',
+    icon: UserPlus,
+    color: 'from-cyan-500 to-blue-500',
+    steps: [
+      {
+        title: 'Viewer Stage',
+        content: [
+          'Anyone can watch the league and content without signup',
+          'Watching builds curiosity and trust',
+          'Interaction is gated behind signup',
+          'Low friction entry keeps funnel wide open',
+        ],
+      },
+      {
+        title: 'User Conversion',
+        content: [
+          'Choose handle and receive personal player card page',
+          'Receive spirit-animal avatar that reflects identity',
+          'Starter reward points (not enough for tournament entry)',
+          'Ability to follow, react, and post inside platform',
+        ],
+      },
+      {
+        title: 'Verified Status',
+        content: [
+          'Verified badge increases credibility',
+          'Higher earning potential for reward points',
+          'Access to points-based predictive side challenges',
+          'Sets up transition to player eligibility',
+        ],
+      },
+      {
+        title: 'Player Activation',
+        content: [
+          'Single, simple partner onboarding action',
+          'This is where users become partner clients',
+          'Qualified acquisition event triggers',
+          'Seamless and guided, not brute force selling',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'rewards',
+    title: 'Rewards & Identity',
+    icon: Radio,
     color: 'from-orange-500 to-red-500',
     steps: [
       {
-        title: 'Roles Replaced',
+        title: 'Spirit Animal System',
         content: [
-          'Video Editor (2-3 FTE equivalent)',
-          'Social Media Manager (1-2 FTE)',
-          'Community Manager (1 FTE)',
-          'Content Producer (1 FTE)',
-          'Podcast Producer (0.5 FTE)',
-          'Engagement Specialist (0.5 FTE)',
+          'Each user receives unique spirit animal avatar',
+          'Avatars reflect trading style and personality',
+          'Points can unlock avatar upgrades and variants',
+          'Creates emotional connection to platform identity',
+        ],
+      },
+      {
+        title: 'Player Cards',
+        content: [
+          'Personal dayra.de username cards',
+          'Shareable profile pages as social hub',
+          'Display badges, stats, and achievements',
+          'Featured placement perks for top performers',
+        ],
+      },
+      {
+        title: 'Badge System',
+        content: [
+          'Verified and Player badges as baseline',
+          'Player of the Day, Best Post, Funniest Comment',
+          'Best Risk Management, Biggest Comeback',
+          'Most Helpful and community recognition badges',
+        ],
+      },
+      {
+        title: 'Points Redemption',
+        content: [
+          'Free or discounted tournament entry',
+          'Avatar generation, upgrades, and variants',
+          'Profile cosmetics and limited badges',
+          'Merch design unlocks (user pays materials, printing, shipping)',
+          'Highlight boosts and featured placement perks',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'league',
+    title: 'League Operations',
+    icon: Trophy,
+    color: 'from-green-500 to-emerald-500',
+    steps: [
+      {
+        title: 'Division Structure',
+        content: [
+          'Three divisions: Novice, Enthusiast, Pro',
+          'Progression paths between divisions',
+          'Skill-based matchmaking within divisions',
+          'Special seasonal formats and themed challenges',
+        ],
+      },
+      {
+        title: 'Broadcast Coverage',
+        content: [
+          'Live broadcasts on Twitch and YouTube primary',
+          'Post-match analysis shows',
+          'Highlight reels and daily recaps',
+          'Additional streaming endpoints supported',
         ],
       },
       {
         title: 'Human-in-the-Loop',
         content: [
-          'Optional approval gates for outbound content',
-          'Escalation protocols for sensitive topics',
-          'Brand safety review integration',
-          'Real-time monitoring dashboards',
+          'Compliance review for outbound media',
+          'Brand safety checks on all content',
+          'Moderation and community support automation',
+          'Escalation protocols for sensitive content',
         ],
       },
       {
-        title: 'Escalation Paths',
+        title: 'Expansion Lanes',
         content: [
-          'Automated flagging for compliance review',
-          'Priority queue for time-sensitive content',
-          'Direct escalation to partner contacts',
-          'Incident reporting and resolution tracking',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'onboarding',
-    title: 'Onboarding Deep Dive',
-    icon: UserPlus,
-    color: 'from-cyan-500 to-blue-500',
-    steps: [
-      {
-        title: 'Viewer to User',
-        content: [
-          'Frictionless watch experience without signup',
-          'Social proof through live engagement metrics',
-          'Progressive disclosure of gated features',
-          'Handle and avatar creation on signup',
-        ],
-      },
-      {
-        title: 'User to Verified',
-        content: [
-          'Identity verification flow',
-          'Badge system unlocks',
-          'Points earning multipliers',
-          'Access to points-based predictive side challenges',
-        ],
-      },
-      {
-        title: 'Verified to Player',
-        content: [
-          'Partner onboarding integration',
-          'Single-action conversion flow',
-          'Qualified acquisition event triggers',
-          'Exclusive partner handoff protocols',
-        ],
-      },
-      {
-        title: 'Rewards Utility',
-        content: [
-          'Tournament entry redemption',
-          'Avatar and cosmetic upgrades',
-          'Limited edition badge unlocks',
-          'Merch design generation (user pays materials)',
-          'Featured placement perks',
+          'Currently US equities market',
+          'Replicable to Crypto, FX, other asset classes',
+          'Multi-language support for global markets',
+          'No major invention needed for new markets',
         ],
       },
     ],
   },
   {
-    id: 'terms',
-    title: 'Commercial Terms',
-    icon: FileText,
-    color: 'from-green-500 to-emerald-500',
+    id: 'roi',
+    title: 'ROI Deep Dive',
+    icon: Calculator,
+    color: 'from-yellow-500 to-orange-500',
     steps: [
       {
-        title: 'Payment Schedule',
+        title: 'Sponsorship Revenue',
         content: [
-          'Implementation fee: due at contract signing',
-          'Monthly platform fee: billed monthly in advance',
-          'QAE fees: billed monthly in arrears based on verified events',
-          'Sponsorship revenue share: 70% partner / 30% Seronn',
+          'Sellable inventory across broadcasts, dashboard, shows',
+          'Partner receives primary brand lane',
+          'Co-sponsors fill non-competing categories',
+          'Revenue split: 70% partner, 30% Seronn',
+          'Can offset partner investment with real media economics',
         ],
       },
       {
-        title: 'Exclusivity Terms',
+        title: 'Employee Offset',
         content: [
-          'Category exclusivity for contract duration',
-          'Geographic scope definitions',
-          'Vertical-specific restrictions',
-          'Renewal rights and extensions',
+          'Traditional: 20-50 person media operation',
+          'Researchers, producers, editors, motion designers',
+          'Social managers, community managers, support staff',
+          'Dayrade: autonomous pipeline with small human QA team',
         ],
       },
       {
-        title: 'Buyout Option',
+        title: 'Customer Acquisition',
         content: [
-          'Option to acquire full platform ownership',
-          'Valuation methodology and timing',
-          'Transition support and training',
-          'IP transfer and licensing terms',
+          'League is the funnel: viewers watch free',
+          'Interaction requires registration',
+          'Identity and rewards drive conversion',
+          'Tournament access exclusive through partner',
+          'Engagement becomes qualified customers',
+        ],
+      },
+      {
+        title: 'Brand Amplification',
+        content: [
+          'Daily long-form shows plus shorts',
+          'Coverage across all major social platforms',
+          'Comment engagement loops multiply reach',
+          'Multi-language replication for global audience',
+          'Build influencer talent as brand asset',
+        ],
+      },
+      {
+        title: 'Ownership Upside',
+        content: [
+          'Finance is the biggest game in the world',
+          'A league around it can become global sport category',
+          'Shift from buying ads to owning media property',
+          'First-mover advantage in finance entertainment',
+          'Expansion lanes: equities now, crypto and FX later',
         ],
       },
     ],

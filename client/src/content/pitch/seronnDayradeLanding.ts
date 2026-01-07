@@ -173,14 +173,15 @@ export const SERONN_DAYRADE_LANDING: SeronnDayradeLanding = {
         "Full social coverage"
       ],
       bodyBullets: [
-        "Content is distributed across major social platforms",
-        "Scheduling is automated and consistent",
+        "X, YouTube, TikTok, Instagram, Threads, Facebook",
+        "Reddit, Discord, Twitch, Bluesky",
+        "Twitch and YouTube are primary streaming endpoints",
         "Every piece points back to the league and the partner",
         "Brand amplification becomes always-on"
       ],
       narration: {
-        text: "Distribution is automated across the full platform set. The purpose is always-on brand amplification that drives viewers back into the league experience and toward signup.",
-        secondsEstimate: 10
+        text: "Distribution is automated across every major platform. X, YouTube, TikTok, Instagram, Threads, Facebook, Reddit, Discord, Twitch, and Bluesky. Twitch and YouTube are primary streaming endpoints. The purpose is always-on brand amplification that drives viewers back into the league experience.",
+        secondsEstimate: 15
       },
       visualKey: "PlatformCluster"
     },
@@ -349,14 +350,15 @@ export const SERONN_DAYRADE_LANDING: SeronnDayradeLanding = {
         "A real sport structure"
       ],
       bodyBullets: [
-        "Divisions: Novice, Enthusiast, Pro",
-        "Season structure, storylines, and progression",
-        "Live broadcasts plus post-match analysis",
-        "Special formats are already supported"
+        "Three divisions: Novice, Enthusiast, Pro",
+        "Seasonal structure with themed challenges and rulesets",
+        "Live broadcasts plus post-match analysis shows",
+        "Progression, leaderboards, badges, and rewards",
+        "Special formats like time-boxed sessions already supported"
       ],
       narration: {
-        text: "Now the league. Three divisions, seasons, progression, and live broadcasts with post-match analysis. Special tournament formats are already supported so the league stays fresh and competitive.",
-        secondsEstimate: 12
+        text: "The league has real sport structure. Three divisions from Novice to Pro. Seasonal structure with themed challenges and special rulesets. Live broadcasts with post-match analysis. Progression, leaderboards, badges, and rewards keep players coming back.",
+        secondsEstimate: 15
       },
       visualKey: "LeagueLadder",
       modal: { label: "See League Format", type: "demo", demoKey: "LeagueDemo" }
@@ -369,14 +371,14 @@ export const SERONN_DAYRADE_LANDING: SeronnDayradeLanding = {
       ],
       bodyBullets: [
         "Free or discounted tournament entry",
-        "Avatar upgrades and variants",
-        "Profile cosmetics and limited badges",
-        "Merch design unlocks: hats and shirts (users pay materials)",
-        "Highlight boosts and featured placement perks"
+        "Avatar generation, upgrades, and variants",
+        "Points-based predictive side challenges",
+        "Profile cosmetics, limited badges, featured placement",
+        "Merch design unlocks (users pay materials, printing, shipping)"
       ],
       narration: {
-        text: "Points are not cosmetic only. They unlock real value like free entry, avatar upgrades, limited badges, and merch design unlocks. Users pay for materials, but we generate the design. That makes ownership real and turns users into walking brand assets.",
-        secondsEstimate: 15
+        text: "Points are not cosmetic only. They unlock real value: free entry, avatar generation and upgrades, points-based predictive side challenges, profile cosmetics, highlight boosts, and merch design unlocks. Users pay for materials, but we generate the design. That makes ownership real and turns users into walking brand assets.",
+        secondsEstimate: 18
       },
       visualKey: "RewardsLoop"
     },
