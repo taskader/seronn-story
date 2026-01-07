@@ -69,6 +69,10 @@ export default function PitchLanding() {
   const [termsUnlocked, setTermsUnlocked] = useState(() => {
     return localStorage.getItem('termsUnlocked') === 'true';
   });
+  const [maxReachedStep, setMaxReachedStep] = useState(() => {
+    const saved = localStorage.getItem('maxReachedStep');
+    return saved ? parseInt(saved, 10) : 0;
+  });
   
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -110,11 +114,21 @@ export default function PitchLanding() {
   }, [currentStep, audioEnabled, currentStepData.narration.text, speakNarration, stopSpeech]);
 
   useEffect(() => {
+    if (currentStep > maxReachedStep) {
+      setMaxReachedStep(currentStep);
+      localStorage.setItem('maxReachedStep', currentStep.toString());
+    }
     if (currentStep >= 17 && !termsUnlocked) {
       localStorage.setItem('termsUnlocked', 'true');
       setTermsUnlocked(true);
     }
-  }, [currentStep, termsUnlocked]);
+  }, [currentStep, termsUnlocked, maxReachedStep]);
+
+  const goToStep = useCallback((stepIndex: number) => {
+    if (stepIndex <= maxReachedStep) {
+      setCurrentStep(stepIndex);
+    }
+  }, [maxReachedStep]);
 
   const goToNextStep = useCallback(() => {
     if (currentStep < steps.length - 1) {
@@ -218,20 +232,24 @@ export default function PitchLanding() {
       </header>
 
       <div className="fixed left-4 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col gap-2">
-        {steps.map((step, index) => (
-          <button
-            key={step.id}
-            onClick={() => setCurrentStep(index)}
-            className={`w-2 h-2 rounded-full transition-all ${
-              index === currentStep 
-                ? 'bg-cyan-400 scale-150' 
-                : index < currentStep 
-                  ? 'bg-cyan-400/40' 
-                  : 'bg-white/20'
-            }`}
-            data-testid={`step-dot-${index}`}
-          />
-        ))}
+        {steps.map((step, index) => {
+          const isAccessible = index <= maxReachedStep;
+          return (
+            <button
+              key={step.id}
+              onClick={() => goToStep(index)}
+              disabled={!isAccessible}
+              className={`w-2 h-2 rounded-full transition-all ${
+                index === currentStep 
+                  ? 'bg-cyan-400 scale-150' 
+                  : index <= maxReachedStep 
+                    ? 'bg-cyan-400/40 cursor-pointer' 
+                    : 'bg-white/10 cursor-not-allowed'
+              }`}
+              data-testid={`step-dot-${index}`}
+            />
+          );
+        })}
       </div>
 
       <AnimatePresence mode="wait">

@@ -1,8 +1,9 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 
 const TERMS_SECTIONS = [
   {
@@ -44,6 +45,43 @@ const TERMS_SECTIONS = [
 ];
 
 export default function Terms() {
+  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    const unlocked = localStorage.getItem('termsUnlocked') === 'true';
+    setIsUnlocked(unlocked);
+    if (!unlocked) {
+      const timer = setTimeout(() => navigate('/'), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [navigate]);
+
+  if (isUnlocked === null) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-white/60">Loading...</div>
+      </div>
+    );
+  }
+
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center px-4">
+        <div className="text-center max-w-md">
+          <Lock className="w-16 h-16 text-white/40 mx-auto mb-6" />
+          <h1 className="text-2xl font-display font-bold text-white mb-4">Terms Locked</h1>
+          <p className="text-white/60 mb-6">Complete the full landing page walkthrough to unlock access to partnership terms.</p>
+          <Link href="/">
+            <Button className="bg-cyan-500 hover:bg-cyan-400 text-black" data-testid="button-back-to-landing">
+              Go to Landing Page
+            </Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black pt-24 pb-16 font-body">
       <div className="fixed inset-0 pointer-events-none z-0">
