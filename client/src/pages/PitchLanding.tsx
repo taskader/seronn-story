@@ -130,7 +130,7 @@ export default function PitchLanding() {
   });
   
   const speechRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sectionRefs = useRef<(HTMLElement | null)[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   
   const steps = SERONN_DAYRADE_LANDING.steps;
