@@ -5,190 +5,258 @@ export type { IndustryType, IndustryCopy, JourneyStep, ROICallout, JourneySectio
 export const dayradePitch: JourneyData = {
   id: 'dayrade-pitch',
   name: 'Dayrade Platform Pitch',
+  title: 'Seronn Story',
+  subtitle: 'The Future of Finance as Sport',
   sections: [
     {
-      id: 'source',
-      title: 'Content Sources',
-      shortSubtitle: 'Premium Financial Intelligence',
-      narrationScript: 'We begin with premium financial intelligence. Our system aggregates curated market data from trusted sources like Bloomberg, Reuters, and specialized trading publications, transforming raw information into content-ready material.',
+      id: 'splash',
+      title: 'Finance x Esports',
+      shortSubtitle: 'Autonomous League Engine',
+      narrationScript: "Finance is the biggest game in the world. Dayrade turns it into a broadcast league. Built by Seronn, our engine runs autonomously at scale to turn viewers into verified players, and players into customers for one exclusive partner.",
+      componentId: 'heroStadium',
+      steps: [
+        {
+          headline: 'The World’s Biggest Game',
+          body: 'We turn live markets into a real sport with divisions, storylines, and broadcast content. One partner can own the category.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Category Ownership Upside', text: 'Own the "Finance Esports" category exclusively' }
+      ]
+    },
+    {
+      id: 'source-intake',
+      title: 'Signals In',
+      shortSubtitle: 'Market Intelligence',
+      narrationScript: "Every day starts with signals. We monitor the most active public day trading conversations and extract the topics traders are already obsessed with. That becomes the raw material for the show, the clips, and the league story.",
       componentId: 'source',
       steps: [
         {
-          headline: 'Curated Market Intelligence',
-          body: 'We aggregate premium financial content from trusted sources including Bloomberg, Reuters, and specialized trading publications.',
-          industryCopy: {
-            propFirm: { headline: 'Prop Trading Intelligence', body: 'Real-time market data curated specifically for proprietary trading strategies and funded trader programs.' },
-            brokerExchange: { headline: 'Institutional-Grade Content', body: 'Comprehensive market coverage designed for broker-dealer and exchange platforms.' },
-            cryptoCasino: { headline: 'Digital Asset Intelligence', body: 'Crypto market analysis and trading signals from top-tier blockchain data providers.' }
-          }
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Brand Amplification', text: 'Position your brand alongside premium financial content' }
-      ]
-    },
-    {
-      id: 'ai',
-      title: 'AI Production Engine',
-      shortSubtitle: 'Automated Content Creation',
-      narrationScript: 'Next, our AI production engine transforms raw market data into engaging, shareable content. This autonomous system replaces six or more traditional content production roles, with every piece passing through human editorial review before publication.',
-      componentId: 'ai',
-      steps: [
-        {
-          headline: 'Intelligent Content Transformation',
-          body: 'Our AI engine processes raw market data into engaging, shareable content formats optimized for each platform.',
-          optionalPopupId: 'employeeOffset'
-        },
-        {
-          headline: 'Human-in-the-Loop Compliance',
-          body: 'All automated content passes through editorial review before publication to ensure accuracy and brand safety.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Employee Offset', text: 'Replace 6+ content production roles with AI automation' },
-        { pillar: 'Brand Amplification', text: 'Consistent, high-quality content at scale' }
-      ],
-      complianceNote: 'Human review required before all automated publishing'
-    },
-    {
-      id: 'film',
-      title: 'Content Processing',
-      shortSubtitle: 'Multi-Format Production',
-      narrationScript: 'Content flows through our multi-format processing pipeline, automatically adapting for shorts, reels, stories, and long-form across every major platform. This eliminates manual video editing and resizing workflows.',
-      componentId: 'film',
-      steps: [
-        {
-          headline: 'Adaptive Format Generation',
-          body: 'Content is automatically formatted for shorts, reels, stories, and long-form across all major platforms.'
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Employee Offset', text: 'Eliminate manual video editing and resizing workflows' }
-      ]
-    },
-    {
-      id: 'viral',
-      title: 'Viral Optimization',
-      shortSubtitle: 'Engagement-First Design',
-      narrationScript: 'Each piece of content is tuned for maximum reach using proven engagement patterns and trending formats. This organic approach reduces paid acquisition costs by forty to sixty percent.',
-      componentId: 'viral',
-      steps: [
-        {
-          headline: 'Algorithm-Optimized Content',
-          body: 'Each piece is tuned for maximum reach using proven engagement patterns and trending formats.',
-          industryCopy: {
-            propFirm: { body: 'Content optimized to attract serious traders seeking funded accounts and professional development.' },
-            brokerExchange: { body: 'Designed to attract high-value retail and institutional clients to your trading platform.' },
-            cryptoCasino: { body: 'Viral-ready content targeting crypto enthusiasts and gaming communities.' }
-          }
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Organic reach reduces paid acquisition costs by 40-60%' }
-      ]
-    },
-    {
-      id: 'platform',
-      title: 'Multi-Platform Distribution',
-      shortSubtitle: 'Auto-Publishing Network',
-      narrationScript: 'Content publishes simultaneously across twelve platforms including Instagram, YouTube, TikTok, X, LinkedIn, Reddit, and Discord. This creates premium sponsorship inventory across every channel, with human approval gates before all automated publishing.',
-      componentId: 'platform',
-      steps: [
-        {
-          headline: '12-Platform Simultaneous Publishing',
-          body: 'Content reaches Instagram, YouTube, TikTok, X, LinkedIn, Reddit, Discord, and more in a single workflow.',
+          headline: 'We Capture What Matters',
+          body: 'We watch the most active public day trading conversations across X, Reddit, and Discord to capture topics, tickers, and sentiment.',
           optionalPopupId: 'sponsorship'
         }
       ],
       roiCallouts: [
-        { pillar: 'Sponsorship', text: 'Premium inventory across 12+ platforms and podcast network' },
-        { pillar: 'Brand Amplification', text: 'Unified brand presence across all major social channels' }
+        { pillar: 'Brand Amplification', text: 'Position your brand at the center of market conversation' }
+      ]
+    },
+    {
+      id: 'compliance',
+      title: 'Human Approval Layer',
+      shortSubtitle: 'Responsible Automation',
+      narrationScript: "Before anything goes out, we apply brand safety and compliance checks. We also support a human-in-the-loop approval step for outbound publishing and responses. That is how we keep this enterprise safe while remaining autonomous.",
+      componentId: 'complianceGate',
+      steps: [
+        {
+          headline: 'Automation with Controls',
+          body: 'Every outward facing media artifact must pass a human-in-the-loop approval step for safety, compliance, and accuracy.',
+        }
       ],
-      complianceNote: 'Human approval gate before automated cross-platform publishing'
+      roiCallouts: [
+        { pillar: 'Employee Offset', text: 'Automated operations with reduced risk' }
+      ],
+      complianceNote: 'Human-in-the-loop approval required for all publishing'
+    },
+    {
+      id: 'script-generation',
+      title: 'Daily Show Plan',
+      shortSubtitle: 'Structured Narrative',
+      narrationScript: "We convert signals into a structured show plan. The goal is consistency and speed. The system builds segments, assigns beats, and prepares the commentator flow so production is predictable and scalable.",
+      componentId: 'ai',
+      steps: [
+        {
+          headline: 'Signals Becomes Script',
+          body: 'Daily outline built from market context, creating segments for setups, risk, and narrative beats.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Employee Offset', text: 'Replace editorial planning teams with AI' }
+      ]
+    },
+    {
+      id: 'podcast-generation',
+      title: 'Autonomous Production',
+      shortSubtitle: 'Influencer Talent',
+      narrationScript: "The show is produced using on-air commentator characters designed as influencer brands. Instead of paying for external influencers, we build our own talent. Those characters are used everywhere: the main show, shorts, and analysis formats.",
+      componentId: 'podcastStudio',
+      steps: [
+        {
+          headline: 'We Build Our Own Talent',
+          body: 'On-air commentators are persistent character brands that live as social personalities. No expensive influencer contracts.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Brand Amplification', text: 'Own the influencers, don’t rent them' }
+      ]
+    },
+    {
+      id: 'clip-factory',
+      title: 'Clip Factory',
+      shortSubtitle: 'Asset Generation',
+      narrationScript: "Next, the show becomes a clip factory. We generate shorts with captions, hooks, and platform-specific formatting. The output looks like a full production team made it, but it is automated and reviewable.",
+      componentId: 'viral',
+      steps: [
+        {
+          headline: 'One Show, Many Assets',
+          body: 'Shorts are generated automatically (9:16, 1:1, 16:9) with captions, hooks, and formats created per platform.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Employee Offset', text: 'Eliminate manual video editing and resizing costs' }
+      ]
+    },
+    {
+      id: 'distribution',
+      title: 'Distribution Matrix',
+      shortSubtitle: 'Full Social Suite',
+      narrationScript: "Distribution is automated across every major platform. X, YouTube, TikTok, Instagram, Threads, Facebook, Reddit, Discord, Twitch, and Bluesky. Twitch and YouTube are primary streaming endpoints. The purpose is always-on brand amplification that drives viewers back into the league experience.",
+      componentId: 'platform',
+      steps: [
+        {
+          headline: 'Full Social Coverage',
+          body: 'Simultaneous publishing to X, Reddit, YouTube, TikTok, Instagram, Facebook, Threads, BlueSky, Discord, and Twitch.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Brand Amplification', text: 'Always-on blitz across all platforms' }
+      ]
     },
     {
       id: 'engagement',
-      title: 'Automated Engagement',
-      shortSubtitle: 'Smart Community Management',
-      narrationScript: 'Our AI monitors and responds to relevant comments across all platforms, driving traffic back to your tournament dashboard. Comment-driven traffic converts at three times the rate of paid advertising, all with human oversight on every automated response.',
+      title: 'Auto Engagement',
+      shortSubtitle: 'Community Management',
+      narrationScript: "Engagement is where most brands fall behind. We monitor replies and generate responses designed to increase reach and continue the conversation. A human approval step can be used before anything posts.",
       componentId: 'engagement',
       steps: [
         {
-          headline: 'Intelligent Comment Responses',
-          body: 'AI monitors and responds to relevant comments, driving traffic back to your tournament dashboard.',
-          industryCopy: {
-            propFirm: { body: 'Engage potential funded traders with personalized responses that guide them to your evaluation programs.' },
-            brokerExchange: { body: 'Convert social engagement into account sign-ups with targeted call-to-action responses.' },
-            cryptoCasino: { body: 'Build community excitement with responsive engagement that drives platform registrations.' }
-          }
+          headline: 'Comments Become Conversations',
+          body: 'We monitor replies and draft responses designed to increase reach. Community interaction is continuous, not occasional.',
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Comment-driven traffic converts at 3x paid advertising rates' },
-        { pillar: 'Employee Offset', text: 'Replace community management team with AI responders' }
-      ],
-      complianceNote: 'Human oversight on all automated engagement responses'
-    },
-    {
-      id: 'global',
-      title: 'Global Content Empire',
-      shortSubtitle: 'Multilingual Reach',
-      narrationScript: 'We produce native language content including podcasts, videos, and engagement in Chinese, Arabic, Spanish, Portuguese, Hindi, and more. This unlocks access to over four billion potential users in non-English speaking markets.',
-      componentId: 'global',
-      steps: [
-        {
-          headline: 'Native Language Content',
-          body: 'Podcasts, videos, and engagement in Chinese, Arabic, Spanish, Portuguese, Hindi, and more.',
-          industryCopy: {
-            propFirm: { body: 'Reach funded trader prospects in emerging markets with native-language content and support.' },
-            brokerExchange: { body: 'Expand into new regulatory jurisdictions with localized content and compliance.' },
-            cryptoCasino: { body: 'Tap into global crypto communities with culturally-relevant content and engagement.' }
-          }
-        }
-      ],
-      roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Access 4B+ potential users in non-English markets' },
-        { pillar: 'Category Ownership Upside', text: 'First-mover advantage in underserved language markets' }
+        { pillar: 'Employee Offset', text: 'Automated moderation and community management' }
       ]
     },
     {
-      id: 'dashboard',
-      title: 'Tournament Dashboard',
-      shortSubtitle: 'Engagement Hub',
-      narrationScript: 'All traffic flows to your branded tournament dashboard, where users compete, engage, and convert. Gamified onboarding increases sign-up completion by sixty-five percent, with full white-label brand customization.',
+      id: 'viewer-dashboard',
+      title: 'Viewer Dashboard',
+      shortSubtitle: 'Traffic Destination',
+      narrationScript: "All traffic flows to your branded tournament dashboard. Viewers can watch the league and understand the stakes. Watching builds curiosity and trust, but interaction is gated behind signup to keep the funnel low friction.",
       componentId: 'dashboard',
       steps: [
         {
-          headline: 'Central Command Center',
-          body: 'All traffic flows to your branded tournament dashboard where users compete, engage, and convert.',
-          optionalPopupId: 'conversionJourney'
+          headline: 'The Central Hub',
+          body: 'Traffic routed to website and tournament viewer dashboard. Visitors can watch, but must sign up to interact.',
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Gamified onboarding increases sign-up completion by 65%' },
-        { pillar: 'Brand Amplification', text: 'White-label dashboard with full brand customization' }
+        { pillar: 'Customer Acquisition', text: 'High-intent traffic funneled to one destination' }
       ]
     },
     {
-      id: 'join',
-      title: 'Tournament Entry',
-      shortSubtitle: 'Join the Competition',
-      narrationScript: 'Players compete in daily, weekly, and monthly tournaments with real prizes and recognition. Tournament players show twelve times higher engagement compared to passive users, creating premium sponsorship opportunities.',
-      componentId: 'join',
+      id: 'viewer-to-user',
+      title: 'Why Sign Up?',
+      shortSubtitle: 'Identity & Rewards',
+      narrationScript: "Signup is not a generic account. It is identity. Users pick a handle, receive a player card, and get a spirit-animal avatar that expands our brand universe. They earn starter points to follow and react, but must verify to compete.",
+      componentId: 'identityCard',
       steps: [
         {
-          headline: 'Enter the Arena',
-          body: 'Players compete in daily, weekly, and monthly tournaments with real prizes and recognition.',
+          headline: 'Identity Economy',
+          body: 'Users claim unique handles, generate Spirit Animal avatars, and get a shareable player card.',
+        },
+        {
+          headline: 'Points Utility',
+          body: 'Earn points for engagement. Use points for profile boosts, cosmetic upgrades, and side challenges.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Customer Acquisition', text: 'Gamified signup increases conversion' }
+      ]
+    },
+    {
+      id: 'user-to-verified',
+      title: 'Why Verify?',
+      shortSubtitle: 'Status Unlocks',
+      narrationScript: "Verification is about status and unlocks. Verified users gain the badge, earn higher rewards multipliers, and access predictive side challenges. It sets the stage for the final step: becoming a player.",
+      componentId: 'verificationGate',
+      steps: [
+        {
+          headline: 'Status & Access',
+          body: 'Verification unlocks the badge, higher multipliers, and more earning paths. It creates trust.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Customer Acquisition', text: 'Verification filters for high-quality leads' }
+      ]
+    },
+    {
+      id: 'verified-to-player',
+      title: 'Become a Client',
+      shortSubtitle: 'One-Click Onboarding',
+      narrationScript: "Verified users are ready to become players. This is where the partner integration shines. Player onboarding becomes a single, simple action, and that is the moment they become a client of the exclusive partner. It is seamless and guided.",
+      componentId: 'oneClickOnboard',
+      steps: [
+        {
+          headline: 'Seamless Conversion',
+          body: 'This is where users become clients. One-click path into partner’s account onboarding.',
           industryCopy: {
-            propFirm: { body: 'Top performers earn funded account evaluations and fast-track to capital allocation.' },
-            brokerExchange: { body: 'Winners receive trading credits, reduced commissions, and premium account upgrades.' },
-            cryptoCasino: { body: 'Compete for crypto prizes, NFT rewards, and exclusive platform benefits.' }
+            propFirm: { headline: 'Funded Trader Path', body: 'Player onboarding links directly to evaluation purchase. Credibility transfers to the funded path.' },
+            brokerExchange: { headline: 'Account Creation', body: 'Player onboarding links to verified trading account. First trade is the acquisition event.' },
+            cryptoCasino: { headline: 'First Deposit', body: 'Player onboarding links to first deposit. Retention mechanics keep them playing.' }
           }
         }
       ],
       roiCallouts: [
-        { pillar: 'Customer Acquisition', text: 'Tournament players have 12x engagement vs. passive users' },
-        { pillar: 'Sponsorship', text: 'Premium tournament sponsorship packages available' }
+        { pillar: 'Customer Acquisition', text: 'Frictionless conversion from fan to client' }
+      ]
+    },
+    {
+      id: 'league',
+      title: 'The League',
+      shortSubtitle: 'Real Competition',
+      narrationScript: "The league has real sport structure. Three divisions: Novice, Enthusiast, and Pro. We run seasonal formats with themed challenges. Live broadcasts and post-match analysis keep players engaged and coming back.",
+      componentId: 'leagueLadder',
+      steps: [
+        {
+          headline: 'A Real Sport Structure',
+          body: 'Three divisions (Novice, Enthusiast, Pro), seasonal structures, and live broadcasts.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Category Ownership Upside', text: 'Create the de facto standard for finance competition' }
+      ]
+    },
+    {
+      id: 'roi-lanes',
+      title: 'Partner ROI Stack',
+      shortSubtitle: 'Five Independent Lanes',
+      narrationScript: "The partner ROI stacks in five independent lanes: sponsorship, employee offset, customer acquisition, brand amplification, and category ownership. Even if one lane underperforms, the others support the investment.",
+      componentId: 'roiPillars',
+      steps: [
+        {
+          headline: 'Five Strategic Pilars',
+          body: 'Explore the five lanes of value creation. Interactive model available in the vault.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Category Ownership Upside', text: 'Total value exceeds the sum of parts' }
+      ]
+    },
+    {
+      id: 'cta',
+      title: 'Partner Vault',
+      shortSubtitle: 'Request Access',
+      narrationScript: "To see the full commercial structure and roadmap, request access to the Partner Vault. Provide your details, and we will issue an access code for the deep-dive journeys.",
+      componentId: 'accessGate',
+      steps: [
+        {
+          headline: 'Request Private Access',
+          body: 'Enter your details to request access to the Partner Vault, where you can view the full term sheet.',
+        }
+      ],
+      roiCallouts: [
+        { pillar: 'Customer Acquisition', text: 'Exclusive opportunity for one partner per region' }
       ]
     }
   ]

@@ -90,14 +90,14 @@ export default function FAQ() {
     setExpandedItems(newExpanded);
   };
 
-  const filteredFAQ = activeCategory 
+  const filteredFAQ = activeCategory
     ? FAQ_DATA.filter(item => item.category === activeCategory)
     : FAQ_DATA;
 
   return (
     <div className="min-h-screen bg-black text-white pt-20">
       <div className="max-w-4xl mx-auto px-4 py-16">
-        <motion.div 
+        <motion.div
           className="mb-12 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function FAQ() {
 
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           <Button
-            variant={activeCategory === null ? 'default' : 'ghost'}
+            variant={activeCategory === null ? 'primary' : 'ghost'}
             size="sm"
             onClick={() => setActiveCategory(null)}
             className={activeCategory === null ? 'bg-cyan-500 text-black' : 'text-white/60'}
@@ -121,7 +121,7 @@ export default function FAQ() {
           {CATEGORIES.map(category => (
             <Button
               key={category}
-              variant={activeCategory === category ? 'default' : 'ghost'}
+              variant={activeCategory === category ? 'primary' : 'ghost'}
               size="sm"
               onClick={() => setActiveCategory(category)}
               className={activeCategory === category ? 'bg-cyan-500 text-black' : 'text-white/60'}
@@ -142,7 +142,7 @@ export default function FAQ() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
               >
-                <Card 
+                <Card
                   className="bg-white/5 border-white/10 cursor-pointer hover-elevate"
                   onClick={() => toggleItem(index)}
                   data-testid={`card-faq-${index}`}
@@ -168,7 +168,7 @@ export default function FAQ() {
           })}
         </div>
 
-        <motion.div 
+        <motion.div
           className="mt-12 p-6 bg-white/5 rounded-lg border border-white/10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

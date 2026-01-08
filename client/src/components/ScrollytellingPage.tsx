@@ -14,18 +14,18 @@ import { AutoEngagement } from '@/components/AutoEngagement';
 import { GlobalAudience } from '@/components/GlobalAudience';
 import { Dashboard } from '@/components/Dashboard';
 import { TournamentJoin } from '@/components/TournamentJoin';
-import { 
-  HeroStadium, 
-  ComplianceGate, 
-  PodcastStudio, 
-  IdentityCard, 
-  VerificationGate, 
-  OneClickOnboard, 
-  LeagueLadder, 
-  RewardsLoop, 
-  ROIPillars, 
-  TermsLock, 
-  AccessGate 
+import {
+  HeroStadium,
+  ComplianceGate,
+  PodcastStudio,
+  IdentityCard,
+  VerificationGate,
+  OneClickOnboard,
+  LeagueLadder,
+  RewardsLoop,
+  ROIPillars,
+  TermsLock,
+  AccessGate
 } from '@/components/illustrations';
 import { DailyOperationsVisual, ContentFactoryVisual } from '@/components/vault-visuals';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
@@ -104,6 +104,7 @@ interface PageContentProps {
   heroSubtitle: string;
   heroDescription?: string;
   vaultMode?: VaultSection;
+  visualRegistry?: Record<string, React.ComponentType<any>>;
 }
 
 function VaultSidebar({ currentSection }: { currentSection: VaultSection }) {
@@ -115,20 +116,19 @@ function VaultSidebar({ currentSection }: { currentSection: VaultSection }) {
         </div>
         <span className="text-white font-display text-sm font-semibold">Partner Vault</span>
       </div>
-      
+
       <nav className="space-y-1">
         {VAULT_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = currentSection === item.id;
-          
+
           return (
             <Link key={item.id} href={item.route}>
               <div
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all cursor-pointer ${
-                  isActive
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all cursor-pointer ${isActive
                     ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
-                }`}
+                  }`}
                 data-testid={`nav-vault-${item.id}`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -138,7 +138,7 @@ function VaultSidebar({ currentSection }: { currentSection: VaultSection }) {
           );
         })}
       </nav>
-      
+
       <div className="mt-6 pt-4 border-t border-white/10">
         <Link href="/">
           <div className="flex items-center gap-2 px-3 py-2 text-white/40 hover:text-white text-xs cursor-pointer transition-colors" data-testid="link-back-landing">
@@ -151,7 +151,7 @@ function VaultSidebar({ currentSection }: { currentSection: VaultSection }) {
   );
 }
 
-function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode }: PageContentProps) {
+function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode, visualRegistry }: PageContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const lastSectionRef = useRef<number>(-1);
@@ -167,21 +167,21 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
 
         const sectionEls = document.querySelectorAll('[data-section-id]');
         const viewportCenter = window.innerHeight / 2;
-        
+
         let closestIndex = -1;
         let closestDistance = Infinity;
-        
+
         sectionEls.forEach((el, index) => {
           const rect = el.getBoundingClientRect();
           const sectionCenter = rect.top + rect.height / 2;
           const distance = Math.abs(sectionCenter - viewportCenter);
-          
+
           if (distance < closestDistance && distance < rect.height) {
             closestDistance = distance;
             closestIndex = index;
           }
         });
-        
+
         if (closestIndex !== -1 && closestIndex !== lastSectionRef.current) {
           lastSectionRef.current = closestIndex;
           goToSection(closestIndex);
@@ -199,7 +199,7 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
   return (
     <div className="min-h-screen bg-black relative overflow-hidden font-body selection:bg-cyan-500/30">
       {vaultMode && <VaultSidebar currentSection={vaultMode} />}
-      
+
       <div className="fixed inset-0 pointer-events-none z-0">
         <div
           className="w-full h-full opacity-30"
@@ -239,7 +239,7 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
           </div>
 
           {sections.map((section, index) => {
-            const Component = COMPONENT_REGISTRY[section.componentId];
+            const Component = (visualRegistry && visualRegistry[section.componentId]) || COMPONENT_REGISTRY[section.componentId];
             const isLast = index === sections.length - 1;
             const startProgress = index / sections.length;
             const endProgress = (index + 1) / sections.length;
@@ -260,12 +260,12 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
                       color={iconConfig.color}
                     />
                   </div>
-                  
+
                   {!isLast && (
                     <div className="h-32 md:h-64 relative">
-                      <ConnectorPath 
-                        scrollProgress={scrollProgress} 
-                        startProgress={startProgress} 
+                      <ConnectorPath
+                        scrollProgress={scrollProgress}
+                        startProgress={startProgress}
                         endProgress={endProgress}
                       />
                     </div>
@@ -277,17 +277,17 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
             return (
               <div key={section.id} className="relative" data-section-id={section.id}>
                 <div id={`chapter-${index + 1}`}>
-                  <Component 
-                    scrollProgress={scrollProgress} 
+                  <Component
+                    scrollProgress={scrollProgress}
                     chapterProgress={startProgress}
                   />
                 </div>
-                
+
                 {!isLast && (
                   <div className="h-32 md:h-64 relative">
-                    <ConnectorPath 
-                      scrollProgress={scrollProgress} 
-                      startProgress={startProgress} 
+                    <ConnectorPath
+                      scrollProgress={scrollProgress}
+                      startProgress={startProgress}
                       endProgress={endProgress}
                     />
                   </div>
@@ -295,7 +295,7 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultM
               </div>
             );
           })}
-          
+
           <div className="h-64 text-center text-white/20 text-sm flex items-end justify-center pb-8">
             Human-in-the-loop review required for all automated content publishing.
           </div>
@@ -313,17 +313,19 @@ interface ScrollytellingPageProps {
   heroSubtitle: string;
   heroDescription?: string;
   vaultMode?: VaultSection;
+  visualRegistry?: Record<string, React.ComponentType<any>>;
 }
 
-export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode }: ScrollytellingPageProps) {
+export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode, visualRegistry }: ScrollytellingPageProps) {
   return (
     <ScrollytellingProvider journey={journey}>
-      <PageContent 
+      <PageContent
         journey={journey}
         heroTitle={heroTitle}
         heroSubtitle={heroSubtitle}
         heroDescription={heroDescription}
         vaultMode={vaultMode}
+        visualRegistry={visualRegistry}
       />
     </ScrollytellingProvider>
   );

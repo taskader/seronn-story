@@ -5,7 +5,7 @@ export { VaultEconomicsPage as VaultEconomics } from './VaultEconomicsPage';
 export { VaultContentFactoryPage as VaultContent } from './VaultContentFactoryPage';
 export { VaultSocialEnginePage as VaultSocial } from './VaultSocialEnginePage';
 export { VaultLiveTournamentsPage as VaultTournament } from './VaultLiveTournamentsPage';
-export { VaultJourneyPage as VaultJourney } from './VaultJourneyPage';
+export { default as VaultJourney } from './VaultJourneyPage';
 export { VaultWebsiteConversionPage as VaultConversion } from './VaultWebsiteConversionPage';
 export { VaultRewardsGrowthPage as VaultRewards } from './VaultRewardsGrowthPage';
 export { VaultIdentityMerchPage as VaultIdentity } from './VaultIdentityMerchPage';

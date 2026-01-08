@@ -33,5 +33,8 @@ export interface JourneySection {
 export interface JourneyData {
   id: string;
   name: string;
+  title?: string;
+  subtitle?: string;
   sections: JourneySection[];
+  industryOverrides?: Partial<Record<IndustryType, any>>;
 }

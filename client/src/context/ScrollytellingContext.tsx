@@ -9,6 +9,7 @@ interface ScrollytellingState {
   isLoadingAudio: boolean;
   audioError: string | null;
   industry: IndustryType;
+  voice: string;
 }
 
 interface ScrollytellingContextValue extends ScrollytellingState {
@@ -22,6 +23,7 @@ interface ScrollytellingContextValue extends ScrollytellingState {
   goToSection: (index: number) => void;
   toggleAudio: () => void;
   setIndustry: (industry: IndustryType) => void;
+  setVoice: (voice: string) => void;
   getStepContent: (step: JourneyStep) => { headline: string; body: string };
 }
 
@@ -40,7 +42,8 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
     isPlaying: false,
     isLoadingAudio: false,
     audioError: null,
-    industry: 'propFirm'
+    industry: 'propFirm',
+    voice: 'onyx'
   });
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -51,20 +54,29 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
   const totalSections = journey.sections.length;
   const totalSteps = currentSection?.steps.length || 0;
 
-  const generateAndPlayAudio = useCallback(async (section: JourneySection, isEnabled: boolean) => {
+  useEffect(() => {
+    // Load persisted voice preference
+    const savedVoice = localStorage.getItem('seronn_voice_preference');
+    if (savedVoice) {
+      setState(prev => ({ ...prev, voice: savedVoice }));
+    }
+  }, []);
+
+  const generateAndPlayAudio = useCallback(async (section: JourneySection, isEnabled: boolean, voice: string) => {
     if (!isEnabled || !section.narrationScript) return;
 
     const sectionId = section.id;
-    
+    const cacheKey = `${sectionId}-${voice}`;
+
     if (audioRef.current) {
       audioRef.current.pause();
     }
 
-    if (audioCache.current[sectionId]) {
-      const audio = new Audio(audioCache.current[sectionId]);
+    if (audioCache.current[cacheKey]) {
+      const audio = new Audio(audioCache.current[cacheKey]);
       audioRef.current = audio;
       setState(prev => ({ ...prev, isPlaying: true, isLoadingAudio: false, audioError: null }));
-      audio.play().catch(() => {});
+      audio.play().catch(() => { });
       audio.onended = () => setState(prev => ({ ...prev, isPlaying: false }));
       return;
     }
@@ -76,9 +88,9 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          sectionId: section.id,
+          sectionId: cacheKey, // Use composite key for unique filename on server
           script: section.narrationScript,
-          voice: 'onyx'
+          voice: voice
         })
       });
 
@@ -89,15 +101,15 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
       const data = await response.json();
       const audioUrl = data.url;
-      audioCache.current[sectionId] = audioUrl;
+      audioCache.current[cacheKey] = audioUrl;
 
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
-      
+
       audio.onerror = () => {
         setState(prev => ({ ...prev, isPlaying: false, audioError: 'Audio playback failed' }));
       };
-      
+
       setState(prev => ({ ...prev, isPlaying: true, isLoadingAudio: false, audioError: null }));
       audio.play().catch(() => {
         setState(prev => ({ ...prev, isPlaying: false, audioError: 'Audio playback failed' }));
@@ -112,9 +124,9 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
   useEffect(() => {
     if (state.audioEnabled && currentSection?.narrationScript) {
-      generateAndPlayAudio(currentSection, state.audioEnabled);
+      generateAndPlayAudio(currentSection, state.audioEnabled, state.voice);
     }
-  }, [state.currentSectionIndex, state.audioEnabled, currentSection, generateAndPlayAudio]);
+  }, [state.currentSectionIndex, state.audioEnabled, currentSection, state.voice, generateAndPlayAudio]);
 
   const next = useCallback(() => {
     setState(prev => {
@@ -126,10 +138,10 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
       }
 
       if (prev.currentSectionIndex < journey.sections.length - 1) {
-        return { 
-          ...prev, 
-          currentSectionIndex: prev.currentSectionIndex + 1, 
-          currentStepIndex: 0 
+        return {
+          ...prev,
+          currentSectionIndex: prev.currentSectionIndex + 1,
+          currentStepIndex: 0
         };
       }
 
@@ -145,10 +157,10 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
       if (prev.currentSectionIndex > 0) {
         const prevSection = journey.sections[prev.currentSectionIndex - 1];
-        return { 
-          ...prev, 
-          currentSectionIndex: prev.currentSectionIndex - 1, 
-          currentStepIndex: prevSection ? prevSection.steps.length - 1 : 0 
+        return {
+          ...prev,
+          currentSectionIndex: prev.currentSectionIndex - 1,
+          currentStepIndex: prevSection ? prevSection.steps.length - 1 : 0
         };
       }
 
@@ -158,10 +170,10 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
   const goToSection = useCallback((index: number) => {
     if (index >= 0 && index < journey.sections.length) {
-      setState(prev => ({ 
-        ...prev, 
-        currentSectionIndex: index, 
-        currentStepIndex: 0 
+      setState(prev => ({
+        ...prev,
+        currentSectionIndex: index,
+        currentStepIndex: 0
       }));
     }
   }, [journey]);
@@ -177,6 +189,11 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
 
   const setIndustry = useCallback((industry: IndustryType) => {
     setState(prev => ({ ...prev, industry }));
+  }, []);
+
+  const setVoice = useCallback((voice: string) => {
+    localStorage.setItem('seronn_voice_preference', voice);
+    setState(prev => ({ ...prev, voice }));
   }, []);
 
   const getStepContent = useCallback((step: JourneyStep): { headline: string; body: string } => {
@@ -199,6 +216,7 @@ export function ScrollytellingProvider({ children, journey }: ScrollytellingProv
     goToSection,
     toggleAudio,
     setIndustry,
+    setVoice,
     getStepContent
   };
 

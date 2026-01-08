@@ -10,53 +10,53 @@
  */
 
 // Buttons
-export { 
-  PrimaryButton, 
-  SecondaryButton, 
+export {
+  PrimaryButton,
+  SecondaryButton,
   GhostButton,
-  type ButtonProps 
-} from './Button';
+  type ButtonProps
+} from './button';
 
 // Layout & Structure
-export { 
+export {
   SectionTitle,
-  type SectionTitleProps 
+  type SectionTitleProps
 } from './SectionTitle';
 
-export { 
-  Card, 
-  HighlightedCard, 
-  DangerCard, 
+export {
+  Card,
+  HighlightedCard,
+  DangerCard,
   SuccessCard,
-  type CardProps 
-} from './Card';
+  type CardProps
+} from './card';
 
 // Data Display
-export { 
+export {
   StatTile,
-  type StatTileProps 
+  type StatTileProps
 } from './StatTile';
 
-export { 
+export {
   IconChip,
-  type IconChipProps 
+  type IconChipProps
 } from './IconChip';
 
 // Controls
-export { 
+export {
   ToggleSwitch,
   type ToggleSwitchProps,
-  type ToggleSwitchOption 
+  type ToggleSwitchOption
 } from './ToggleSwitch';
 
-export { 
+export {
   TabBar,
   type TabBarProps,
-  type TabBarItem 
+  type TabBarItem
 } from './TabBar';
 
 // Typography
-export { 
+export {
   Footnote,
   Eyebrow,
   OutcomeStatement,
@@ -64,5 +64,5 @@ export {
   type FootnoteProps,
   type EyebrowProps,
   type OutcomeStatementProps,
-  type LabelProps 
+  type LabelProps
 } from './Typography';

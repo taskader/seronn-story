@@ -2,8 +2,8 @@ import React from 'react';
 import { LucideIcon } from 'lucide-react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
+  size?: 'sm' | 'md' | 'lg' | 'default' | 'icon';
   icon?: LucideIcon;
   iconPosition?: 'left' | 'right';
   fullWidth?: boolean;
@@ -28,18 +28,25 @@ export function PrimaryButton({
   const variantClasses = {
     primary: 'bg-white text-black hover:bg-white/90 shadow-xl shadow-white/40',
     secondary: 'bg-white/5 border border-white/20 text-white hover:bg-white/10',
-    ghost: 'bg-transparent text-white/80 hover:bg-white/5 hover:text-white'
+    ghost: 'bg-transparent text-white/80 hover:bg-white/5 hover:text-white',
+    outline: 'bg-transparent border border-white/20 text-white hover:bg-white/5'
   };
 
   const sizeClasses = {
     sm: 'px-6 py-3 text-sm',
     md: 'px-8 py-4 text-base',
-    lg: 'px-10 py-5 text-lg'
+    lg: 'px-10 py-5 text-lg',
+    default: 'px-8 py-4 text-base', // Alias for md
+    icon: 'h-10 w-10 p-2 flex items-center justify-center' // Square button for icons
   };
+
+  // If validation fails (e.g. invalid size passed), default to md
+  const sizeClass = sizeClasses[size as keyof typeof sizeClasses] || sizeClasses.md;
+  const variantClass = variantClasses[variant] || variantClasses.primary;
 
   const widthClass = fullWidth ? 'w-full' : '';
 
-  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`;
+  const combinedClasses = `${baseClasses} ${variantClass} ${sizeClass} ${widthClass} ${className}`;
 
   return (
     <button className={combinedClasses} {...props}>

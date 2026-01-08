@@ -1,15 +1,61 @@
-import { Volume2, VolumeX, Loader2, AlertCircle } from 'lucide-react';
+import { Volume2, VolumeX, Loader2, AlertCircle, Settings2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useScrollytelling } from '@/context/ScrollytellingContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuLabel,
+  DropdownMenuSeparator
+} from "@/components/ui/dropdown-menu";
+
+const VOICES = [
+  { id: 'onyx', name: 'Onyx (Deep/Authoritative)' },
+  { id: 'alloy', name: 'Alloy (Neutral/Clean)' },
+  { id: 'echo', name: 'Echo (Warm/Balanced)' },
+  { id: 'fable', name: 'Fable (British/Distinct)' },
+];
 
 export function AudioControls() {
-  const { audioEnabled, isPlaying, isLoadingAudio, audioError, toggleAudio, currentSection } = useScrollytelling();
+  const {
+    audioEnabled,
+    isPlaying,
+    isLoadingAudio,
+    audioError,
+    toggleAudio,
+    currentSection,
+    voice,
+    setVoice
+  } = useScrollytelling();
+
   const hasScript = currentSection?.narrationScript;
 
   return (
     <div className="flex items-center gap-2">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="text-white/40 hover:text-white h-8 w-8">
+            <Settings2 className="w-4 h-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="bg-slate-900 border-white/10 text-white">
+          <DropdownMenuLabel>Narration Voice</DropdownMenuLabel>
+          <DropdownMenuSeparator className="bg-white/10" />
+          {VOICES.map((v) => (
+            <DropdownMenuItem
+              key={v.id}
+              onClick={() => setVoice(v.id)}
+              className={`cursor-pointer hover:bg-white/10 ${voice === v.id ? 'text-cyan-400 bg-cyan-500/10' : 'text-white/70'}`}
+            >
+              {v.name}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
@@ -30,7 +76,7 @@ export function AudioControls() {
           <p>{audioEnabled ? 'Disable narration' : 'Enable AI narration'}</p>
         </TooltipContent>
       </Tooltip>
-      
+
       <AnimatePresence mode="wait">
         {audioEnabled && isLoadingAudio && hasScript && (
           <motion.div
