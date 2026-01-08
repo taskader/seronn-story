@@ -27,6 +27,7 @@ import {
   TermsLock, 
   AccessGate 
 } from '@/components/illustrations';
+import { DailyOperationsVisual, ContentFactoryVisual } from '@/components/vault-visuals';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
 import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award, Map, Clock, DollarSign, Video, FileText, LayoutGrid, ChevronLeft, Share2, Globe, Coins, ShoppingBag, Code, PlayCircle, Package, HelpCircle, Home } from 'lucide-react';
 import { Link } from 'wouter';
@@ -72,6 +73,8 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
   roiPillars: ROIPillars,
   termsLock: TermsLock,
   accessGate: AccessGate,
+  dailyOperations: DailyOperationsVisual,
+  contentFactory: ContentFactoryVisual,
 };
 
 const ICON_MAP: Record<string, { icon: React.ComponentType<any>; color: string }> = {

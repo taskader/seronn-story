@@ -9,7 +9,7 @@ export const contentJourney: JourneyData = {
       title: 'Signal Scraping',
       shortSubtitle: 'Stage 1: Intelligence Gathering',
       narrationScript: 'The content factory begins with signal scraping. AI monitors public trading conversations across X, Reddit, Discord, Stocktwits, and specialized forums. Topics, tickers, catalysts, and sentiment extracted in real-time.',
-      componentId: 'podcastStudio',
+      componentId: 'contentFactory',
       steps: [
         {
           headline: 'Public Conversation Monitoring',
