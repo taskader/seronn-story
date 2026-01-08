@@ -1,0 +1,132 @@
+import { motion } from "framer-motion";
+import { Link, useLocation } from "wouter";
+import { 
+  ChevronLeft, 
+  Map, 
+  Clock, 
+  DollarSign, 
+  Video, 
+  Zap, 
+  Trophy, 
+  Users, 
+  FileText,
+  LayoutGrid,
+  Lock
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+type VaultSection = 
+  | "home"
+  | "ecosystem"
+  | "operations"
+  | "economics"
+  | "content"
+  | "social"
+  | "tournament"
+  | "community"
+  | "terms";
+
+interface VaultLayoutProps {
+  currentSection: VaultSection;
+  children: React.ReactNode;
+}
+
+const sections = [
+  { id: "home", label: "Dashboard", icon: LayoutGrid, route: "/vault" },
+  { id: "ecosystem", label: "Ecosystem", icon: Map, route: "/vault/ecosystem" },
+  { id: "operations", label: "Operations", icon: Clock, route: "/vault/operations" },
+  { id: "economics", label: "Economics", icon: DollarSign, route: "/vault/economics" },
+  { id: "content", label: "Content Factory", icon: Video, route: "/vault/content" },
+  { id: "social", label: "Distribution", icon: Zap, route: "/vault/social" },
+  { id: "tournament", label: "Tournaments", icon: Trophy, route: "/vault/tournament" },
+  { id: "community", label: "Community", icon: Users, route: "/vault/community" },
+  { id: "terms", label: "Deal Terms", icon: FileText, route: "/vault/deal-terms" }
+];
+
+export default function VaultLayout({ currentSection, children }: VaultLayoutProps) {
+  const [location] = useLocation();
+  
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black">
+      <div className="flex">
+        <aside className="hidden lg:block fixed left-0 top-0 w-64 h-screen bg-black/50 backdrop-blur-sm border-r border-white/10 pt-20 pb-6 px-4 overflow-y-auto z-40">
+          <div className="flex items-center gap-2 px-3 mb-6">
+            <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
+              <Lock className="w-4 h-4 text-cyan-400" />
+            </div>
+            <span className="text-white font-display font-semibold">Partner Vault</span>
+          </div>
+          
+          <nav className="space-y-1">
+            {sections.map((section) => {
+              const Icon = section.icon;
+              const isActive = currentSection === section.id || 
+                (section.id === "home" && location === "/vault");
+              
+              return (
+                <Link key={section.id} href={section.route}>
+                  <div
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                        : "text-white/60 hover:text-white hover:bg-white/5"
+                    }`}
+                    data-testid={`nav-vault-${section.id}`}
+                  >
+                    <Icon className="w-4 h-4 flex-shrink-0" />
+                    <span className="text-sm">{section.label}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </nav>
+          
+          <div className="mt-8 pt-6 border-t border-white/10">
+            <Link href="/">
+              <Button variant="ghost" size="sm" className="w-full justify-start text-white/40 hover:text-white" data-testid="link-back-landing">
+                <ChevronLeft className="w-4 h-4 mr-2" />
+                Back to Landing
+              </Button>
+            </Link>
+          </div>
+        </aside>
+
+        <div className="lg:hidden fixed top-16 left-0 right-0 z-30 bg-black/90 backdrop-blur-sm border-b border-white/10 overflow-x-auto">
+          <div className="flex gap-1 p-2 min-w-max">
+            {sections.map((section) => {
+              const Icon = section.icon;
+              const isActive = currentSection === section.id ||
+                (section.id === "home" && location === "/vault");
+              
+              return (
+                <Link key={section.id} href={section.route}>
+                  <div
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-cyan-500/10 text-cyan-400"
+                        : "text-white/60"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span className="text-xs">{section.label}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        <main className="flex-1 lg:ml-64 pt-32 lg:pt-20 pb-20 px-4 md:px-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="max-w-4xl mx-auto"
+          >
+            {children}
+          </motion.div>
+        </main>
+      </div>
+    </div>
+  );
+}

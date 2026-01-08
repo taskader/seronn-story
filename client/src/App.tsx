@@ -1,4 +1,5 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
+import { useEffect, useState } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -17,8 +18,40 @@ import InternalOnboarding from "@/pages/InternalOnboarding";
 import InternalSponsorship from "@/pages/InternalSponsorship";
 import InternalROI from "@/pages/InternalROI";
 import InternalTerms from "@/pages/InternalTerms";
-import Vault from "@/pages/Vault";
 import VaultAccess from "@/pages/VaultAccess";
+import { 
+  VaultHome, 
+  VaultEcosystem, 
+  VaultOperations, 
+  VaultEconomics, 
+  VaultContent, 
+  VaultSocial, 
+  VaultTournament, 
+  VaultCommunity, 
+  VaultDealTerms 
+} from "@/pages/vault";
+
+function VaultGuard({ children }: { children: React.ReactNode }) {
+  const [, navigate] = useLocation();
+  
+  const hasAccess = typeof window !== 'undefined' && localStorage.getItem('vaultAccess') === 'true';
+  
+  useEffect(() => {
+    if (!hasAccess) {
+      navigate('/vault-access');
+    }
+  }, [hasAccess, navigate]);
+
+  if (!hasAccess) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-white/60">Redirecting...</div>
+      </div>
+    );
+  }
+
+  return <>{children}</>;
+}
 
 function Router() {
   return (
@@ -29,7 +62,34 @@ function Router() {
       <Route path="/apply" component={Apply} />
       <Route path="/access/:token" component={AccessGrant} />
       <Route path="/vault-access" component={VaultAccess} />
-      <Route path="/vault" component={Vault} />
+      
+      <Route path="/vault">
+        <VaultGuard><VaultHome /></VaultGuard>
+      </Route>
+      <Route path="/vault/ecosystem">
+        <VaultGuard><VaultEcosystem /></VaultGuard>
+      </Route>
+      <Route path="/vault/operations">
+        <VaultGuard><VaultOperations /></VaultGuard>
+      </Route>
+      <Route path="/vault/economics">
+        <VaultGuard><VaultEconomics /></VaultGuard>
+      </Route>
+      <Route path="/vault/content">
+        <VaultGuard><VaultContent /></VaultGuard>
+      </Route>
+      <Route path="/vault/social">
+        <VaultGuard><VaultSocial /></VaultGuard>
+      </Route>
+      <Route path="/vault/tournament">
+        <VaultGuard><VaultTournament /></VaultGuard>
+      </Route>
+      <Route path="/vault/community">
+        <VaultGuard><VaultCommunity /></VaultGuard>
+      </Route>
+      <Route path="/vault/deal-terms">
+        <VaultGuard><VaultDealTerms /></VaultGuard>
+      </Route>
       
       <Route path="/internal">
         <ProtectedRoute><InternalHub /></ProtectedRoute>
