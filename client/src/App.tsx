@@ -28,7 +28,16 @@ import {
   VaultSocial, 
   VaultTournament, 
   VaultCommunity, 
-  VaultDealTerms 
+  VaultDealTerms,
+  VaultJourney,
+  VaultConversion,
+  VaultRewards,
+  VaultIdentity,
+  VaultTech,
+  VaultActivation,
+  VaultFeatures,
+  VaultComponents,
+  VaultFAQ
 } from "@/pages/vault";
 
 function VaultGuard({ children }: { children: React.ReactNode }) {
@@ -89,6 +98,33 @@ function Router() {
       </Route>
       <Route path="/vault/deal-terms">
         <VaultGuard><VaultDealTerms /></VaultGuard>
+      </Route>
+      <Route path="/vault/journey">
+        <VaultGuard><VaultJourney /></VaultGuard>
+      </Route>
+      <Route path="/vault/conversion">
+        <VaultGuard><VaultConversion /></VaultGuard>
+      </Route>
+      <Route path="/vault/rewards">
+        <VaultGuard><VaultRewards /></VaultGuard>
+      </Route>
+      <Route path="/vault/identity">
+        <VaultGuard><VaultIdentity /></VaultGuard>
+      </Route>
+      <Route path="/vault/tech">
+        <VaultGuard><VaultTech /></VaultGuard>
+      </Route>
+      <Route path="/vault/activation">
+        <VaultGuard><VaultActivation /></VaultGuard>
+      </Route>
+      <Route path="/vault/features">
+        <VaultGuard><VaultFeatures /></VaultGuard>
+      </Route>
+      <Route path="/vault/components">
+        <VaultGuard><VaultComponents /></VaultGuard>
+      </Route>
+      <Route path="/vault/faq">
+        <VaultGuard><VaultFAQ /></VaultGuard>
       </Route>
       
       <Route path="/internal">

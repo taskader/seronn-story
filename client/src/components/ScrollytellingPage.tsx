@@ -28,21 +28,27 @@ import {
   AccessGate 
 } from '@/components/illustrations';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
-import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award, Map, Clock, DollarSign, Video, FileText, LayoutGrid, ChevronLeft } from 'lucide-react';
+import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award, Map, Clock, DollarSign, Video, FileText, LayoutGrid, ChevronLeft, Share2, Globe, Coins, ShoppingBag, Code, PlayCircle, Package, HelpCircle, Home } from 'lucide-react';
 import { Link } from 'wouter';
 
-type VaultSection = 'home' | 'ecosystem' | 'operations' | 'economics' | 'content' | 'social' | 'tournament' | 'community' | 'terms';
+type VaultSection = 'home' | 'journey' | 'operations' | 'content' | 'social' | 'conversion' | 'tournament' | 'rewards' | 'identity' | 'economics' | 'tech' | 'activation' | 'features' | 'components' | 'faq' | 'ecosystem' | 'community' | 'terms';
 
 const VAULT_NAV_ITEMS = [
-  { id: 'home' as VaultSection, label: 'Dashboard', icon: LayoutGrid, route: '/vault' },
-  { id: 'ecosystem' as VaultSection, label: 'Ecosystem', icon: Map, route: '/vault/ecosystem' },
-  { id: 'operations' as VaultSection, label: 'Operations', icon: Clock, route: '/vault/operations' },
-  { id: 'economics' as VaultSection, label: 'Economics', icon: DollarSign, route: '/vault/economics' },
+  { id: 'home' as VaultSection, label: 'Vault Home', icon: Home, route: '/vault' },
+  { id: 'journey' as VaultSection, label: 'The Journey', icon: Map, route: '/vault/journey' },
+  { id: 'operations' as VaultSection, label: 'Daily Operations', icon: Clock, route: '/vault/operations' },
   { id: 'content' as VaultSection, label: 'Content Factory', icon: Video, route: '/vault/content' },
-  { id: 'social' as VaultSection, label: 'Distribution', icon: Zap, route: '/vault/social' },
-  { id: 'tournament' as VaultSection, label: 'Tournaments', icon: Trophy, route: '/vault/tournament' },
-  { id: 'community' as VaultSection, label: 'Community', icon: Users, route: '/vault/community' },
-  { id: 'terms' as VaultSection, label: 'Deal Terms', icon: FileText, route: '/vault/deal-terms' }
+  { id: 'social' as VaultSection, label: 'Social Engine', icon: Share2, route: '/vault/social' },
+  { id: 'conversion' as VaultSection, label: 'Website Conversion', icon: Globe, route: '/vault/conversion' },
+  { id: 'tournament' as VaultSection, label: 'Live Tournaments', icon: Trophy, route: '/vault/tournament' },
+  { id: 'rewards' as VaultSection, label: 'Rewards & Growth', icon: Coins, route: '/vault/rewards' },
+  { id: 'identity' as VaultSection, label: 'Identity & Merch', icon: ShoppingBag, route: '/vault/identity' },
+  { id: 'economics' as VaultSection, label: 'Economics', icon: DollarSign, route: '/vault/economics' },
+  { id: 'tech' as VaultSection, label: 'Tech Architecture', icon: Code, route: '/vault/tech' },
+  { id: 'activation' as VaultSection, label: 'Activation Plan', icon: PlayCircle, route: '/vault/activation' },
+  { id: 'features' as VaultSection, label: 'Feature Library', icon: Layers, route: '/vault/features' },
+  { id: 'components' as VaultSection, label: 'Component Library', icon: Package, route: '/vault/components' },
+  { id: 'faq' as VaultSection, label: 'FAQ', icon: HelpCircle, route: '/vault/faq' }
 ];
 
 const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
