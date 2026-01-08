@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { Unlock, ChevronRight, Map, DollarSign, Blocks, Trophy, Zap, Server, Target, Clock } from 'lucide-react';
 
+import { useLocation } from 'wouter';
+
 interface VaultHomePageProps {
-  isUnlocked: boolean;
-  onNavigate: (page: string) => void;
+  isUnlocked?: boolean;
+  onNavigate?: (page: string) => void;
 }
 
 const guidedPath = [
@@ -73,9 +75,35 @@ const guidedPath = [
   }
 ];
 
-export function VaultHomePage({ isUnlocked, onNavigate }: VaultHomePageProps) {
+export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePageProps) {
+  const [, navigate] = useLocation();
+  
+  const handleNavigate = (pageId: string) => {
+    if (onNavigate) {
+      onNavigate(pageId);
+    } else {
+      const routeMap: Record<string, string> = {
+        'vault-journey': '/vault/journey',
+        'vault-operations': '/vault/operations',
+        'vault-economics': '/vault/economics',
+        'vault-content-factory': '/vault/content',
+        'vault-social-engine': '/vault/social',
+        'vault-live-tournaments': '/vault/tournament',
+        'vault-tech-architecture': '/vault/tech',
+        'vault-activation-plan': '/vault/activation',
+        'vault-activation': '/vault/activation',
+        'vault-player-cards': '/vault/identity',
+        'vault-roadmap': '/vault/activation',
+        'vault-metrics': '/vault/economics',
+        'vault-team': '/vault/tech',
+        'vault-legal': '/vault/faq',
+      };
+      navigate(routeMap[pageId] || '/vault');
+    }
+  };
+
   if (!isUnlocked) {
-    return null; // VaultLockedView will be shown instead
+    return null;
   }
 
   return (
@@ -172,7 +200,7 @@ export function VaultHomePage({ isUnlocked, onNavigate }: VaultHomePageProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                onClick={() => onNavigate(item.id)}
+                onClick={() => handleNavigate(item.id)}
                 className="group w-full bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all"
               >
                 <div className="flex items-start gap-6">
@@ -260,7 +288,7 @@ export function VaultHomePage({ isUnlocked, onNavigate }: VaultHomePageProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 1.5 + i * 0.05 }}
-              onClick={() => onNavigate(page.id)}
+              onClick={() => handleNavigate(page.id)}
               className="text-left p-4 bg-white/5 border border-white/10 rounded-lg hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all"
             >
               <div className="text-white mb-1 text-sm">{page.title}</div>
@@ -271,4 +299,6 @@ export function VaultHomePage({ isUnlocked, onNavigate }: VaultHomePageProps) {
       </motion.div>
     </div>
   );
-}export default VaultHomePage;
+}
+
+export default VaultHomePage;

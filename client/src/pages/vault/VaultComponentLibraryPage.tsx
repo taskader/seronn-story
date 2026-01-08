@@ -792,4 +792,5 @@ function BroadcastOverlayDemo() {
       </div>
     </div>
   );
-}export default VaultComponentLibraryPage;
+}
+export default VaultComponentLibraryPage;

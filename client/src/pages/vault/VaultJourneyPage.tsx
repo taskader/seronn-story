@@ -931,4 +931,5 @@ function createExpandedJourneyNodes(): TimelineNode[] {
       })()
     }
   ];
-}export default VaultJourneyPage;
+}
+export default VaultJourneyPage;

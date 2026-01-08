@@ -701,4 +701,5 @@ function createSocialEngineNodes(): TimelineNode[] {
       )
     }
   ];
-}export default VaultSocialEnginePage;
+}
+export default VaultSocialEnginePage;

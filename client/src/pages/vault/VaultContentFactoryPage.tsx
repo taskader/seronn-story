@@ -622,4 +622,5 @@ function createContentFactoryNodes(): TimelineNode[] {
       )
     }
   ];
-}export default VaultContentFactoryPage;
+}
+export default VaultContentFactoryPage;

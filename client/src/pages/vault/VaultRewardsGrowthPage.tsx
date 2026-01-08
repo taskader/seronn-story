@@ -778,4 +778,5 @@ export function VaultRewardsGrowthPage() {
       </AnimatePresence>
     </div>
   );
-}export default VaultRewardsGrowthPage;
+}
+export default VaultRewardsGrowthPage;

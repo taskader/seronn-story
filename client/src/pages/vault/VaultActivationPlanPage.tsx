@@ -558,4 +558,5 @@ export function VaultActivationPlanPage() {
       </motion.div>
     </div>
   );
-}export default VaultActivationPlanPage;
+}
+export default VaultActivationPlanPage;
