@@ -9,7 +9,7 @@ export const socialJourney: JourneyData = {
       title: 'Platform Coverage',
       shortSubtitle: '10+ Simultaneous Channels',
       narrationScript: 'The distribution engine publishes content across ten or more platforms simultaneously. YouTube, TikTok, Instagram, X, Facebook, Reddit, Discord, Twitch, Bluesky, Threads, and expanding as new platforms emerge.',
-      componentId: 'platform',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Video Platforms',

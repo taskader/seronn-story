@@ -28,7 +28,22 @@ import {
   AccessGate 
 } from '@/components/illustrations';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
-import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award } from 'lucide-react';
+import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award, Map, Clock, DollarSign, Video, FileText, LayoutGrid, ChevronLeft } from 'lucide-react';
+import { Link } from 'wouter';
+
+type VaultSection = 'home' | 'ecosystem' | 'operations' | 'economics' | 'content' | 'social' | 'tournament' | 'community' | 'terms';
+
+const VAULT_NAV_ITEMS = [
+  { id: 'home' as VaultSection, label: 'Dashboard', icon: LayoutGrid, route: '/vault' },
+  { id: 'ecosystem' as VaultSection, label: 'Ecosystem', icon: Map, route: '/vault/ecosystem' },
+  { id: 'operations' as VaultSection, label: 'Operations', icon: Clock, route: '/vault/operations' },
+  { id: 'economics' as VaultSection, label: 'Economics', icon: DollarSign, route: '/vault/economics' },
+  { id: 'content' as VaultSection, label: 'Content Factory', icon: Video, route: '/vault/content' },
+  { id: 'social' as VaultSection, label: 'Distribution', icon: Zap, route: '/vault/social' },
+  { id: 'tournament' as VaultSection, label: 'Tournaments', icon: Trophy, route: '/vault/tournament' },
+  { id: 'community' as VaultSection, label: 'Community', icon: Users, route: '/vault/community' },
+  { id: 'terms' as VaultSection, label: 'Deal Terms', icon: FileText, route: '/vault/deal-terms' }
+];
 
 const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
   source: SourceCluster,
@@ -79,9 +94,55 @@ interface PageContentProps {
   heroTitle: string;
   heroSubtitle: string;
   heroDescription?: string;
+  vaultMode?: VaultSection;
 }
 
-function PageContent({ journey, heroTitle, heroSubtitle, heroDescription }: PageContentProps) {
+function VaultSidebar({ currentSection }: { currentSection: VaultSection }) {
+  return (
+    <aside className="hidden lg:block fixed left-0 top-16 w-56 h-[calc(100vh-4rem)] bg-black/80 backdrop-blur-sm border-r border-white/10 py-6 px-3 overflow-y-auto z-30">
+      <div className="flex items-center gap-2 px-3 mb-6">
+        <div className="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
+          <Lock className="w-3 h-3 text-cyan-400" />
+        </div>
+        <span className="text-white font-display text-sm font-semibold">Partner Vault</span>
+      </div>
+      
+      <nav className="space-y-1">
+        {VAULT_NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isActive = currentSection === item.id;
+          
+          return (
+            <Link key={item.id} href={item.route}>
+              <div
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                    : 'text-white/60 hover:text-white hover:bg-white/5'
+                }`}
+                data-testid={`nav-vault-${item.id}`}
+              >
+                <Icon className="w-4 h-4 flex-shrink-0" />
+                <span className="text-xs">{item.label}</span>
+              </div>
+            </Link>
+          );
+        })}
+      </nav>
+      
+      <div className="mt-6 pt-4 border-t border-white/10">
+        <Link href="/">
+          <div className="flex items-center gap-2 px-3 py-2 text-white/40 hover:text-white text-xs cursor-pointer transition-colors" data-testid="link-back-landing">
+            <ChevronLeft className="w-3 h-3" />
+            Back to Landing
+          </div>
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
+function PageContent({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode }: PageContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const lastSectionRef = useRef<number>(-1);
@@ -128,6 +189,8 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription }: Page
 
   return (
     <div className="min-h-screen bg-black relative overflow-hidden font-body selection:bg-cyan-500/30">
+      {vaultMode && <VaultSidebar currentSection={vaultMode} />}
+      
       <div className="fixed inset-0 pointer-events-none z-0">
         <div
           className="w-full h-full opacity-30"
@@ -148,8 +211,8 @@ function PageContent({ journey, heroTitle, heroSubtitle, heroDescription }: Page
         <AudioControls />
       </div>
 
-      <div ref={containerRef} className="relative z-10 pt-16">
-        <div className="fixed left-1/2 top-0 bottom-0 w-px bg-white/5 pointer-events-none hidden md:block" />
+      <div ref={containerRef} className={`relative z-10 pt-16 ${vaultMode ? 'lg:ml-56' : ''}`}>
+        <div className={`fixed ${vaultMode ? 'lg:left-[calc(50%+7rem)]' : 'left-1/2'} top-0 bottom-0 w-px bg-white/5 pointer-events-none hidden md:block`} />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-32">
           <div className="text-center mb-32 space-y-6 pt-20">
@@ -240,9 +303,10 @@ interface ScrollytellingPageProps {
   heroTitle: string;
   heroSubtitle: string;
   heroDescription?: string;
+  vaultMode?: VaultSection;
 }
 
-export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescription }: ScrollytellingPageProps) {
+export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescription, vaultMode }: ScrollytellingPageProps) {
   return (
     <ScrollytellingProvider journey={journey}>
       <PageContent 
@@ -250,6 +314,7 @@ export function ScrollytellingPage({ journey, heroTitle, heroSubtitle, heroDescr
         heroTitle={heroTitle}
         heroSubtitle={heroSubtitle}
         heroDescription={heroDescription}
+        vaultMode={vaultMode}
       />
     </ScrollytellingProvider>
   );

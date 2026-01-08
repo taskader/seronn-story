@@ -8,6 +8,7 @@ export default function VaultCommunity() {
       heroTitle="COMMUNITY ENGINE"
       heroSubtitle="Users Become Advocates"
       heroDescription="Spirit animals, player cards, badges, points economy, and viral sharing create self-sustaining growth"
+      vaultMode="community"
     />
   );
 }

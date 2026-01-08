@@ -8,6 +8,7 @@ export default function VaultContent() {
       heroTitle="CONTENT FACTORY"
       heroSubtitle="Zero-Staff Production at Scale"
       heroDescription="Market day broadcasts → clip factory → automated publishing. AI-powered pipeline from signal to distribution"
+      vaultMode="content"
     />
   );
 }

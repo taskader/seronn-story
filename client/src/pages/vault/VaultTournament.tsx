@@ -8,6 +8,7 @@ export default function VaultTournament() {
       heroTitle="LIVE TOURNAMENTS"
       heroSubtitle="Gamified Engagement at Scale"
       heroDescription="Real-time leaderboards, 3-tier divisions, live broadcasts, and comprehensive rewards system"
+      vaultMode="tournament"
     />
   );
 }

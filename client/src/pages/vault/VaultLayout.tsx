@@ -29,6 +29,7 @@ type VaultSection =
 interface VaultLayoutProps {
   currentSection: VaultSection;
   children: React.ReactNode;
+  fullWidth?: boolean;
 }
 
 const sections = [
@@ -43,7 +44,7 @@ const sections = [
   { id: "terms", label: "Deal Terms", icon: FileText, route: "/vault/deal-terms" }
 ];
 
-export default function VaultLayout({ currentSection, children }: VaultLayoutProps) {
+export default function VaultLayout({ currentSection, children, fullWidth = false }: VaultLayoutProps) {
   const [location] = useLocation();
   
   return (
@@ -116,12 +117,12 @@ export default function VaultLayout({ currentSection, children }: VaultLayoutPro
           </div>
         </div>
 
-        <main className="flex-1 lg:ml-64 pt-32 lg:pt-20 pb-20 px-4 md:px-8">
+        <main className={`flex-1 lg:ml-64 ${fullWidth ? 'pt-16 lg:pt-0 pb-0 px-0' : 'pt-32 lg:pt-20 pb-20 px-4 md:px-8'}`}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
-            className="max-w-4xl mx-auto"
+            className={fullWidth ? '' : 'max-w-4xl mx-auto'}
           >
             {children}
           </motion.div>

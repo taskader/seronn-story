@@ -8,6 +8,7 @@ export default function VaultEcosystem() {
       heroTitle="THE ECOSYSTEM"
       heroSubtitle="15 Stages from Signal to Advocate"
       heroDescription="AI scrapes signals → auto-edits clips → multi-platform distribution → organic reach → user conversion → tournament engagement → viral advocacy loop"
+      vaultMode="ecosystem"
     />
   );
 }

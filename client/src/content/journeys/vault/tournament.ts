@@ -9,7 +9,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Three Divisions',
       shortSubtitle: 'Novice, Enthusiast, Pro',
       narrationScript: 'The league operates across three skill-based divisions. Novice for newcomers, Enthusiast for intermediate competitors, and Pro for elite performers. Promotion is earned through performance, not payment.',
-      componentId: 'trophy',
+      componentId: 'leagueLadder',
       steps: [
         {
           headline: 'Novice Division',

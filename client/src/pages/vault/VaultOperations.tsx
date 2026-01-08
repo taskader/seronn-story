@@ -8,6 +8,7 @@ export default function VaultOperations() {
       heroTitle="DAILY OPERATIONS"
       heroSubtitle="Market-Day Runbook"
       heroDescription="90%+ automation with human-in-the-loop approval gates. Pre-market → Live hours → Post-market → Overnight operations"
+      vaultMode="operations"
     />
   );
 }

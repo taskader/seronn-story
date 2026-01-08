@@ -9,7 +9,7 @@ export const economicsJourney: JourneyData = {
       title: 'Traditional Team Costs',
       shortSubtitle: 'What You\'d Pay Otherwise',
       narrationScript: 'Let\'s examine what building this operation traditionally would cost. Video editors, social managers, community leads, content producers, podcast staff, and engagement specialists. The numbers add up fast.',
-      componentId: 'dashboard',
+      componentId: 'roiPillars',
       steps: [
         {
           headline: 'Video Production Staff',

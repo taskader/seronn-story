@@ -9,7 +9,7 @@ export const communityJourney: JourneyData = {
       title: 'Spirit Animal System',
       shortSubtitle: 'Identity Beyond Bulls & Bears',
       narrationScript: 'Every user receives a Spirit Animal avatar that reflects their trading personality. These anthropomorphic personas become personal brands users invest in emotionally.',
-      componentId: 'sparkles',
+      componentId: 'identityCard',
       steps: [
         {
           headline: 'Personal Identity',
@@ -58,7 +58,7 @@ export const communityJourney: JourneyData = {
       title: 'Player Cards',
       shortSubtitle: 'Shareable Social Proof',
       narrationScript: 'Every user has a player card at dayra.de. Stats, badges, achievements, and avatar displayed. Designed for sharing across social platforms.',
-      componentId: 'dashboard',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Profile Pages',

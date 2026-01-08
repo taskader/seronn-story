@@ -9,7 +9,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Partnership Structure',
       shortSubtitle: 'How the Deal Works',
       narrationScript: 'The partnership is structured for long-term alignment. Mobilization fee to start, monthly operations to run, performance payments for results, and buyout option for ownership.',
-      componentId: 'dashboard',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Exclusive Partnership',
@@ -81,7 +81,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Performance Component',
       shortSubtitle: 'Pay for Results',
       narrationScript: 'Performance fees are tied to Qualified Acquisition Events. You pay for action, not impressions. Each vertical has clear QAE definitions.',
-      componentId: 'target',
+      componentId: 'roiPillars',
       steps: [
         {
           headline: 'Qualified Acquisition Events',

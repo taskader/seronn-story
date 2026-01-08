@@ -9,7 +9,7 @@ export const operationsJourney: JourneyData = {
       title: 'Pre-Market Operations',
       shortSubtitle: '6:00 AM - 9:30 AM EST',
       narrationScript: 'Operations begin before the market opens. Overnight signals are scraped, scripts generated, thumbnails created, and social queues prepared. All automated, all ready before the opening bell.',
-      componentId: 'source',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Overnight Signal Scraping',

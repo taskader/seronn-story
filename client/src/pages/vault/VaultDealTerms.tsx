@@ -8,6 +8,7 @@ export default function VaultDealTerms() {
       heroTitle="DEAL TERMS"
       heroSubtitle="Partnership Structure"
       heroDescription="Mobilization → Monthly operations → Performance fees → Sponsorship model → Buyout option"
+      vaultMode="terms"
     />
   );
 }

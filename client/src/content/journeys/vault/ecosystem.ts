@@ -9,7 +9,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Signal Discovery',
       shortSubtitle: 'AI-Powered Market Intelligence',
       narrationScript: 'The ecosystem begins with intelligent signal discovery. Our AI monitors public trading conversations across social platforms in real-time, identifying topics, tickers, catalysts, and sentiment that drive market narratives.',
-      componentId: 'source',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Conversation Monitoring',
