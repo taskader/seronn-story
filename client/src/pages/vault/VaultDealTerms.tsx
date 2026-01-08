@@ -1,12 +1,11 @@
-import { VaultScrollytellingPage } from '@/components/VaultScrollytellingPage';
+import { ScrollytellingPage } from '@/components/ScrollytellingPage';
 import { dealTermsJourney } from '@/content/journeys/vault/dealTerms';
 
 export default function VaultDealTerms() {
   return (
-    <VaultScrollytellingPage
+    <ScrollytellingPage
       journey={dealTermsJourney}
-      currentSection="terms"
-      heroTitle="Deal Terms"
+      heroTitle="DEAL TERMS"
       heroSubtitle="Partnership Structure"
       heroDescription="Mobilization → Monthly operations → Performance fees → Sponsorship model → Buyout option"
     />

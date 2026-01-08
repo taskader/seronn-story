@@ -1,12 +1,11 @@
-import { VaultScrollytellingPage } from '@/components/VaultScrollytellingPage';
+import { ScrollytellingPage } from '@/components/ScrollytellingPage';
 import { operationsJourney } from '@/content/journeys/vault/operations';
 
 export default function VaultOperations() {
   return (
-    <VaultScrollytellingPage
+    <ScrollytellingPage
       journey={operationsJourney}
-      currentSection="operations"
-      heroTitle="Daily Operations"
+      heroTitle="DAILY OPERATIONS"
       heroSubtitle="Market-Day Runbook"
       heroDescription="90%+ automation with human-in-the-loop approval gates. Pre-market → Live hours → Post-market → Overnight operations"
     />

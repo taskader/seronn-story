@@ -1,12 +1,11 @@
-import { VaultScrollytellingPage } from '@/components/VaultScrollytellingPage';
+import { ScrollytellingPage } from '@/components/ScrollytellingPage';
 import { contentJourney } from '@/content/journeys/vault/content';
 
 export default function VaultContent() {
   return (
-    <VaultScrollytellingPage
+    <ScrollytellingPage
       journey={contentJourney}
-      currentSection="content"
-      heroTitle="Content Factory"
+      heroTitle="CONTENT FACTORY"
       heroSubtitle="Zero-Staff Production at Scale"
       heroDescription="Market day broadcasts → clip factory → automated publishing. AI-powered pipeline from signal to distribution"
     />
