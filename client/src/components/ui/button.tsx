@@ -1,62 +1,69 @@
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
+import React from 'react';
+import { LucideIcon } from 'lucide-react';
 
-import { cn } from "@/lib/utils"
-
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0" +
-  " hover-elevate active-elevate-2",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground border border-primary-border",
-        destructive:
-          "bg-destructive text-destructive-foreground border border-destructive-border",
-        outline:
-          // Shows the background color of whatever card / sidebar / accent background it is inside of.
-          // Inherits the current text color.
-          " border [border-color:var(--button-outline)]  shadow-xs active:shadow-none ",
-        secondary: "border bg-secondary text-secondary-foreground border border-secondary-border ",
-        // Add a transparent border so that when someone toggles a border on later, it doesn't shift layout/size.
-        ghost: "border border-transparent",
-      },
-      // Heights are set as "min" heights, because sometimes Ai will place large amount of content
-      // inside buttons. With a min-height they will look appropriate with small amounts of content,
-      // but will expand to fit large amounts of content.
-      size: {
-        default: "min-h-9 px-4 py-2",
-        sm: "min-h-8 rounded-md px-3 text-xs",
-        lg: "min-h-10 rounded-md px-8",
-        icon: "h-9 w-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-)
-
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: LucideIcon;
+  iconPosition?: 'left' | 'right';
+  fullWidth?: boolean;
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
-    return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
-        ref={ref}
-        {...props}
-      />
-    )
-  },
-)
-Button.displayName = "Button"
+/**
+ * Primary Button - White background, high contrast, main CTAs
+ * Used for: Request Access, Schedule Meeting, primary actions
+ */
+export function PrimaryButton({
+  children,
+  variant = 'primary',
+  size = 'md',
+  icon: Icon,
+  iconPosition = 'right',
+  fullWidth = false,
+  className = '',
+  ...props
+}: ButtonProps) {
+  const baseClasses = 'inline-flex items-center justify-center gap-2 rounded-lg transition-all font-medium';
 
-export { Button, buttonVariants }
+  const variantClasses = {
+    primary: 'bg-white text-black hover:bg-white/90 shadow-xl shadow-white/40',
+    secondary: 'bg-white/5 border border-white/20 text-white hover:bg-white/10',
+    ghost: 'bg-transparent text-white/80 hover:bg-white/5 hover:text-white'
+  };
+
+  const sizeClasses = {
+    sm: 'px-6 py-3 text-sm',
+    md: 'px-8 py-4 text-base',
+    lg: 'px-10 py-5 text-lg'
+  };
+
+  const widthClass = fullWidth ? 'w-full' : '';
+
+  const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`;
+
+  return (
+    <button className={combinedClasses} {...props}>
+      {Icon && iconPosition === 'left' && <Icon size={size === 'sm' ? 16 : size === 'lg' ? 20 : 18} />}
+      {children}
+      {Icon && iconPosition === 'right' && <Icon size={size === 'sm' ? 16 : size === 'lg' ? 20 : 18} />}
+    </button>
+  );
+}
+
+/**
+ * Secondary Button - Outlined, lower emphasis actions
+ * Used for: Secondary navigation, alternative options
+ */
+export function SecondaryButton(props: ButtonProps) {
+  return <PrimaryButton {...props} variant="secondary" />;
+}
+
+/**
+ * Ghost Button - Minimal, lowest emphasis
+ * Used for: Tertiary actions, inline links, dismissals
+ */
+export function GhostButton(props: ButtonProps) {
+  return <PrimaryButton {...props} variant="ghost" />;
+}
+
+export const Button = PrimaryButton;

@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   Cpu,
   Brain,
   Video,
@@ -117,7 +117,7 @@ export function VaultTechArchitecturePage() {
   const selectedModuleData = coreModules.find(m => m.id === selectedModule);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -151,7 +151,7 @@ export function VaultTechArchitecturePage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {coreModules.map((module, index) => {
             const Icon = module.icon;
-            
+
             return (
               <motion.button
                 key={module.id}
@@ -335,7 +335,7 @@ export function VaultTechArchitecturePage() {
         <div className="grid md:grid-cols-2 gap-4">
           {integrationPoints.map((point, index) => {
             const Icon = point.icon;
-            
+
             return (
               <motion.div
                 key={point.id}
@@ -389,7 +389,7 @@ export function VaultTechArchitecturePage() {
               {integrationPoints.map((point, index) => {
                 const Icon = point.icon;
                 const isInbound = point.id === 'data-in';
-                
+
                 return (
                   <motion.div
                     key={point.id}
@@ -400,12 +400,11 @@ export function VaultTechArchitecturePage() {
                   >
                     <div className="flex items-center gap-3">
                       {/* Arrow line */}
-                      <div className={`flex-1 h-0.5 bg-gradient-to-r ${
-                        isInbound 
-                          ? 'from-purple-500/30 to-cyan-500/30' 
+                      <div className={`flex-1 h-0.5 bg-gradient-to-r ${isInbound
+                          ? 'from-purple-500/30 to-cyan-500/30'
                           : 'from-cyan-500/30 to-purple-500/30'
-                      }`} />
-                      
+                        }`} />
+
                       {/* Icon badge */}
                       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1 bg-black border border-white/20 rounded-full flex items-center gap-2">
                         <Icon size={14} className={point.color} />
@@ -505,7 +504,7 @@ export function VaultTechArchitecturePage() {
             <div className="bg-white/5 border border-white/10 rounded-xl p-6 mb-6">
               <div className="text-white/60 text-xs tracking-wider mb-3">BLACK BOX APPROACH</div>
               <p className="text-white/80 text-sm leading-relaxed">
-                This module operates as an independent black box. Partner can integrate via API, 
+                This module operates as an independent black box. Partner can integrate via API,
                 replace with custom implementation, or extend functionality without touching other modules.
               </p>
             </div>
@@ -522,4 +521,3 @@ export function VaultTechArchitecturePage() {
     </div>
   );
 }
-export default VaultTechArchitecturePage;

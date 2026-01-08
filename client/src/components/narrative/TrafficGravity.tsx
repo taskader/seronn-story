@@ -1,4 +1,4 @@
-import { motion, useAnimation } from 'framer-motion';
+import { motion, useAnimation } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { User, Users, Eye, TrendingUp, Trophy, Zap, ChevronRight, Clock } from 'lucide-react';
 
@@ -38,6 +38,7 @@ export function TrafficGravity({
   const [inView, setInView] = useState(false);
   const [activePulses, setActivePulses] = useState<{ id: number, viewerIndex: number }[]>([]);
   const [pulseCounter, setPulseCounter] = useState(0);
+  const [hoveredViewerIndex, setHoveredViewerIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!inView || !showPulses) return;
@@ -45,7 +46,7 @@ export function TrafficGravity({
     const interval = setInterval(() => {
       const viewerIndex = Math.floor(Math.random() * viewers.length);
       const newPulse = { id: pulseCounter, viewerIndex };
-      
+
       setActivePulses(prev => [...prev, newPulse]);
       setPulseCounter(prev => prev + 1);
 
@@ -208,7 +209,7 @@ export function TrafficGravity({
                 r="12"
                 className={`fill-${theme}-500/20`}
                 initial={{ scale: 0 }}
-                animate={inView ? { 
+                animate={inView ? {
                   scale: [0, 1.2, 1],
                   opacity: [0, 0.6, 0.3]
                 } : {}}
@@ -218,8 +219,8 @@ export function TrafficGravity({
           </div>
 
           {/* Right: Dashboard card */}
-          <DashboardCard 
-            theme={theme} 
+          <DashboardCard
+            theme={theme}
             inView={inView}
             title={dashboardTitle}
           />
@@ -270,7 +271,7 @@ export function TrafficGravity({
         className="mt-6 text-center"
       >
         <p className="text-white/60 text-sm max-w-2xl mx-auto">
-          Every clip view becomes a potential player. Content creates awareness, 
+          Every clip view becomes a potential player. Content creates awareness,
           tournament dashboard converts curiosity into engagement.
         </p>
       </motion.div>
@@ -289,12 +290,12 @@ function ViewerPill({ viewer, index, theme, inView }: ViewerPillProps) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
-      animate={inView ? { 
-        opacity: 1, 
+      animate={inView ? {
+        opacity: 1,
         scale: 1,
       } : {}}
-      transition={{ 
-        duration: 0.4, 
+      transition={{
+        duration: 0.4,
         delay: viewer.delay,
       }}
       whileHover={{ scale: 1.05 }}
@@ -306,7 +307,7 @@ function ViewerPill({ viewer, index, theme, inView }: ViewerPillProps) {
         transition={{ duration: 2, repeat: Infinity, delay: viewer.delay }}
         className={`w-2 h-2 rounded-full bg-${theme}-400`}
       />
-      
+
       {/* Platform name */}
       <span className="text-white text-xs leading-snug tracking-tight">{viewer.source}</span>
     </motion.div>
@@ -329,12 +330,12 @@ function DashboardCard({ theme, inView, title }: DashboardCardProps) {
     >
       {/* Glow effect */}
       <motion.div
-        animate={inView ? { 
+        animate={inView ? {
           opacity: [0.3, 0.6, 0.3],
           scale: [1, 1.05, 1]
         } : {}}
-        transition={{ 
-          duration: 3, 
+        transition={{
+          duration: 3,
           repeat: Infinity,
           ease: "easeInOut"
         }}
@@ -403,13 +404,13 @@ function DashboardCard({ theme, inView, title }: DashboardCardProps) {
             <motion.div
               key={i}
               initial={{ opacity: 0, scale: 0, x: 0, y: 0 }}
-              animate={{ 
+              animate={{
                 opacity: [0, 1, 0],
                 scale: [0, 1, 0],
                 x: [0, (Math.random() - 0.5) * 100],
                 y: [0, (Math.random() - 0.5) * 100]
               }}
-              transition={{ 
+              transition={{
                 duration: 2,
                 delay: 1.5 + i * 0.2,
                 repeat: Infinity,

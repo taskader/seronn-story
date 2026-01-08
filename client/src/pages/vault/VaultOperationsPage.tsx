@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { 
+import { motion } from 'motion/react';
+import {
   Clock,
   Radio,
   Video,
@@ -301,18 +301,18 @@ const automationStats = [
   {
     label: 'Fully Autonomous',
     count: preMarketOperations.filter(op => op.automation === 'autonomous').length +
-           marketHoursOperations.filter(op => op.automation === 'autonomous').length +
-           postMarketOperations.filter(op => op.automation === 'autonomous').length +
-           overnightOperations.filter(op => op.automation === 'autonomous').length,
+      marketHoursOperations.filter(op => op.automation === 'autonomous').length +
+      postMarketOperations.filter(op => op.automation === 'autonomous').length +
+      overnightOperations.filter(op => op.automation === 'autonomous').length,
     color: 'green',
     icon: Zap
   },
   {
     label: 'Human Optional',
     count: preMarketOperations.filter(op => op.automation === 'human-optional').length +
-           marketHoursOperations.filter(op => op.automation === 'human-optional').length +
-           postMarketOperations.filter(op => op.automation === 'human-optional').length +
-           overnightOperations.filter(op => op.automation === 'human-optional').length,
+      marketHoursOperations.filter(op => op.automation === 'human-optional').length +
+      postMarketOperations.filter(op => op.automation === 'human-optional').length +
+      overnightOperations.filter(op => op.automation === 'human-optional').length,
     color: 'amber',
     icon: Eye
   }
@@ -328,9 +328,8 @@ function OperationCard({ operation, index }: { operation: Operation; index: numb
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className={`bg-white/5 border rounded-xl p-4 hover:border-cyan-500/30 transition-colors ${
-        isAutonomous ? 'border-green-500/20' : 'border-amber-500/20'
-      }`}
+      className={`bg-white/5 border rounded-xl p-4 hover:border-cyan-500/30 transition-colors ${isAutonomous ? 'border-green-500/20' : 'border-amber-500/20'
+        }`}
     >
       <div className="flex items-start gap-4">
         {/* Time */}
@@ -342,11 +341,10 @@ function OperationCard({ operation, index }: { operation: Operation; index: numb
         </div>
 
         {/* Icon */}
-        <div className={`p-2 rounded-lg border flex-shrink-0 ${
-          isAutonomous 
-            ? 'bg-green-500/10 border-green-500/20' 
+        <div className={`p-2 rounded-lg border flex-shrink-0 ${isAutonomous
+            ? 'bg-green-500/10 border-green-500/20'
             : 'bg-amber-500/10 border-amber-500/20'
-        }`}>
+          }`}>
           <Icon size={18} className={isAutonomous ? 'text-green-400' : 'text-amber-400'} />
         </div>
 
@@ -354,11 +352,10 @@ function OperationCard({ operation, index }: { operation: Operation; index: numb
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-3 mb-2">
             <h4 className="text-white text-sm">{operation.title}</h4>
-            <div className={`px-2 py-0.5 rounded-full text-xs whitespace-nowrap flex-shrink-0 ${
-              isAutonomous
+            <div className={`px-2 py-0.5 rounded-full text-xs whitespace-nowrap flex-shrink-0 ${isAutonomous
                 ? 'bg-green-500/20 text-green-400'
                 : 'bg-amber-500/20 text-amber-400'
-            }`}>
+              }`}>
               {isAutonomous ? 'Autonomous' : 'Human Optional'}
             </div>
           </div>
@@ -369,16 +366,16 @@ function OperationCard({ operation, index }: { operation: Operation; index: numb
   );
 }
 
-function TimelineSection({ 
-  title, 
-  subtitle, 
-  operations, 
+function TimelineSection({
+  title,
+  subtitle,
+  operations,
   color,
-  delay 
-}: { 
-  title: string; 
-  subtitle: string; 
-  operations: Operation[]; 
+  delay
+}: {
+  title: string;
+  subtitle: string;
+  operations: Operation[];
   color: string;
   delay: number;
 }) {
@@ -408,13 +405,13 @@ function TimelineSection({
 }
 
 export function VaultOperationsPage() {
-  const totalOperations = preMarketOperations.length + marketHoursOperations.length + 
-                          postMarketOperations.length + overnightOperations.length;
+  const totalOperations = preMarketOperations.length + marketHoursOperations.length +
+    postMarketOperations.length + overnightOperations.length;
   const autonomousCount = automationStats.find(s => s.label === 'Fully Autonomous')?.count || 0;
   const autonomousPercent = Math.round((autonomousCount / totalOperations) * 100);
 
   return (
-    <div className="min-h-screen pt-32 pb-20">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -468,7 +465,7 @@ export function VaultOperationsPage() {
                   <div className="flex-1">
                     <div className={`text-${stat.color}-400 text-sm mb-1`}>{stat.label}</div>
                     <div className="text-white/60 text-xs">
-                      {stat.label === 'Fully Autonomous' 
+                      {stat.label === 'Fully Autonomous'
                         ? 'Zero human intervention required'
                         : 'Partner can review/override if desired'}
                     </div>
@@ -575,7 +572,7 @@ export function VaultOperationsPage() {
               <div className="flex-1">
                 <div className="text-white mb-2">Brand Safety Review</div>
                 <p className="text-white/60 text-sm leading-relaxed mb-4">
-                  AI moderation scans all content pre-broadcast. Partner receives daily audit report. 
+                  AI moderation scans all content pre-broadcast. Partner receives daily audit report.
                   Can set custom sensitivity thresholds or approve high-risk content manually.
                 </p>
                 <div className="grid md:grid-cols-3 gap-4 text-xs">
@@ -604,7 +601,7 @@ export function VaultOperationsPage() {
               <div className="flex-1">
                 <div className="text-white mb-2">Community Moderation</div>
                 <p className="text-white/60 text-sm leading-relaxed mb-4">
-                  AI handles spam filtering, policy violations, and common questions. Complex issues or 
+                  AI handles spam filtering, policy violations, and common questions. Complex issues or
                   VIP players escalated to partner support queue with context.
                 </p>
                 <div className="grid md:grid-cols-3 gap-4 text-xs">
@@ -633,7 +630,7 @@ export function VaultOperationsPage() {
               <div className="flex-1">
                 <div className="text-white mb-2">Partner Approvals</div>
                 <p className="text-white/60 text-sm leading-relaxed mb-4">
-                  Major events (regulatory changes, market halts, breaking news) can be set to require 
+                  Major events (regulatory changes, market halts, breaking news) can be set to require
                   partner approval before AI adjusts commentary or tournament rules.
                 </p>
                 <div className="grid md:grid-cols-3 gap-4 text-xs">
@@ -732,12 +729,12 @@ export function VaultOperationsPage() {
           <div className="flex-1">
             <h2 className="text-white mb-3">Zero Staff Required</h2>
             <p className="text-white/60 leading-relaxed mb-6">
-              This entire runbook executes with zero full-time employees. The platform operates autonomously 
-              across all time zones, producing broadcast-quality content, managing tournaments, and engaging 
-              communities without human intervention. Partners can choose to add human oversight for brand 
+              This entire runbook executes with zero full-time employees. The platform operates autonomously
+              across all time zones, producing broadcast-quality content, managing tournaments, and engaging
+              communities without human intervention. Partners can choose to add human oversight for brand
               safety or strategic decisions, but it's optional, not required.
             </p>
-            
+
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-black/40 border border-white/10 rounded-lg p-4">
                 <div className="text-green-400 mb-2">Content Team</div>
@@ -761,4 +758,3 @@ export function VaultOperationsPage() {
     </div>
   );
 }
-export default VaultOperationsPage;

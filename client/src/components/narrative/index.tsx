@@ -43,17 +43,17 @@ export { ClipExtractionOverlay } from './ClipExtractionOverlay';
 export type { ExtractedClip } from './ClipExtractionOverlay';
 
 export { DistributionFanOut } from './DistributionFanOut';
-export type { PlatformDistribution } from './DistributionFanOut';
+export type { ClipDistribution } from './DistributionFanOut';
 
 export { TrafficGravity } from './TrafficGravity';
-export type { TrafficSource } from './TrafficGravity';
+export type { ViewerIcon } from './TrafficGravity';
 
 export { ConversionStates } from './ConversionStates';
 export type { ConversionState } from './ConversionStates';
 
 export { ConversionLadder } from './ConversionLadder';
 
-export { 
+export {
   EpisodeTimelineThumbnail,
   ClipPreviewThumbnail,
   SocialPostThumbnail,

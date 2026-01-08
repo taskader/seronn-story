@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   Eye,
   MessageCircle,
   Trophy,
@@ -117,12 +117,12 @@ export function VaultRewardsGrowthPage() {
   const mockReferralLink = 'dayrade.gg/r/DramaKing';
 
   // Determine suggested actions based on progress
-  const suggestedActions = currentPoints < 200 
+  const suggestedActions = currentPoints < 200
     ? mockActions.filter(a => a.type !== 'invite')
     : mockActions.filter(a => a.type === 'invite' || a.type === 'share');
 
   return (
-    <div id="growth-loops" className="min-h-screen pt-32 pb-20">
+    <div id="growth-loops" className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -159,11 +159,11 @@ export function VaultRewardsGrowthPage() {
             {/* Center circle */}
             <div className="absolute w-32 h-32 bg-gradient-to-br from-green-500/20 to-cyan-500/20 border border-green-500/30 rounded-full flex flex-col items-center justify-center z-10">
               <Repeat size={32} className="text-green-400 mb-2" />
-              <span className="text-white text-xs text-center">Growth<br/>Flywheel</span>
+              <span className="text-white text-xs text-center">Growth<br />Flywheel</span>
             </div>
 
             {/* Circular path */}
-            <svg 
+            <svg
               viewBox="0 0 400 400"
               preserveAspectRatio="xMidYMid meet"
               className="w-full h-full max-w-[720px] max-h-[520px]"
@@ -228,7 +228,7 @@ export function VaultRewardsGrowthPage() {
                 >
                   <div className="flex flex-col items-center">
                     {/* Node */}
-                    <div 
+                    <div
                       className="w-20 h-20 rounded-full border-2 flex flex-col items-center justify-center backdrop-blur-sm cursor-pointer hover:scale-110 transition-transform"
                       style={{
                         backgroundColor: `${node.color}20`,
@@ -338,11 +338,10 @@ export function VaultRewardsGrowthPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.7 + action.id * 0.1 }}
-                  className={`flex items-center justify-between p-4 rounded-lg border ${
-                    action.type === 'invite' || action.type === 'share'
+                  className={`flex items-center justify-between p-4 rounded-lg border ${action.type === 'invite' || action.type === 'share'
                       ? 'bg-green-500/10 border-green-500/30'
                       : 'bg-white/5 border-white/10'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     {action.type === 'consume' && <Eye size={18} className="text-white/60" />}
@@ -352,11 +351,10 @@ export function VaultRewardsGrowthPage() {
                     <span className="text-white text-sm">{action.action}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={`text-sm ${
-                      action.type === 'invite' || action.type === 'share'
+                    <span className={`text-sm ${action.type === 'invite' || action.type === 'share'
                         ? 'text-green-400'
                         : 'text-white/60'
-                    }`}>
+                      }`}>
                       +{action.points} pts
                     </span>
                     {(action.type === 'invite' || action.type === 'share') && (
@@ -779,4 +777,3 @@ export function VaultRewardsGrowthPage() {
     </div>
   );
 }
-export default VaultRewardsGrowthPage;

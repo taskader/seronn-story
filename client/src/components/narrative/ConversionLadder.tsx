@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Eye, Lock, Mail, CheckCircle2, Zap } from 'lucide-react';
 
 interface ConversionLadderProps {

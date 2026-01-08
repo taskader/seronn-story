@@ -1,32 +1,82 @@
-import { Node } from "./Node";
-import { Cpu, Zap } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from 'motion/react';
+import { Brain } from 'lucide-react';
+import { Node } from './Node';
+import { useEffect, useRef, useState } from 'react';
 
-export function AIEngine({ scrollProgress, chapterProgress }: { scrollProgress: number, chapterProgress: number }) {
+interface AIEngineProps {
+  scrollProgress: number;
+  chapterProgress: number;
+}
+
+export function AIEngine({ scrollProgress, chapterProgress }: AIEngineProps) {
+  const [isFocused, setIsFocused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      const viewportCenter = window.innerHeight / 2;
+      const nodeCenter = rect.top + rect.height / 2;
+      const distanceFromCenter = Math.abs(nodeCenter - viewportCenter);
+      const threshold = window.innerHeight * 0.25;
+      setIsFocused(distanceFromCenter < threshold);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <Node position="center">
-      <div className="flex flex-col items-center gap-8">
-        <div className="relative w-48 h-48 flex items-center justify-center">
-          <div className="absolute inset-0 border border-cyan-500/30 rounded-full animate-[spin_10s_linear_infinite]" />
-          <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]" />
+    <Node scrollProgress={scrollProgress} chapterProgress={chapterProgress} position="center">
+      <div ref={ref} className="flex flex-col items-center gap-6">
+        <div className="relative w-32 h-32 flex items-center justify-center">
+          {/* Outer rotating ring */}
+          {isFocused && (
+            <motion.div
+              className="absolute inset-0 rounded-full border-2 border-cyan-500/30"
+              animate={{ rotate: 360 }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+              style={{
+                borderStyle: 'dashed',
+                borderSpacing: '8px',
+              }}
+            />
+          )}
           
-          <motion.div 
-            className="w-24 h-24 bg-cyan-950/30 rounded-full flex items-center justify-center border border-cyan-500/50 backdrop-blur-md relative overflow-hidden"
-            whileHover={{ scale: 1.1 }}
+          {/* Inner glow */}
+          {isFocused && (
+            <motion.div
+              className="absolute inset-4 rounded-full bg-cyan-500/10 blur-xl"
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.6, 0.3],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          )}
+
+          {/* Main circle */}
+          <motion.div
+            className="relative w-24 h-24 rounded-full bg-white/5 border border-white/20 flex items-center justify-center backdrop-blur-sm"
+            animate={{
+              borderColor: isFocused ? 'rgba(0, 200, 255, 0.4)' : 'rgba(255, 255, 255, 0.2)',
+            }}
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-cyan-500/20 to-transparent" />
-            <Cpu className="text-cyan-400 w-10 h-10 relative z-10" />
+            <Brain size={40} className="text-white/90" strokeWidth={1.5} />
           </motion.div>
-          
-          {/* Particles */}
-          <Zap className="absolute top-0 text-yellow-400 w-4 h-4 animate-pulse" />
-          <Zap className="absolute bottom-4 right-8 text-cyan-400 w-3 h-3 animate-pulse delay-100" />
         </div>
-        
-        <div className="text-center max-w-md">
-          <h2 className="text-2xl font-display font-semibold text-white mb-2">Neural Processing</h2>
-          <p className="text-white/40 text-sm">Highlight detection • Sentiment analysis • Narrative construction</p>
-        </div>
+
+        <div className="text-white/90 tracking-wide">AI engine</div>
       </div>
     </Node>
   );

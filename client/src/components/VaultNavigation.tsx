@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Lock, Home, Map, Factory, Share2, Globe, Trophy, Repeat, Palette, Grid3x3, Cpu, DollarSign, Rocket, HelpCircle, Shirt, Code, CheckCircle2, Layers, Clock, Package } from 'lucide-react';
 
 interface VaultPage {

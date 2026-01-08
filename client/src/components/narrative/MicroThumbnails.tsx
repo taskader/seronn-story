@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Play, TrendingUp, MessageSquare, BarChart3, BadgeCheck, Clock, Eye, Users, Zap } from 'lucide-react';
 
 /**

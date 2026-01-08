@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   User,
   CreditCard,
   BadgeCheck,
@@ -120,7 +120,7 @@ export function VaultIdentityMerchPage() {
   const selectedTile = featureTiles.find(tile => tile.id === selectedFeature);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -154,7 +154,7 @@ export function VaultIdentityMerchPage() {
         <div className="max-w-2xl mx-auto space-y-3">
           {identityStack.map((layer, index) => {
             const Icon = layer.icon;
-            
+
             return (
               <motion.div
                 key={layer.id}
@@ -312,7 +312,7 @@ export function VaultIdentityMerchPage() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {mockMerchItems.map((item, index) => {
             const Icon = item.icon;
-            
+
             return (
               <motion.div
                 key={item.id}
@@ -461,21 +461,19 @@ export function VaultIdentityMerchPage() {
                 <div className="flex gap-2 mb-6">
                   <button
                     onClick={() => setVectorStep('before')}
-                    className={`flex-1 px-4 py-2 rounded-lg transition-colors ${
-                      vectorStep === 'before'
+                    className={`flex-1 px-4 py-2 rounded-lg transition-colors ${vectorStep === 'before'
                         ? 'bg-purple-500/20 border border-purple-500/30 text-white'
                         : 'bg-white/5 border border-white/10 text-white/60'
-                    }`}
+                      }`}
                   >
                     Original Photo
                   </button>
                   <button
                     onClick={() => setVectorStep('after')}
-                    className={`flex-1 px-4 py-2 rounded-lg transition-colors ${
-                      vectorStep === 'after'
+                    className={`flex-1 px-4 py-2 rounded-lg transition-colors ${vectorStep === 'after'
                         ? 'bg-purple-500/20 border border-purple-500/30 text-white'
                         : 'bg-white/5 border border-white/10 text-white/60'
-                    }`}
+                      }`}
                   >
                     Vectorized
                   </button>
@@ -527,7 +525,7 @@ export function VaultIdentityMerchPage() {
                           backgroundImage: 'linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px)',
                           backgroundSize: '20px 20px'
                         }} />
-                        
+
                         <div className="relative">
                           <div className="w-64 h-64 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full border-8 border-cyan-400 flex items-center justify-center shadow-2xl shadow-purple-500/50">
                             <User size={120} className="text-white" strokeWidth={2.5} />
@@ -671,4 +669,3 @@ export function VaultIdentityMerchPage() {
     </div>
   );
 }
-export default VaultIdentityMerchPage;

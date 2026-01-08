@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { 
+import { motion } from 'motion/react';
+import {
   Radio,
   Cpu,
   Mic,
@@ -18,7 +18,7 @@ import { NarrativeTimeline, TimelineNode } from '@/components/narrative/Narrativ
 
 export function VaultLiveTournamentsPage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -31,7 +31,7 @@ export function VaultLiveTournamentsPage() {
         </div>
         <h1 className="text-white mb-4">Live Tournaments</h1>
         <p className="text-white/60 text-lg max-w-3xl">
-          Real-time prediction gameplay broadcast to multiple platforms. Autonomous production 
+          Real-time prediction gameplay broadcast to multiple platforms. Autonomous production
           pipeline from market data to live stream with AI commentators and auto-director.
         </p>
       </motion.div>
@@ -51,8 +51,8 @@ export function VaultLiveTournamentsPage() {
           </p>
         </motion.div>
 
-        <NarrativeTimeline 
-          nodes={createBroadcastNodes()} 
+        <NarrativeTimeline
+          nodes={createBroadcastNodes()}
           theme="red"
         />
       </div>
@@ -168,11 +168,10 @@ function createBroadcastNodes(): TimelineNode[] {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className={`bg-gradient-to-r ${
-                stock.trend === 'up' 
-                  ? 'from-green-900/20 to-green-800/20 border-green-500/30' 
+              className={`bg-gradient-to-r ${stock.trend === 'up'
+                  ? 'from-green-900/20 to-green-800/20 border-green-500/30'
                   : 'from-red-900/20 to-red-800/20 border-red-500/30'
-              } border rounded-lg p-3`}
+                } border rounded-lg p-3`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -199,9 +198,8 @@ function createBroadcastNodes(): TimelineNode[] {
                 <motion.div
                   animate={{ opacity: [1, 0.3, 1] }}
                   transition={{ duration: 1.5, repeat: Infinity }}
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    stock.trend === 'up' ? 'bg-green-400' : 'bg-red-400'
-                  }`}
+                  className={`w-1.5 h-1.5 rounded-full ${stock.trend === 'up' ? 'bg-green-400' : 'bg-red-400'
+                    }`}
                 />
                 <span className="text-white/40 text-[10px]">LIVE FEED</span>
               </div>
@@ -309,11 +307,10 @@ function createBroadcastNodes(): TimelineNode[] {
                 transition={{ delay: i * 0.1, type: "spring" }}
                 className="text-center relative"
               >
-                <div className={`w-16 h-16 mx-auto mb-2 rounded-full bg-gradient-to-br from-${avatar.color}-500/20 to-${avatar.color}-600/20 border-2 ${
-                  avatar.talking ? `border-${avatar.color}-400` : 'border-white/10'
-                } flex items-center justify-center text-2xl relative`}>
+                <div className={`w-16 h-16 mx-auto mb-2 rounded-full bg-gradient-to-br from-${avatar.color}-500/20 to-${avatar.color}-600/20 border-2 ${avatar.talking ? `border-${avatar.color}-400` : 'border-white/10'
+                  } flex items-center justify-center text-2xl relative`}>
                   {avatar.emoji}
-                  
+
                   {/* Talking indicator */}
                   {avatar.talking && (
                     <>
@@ -364,7 +361,7 @@ function createBroadcastNodes(): TimelineNode[] {
                   </div>
                 </div>
                 <p className="text-white/80 text-sm italic">
-                  "DramaKing just nailed another call! That's 94% accuracy today folks. 
+                  "DramaKing just nailed another call! That's 94% accuracy today folks.
                   Absolutely crushing it on TSLA..."
                 </p>
               </div>
@@ -409,11 +406,10 @@ function createBroadcastNodes(): TimelineNode[] {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className={`relative rounded-lg p-3 border-2 ${
-                    option.active 
-                      ? 'bg-blue-500/20 border-blue-400' 
+                  className={`relative rounded-lg p-3 border-2 ${option.active
+                      ? 'bg-blue-500/20 border-blue-400'
                       : 'bg-black/40 border-white/10'
-                  }`}
+                    }`}
                 >
                   {option.active && (
                     <motion.div
@@ -532,7 +528,7 @@ function BroadcastOverlayDemo() {
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/20 to-cyan-900/20" />
         <motion.div
-          animate={{ 
+          animate={{
             backgroundPosition: ['0% 0%', '100% 100%'],
           }}
           transition={{ duration: 20, repeat: Infinity, repeatType: "reverse" }}
@@ -573,7 +569,7 @@ function BroadcastOverlayDemo() {
           <Activity size={12} className="text-cyan-400" />
           <span className="text-white/80 text-xs">TOP 5 LEADERBOARD</span>
         </div>
-        
+
         {[
           { rank: 1, user: 'DramaKing', points: '2,847', avatar: '👑' },
           { rank: 2, user: 'ChaosTheory', points: '2,791', avatar: '⚡' },
@@ -614,13 +610,13 @@ function BroadcastOverlayDemo() {
             <div className="text-white/80 text-xs">Perfect prediction!</div>
           </div>
         </div>
-        
+
         {/* Burst effect */}
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
             initial={{ scale: 0, opacity: 0 }}
-            whileInView={{ 
+            whileInView={{
               scale: [0, 1.5, 0],
               opacity: [0, 0.6, 0],
               x: Math.cos((i / 6) * Math.PI * 2) * 40,
@@ -670,4 +666,3 @@ function BroadcastOverlayDemo() {
     </div>
   );
 }
-export default VaultLiveTournamentsPage;

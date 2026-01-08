@@ -1,10 +1,10 @@
-import { motion } from 'framer-motion';
-import { 
-  Download, 
-  TrendingUp, 
-  FileText, 
-  Mic, 
-  Layers, 
+import { motion } from 'motion/react';
+import {
+  Download,
+  TrendingUp,
+  FileText,
+  Mic,
+  Layers,
   Eye,
   Video,
   Scissors,
@@ -23,7 +23,7 @@ import { MarketDaySchedule } from '@/components/MarketDaySchedule';
 
 export function VaultContentFactoryPage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -36,7 +36,7 @@ export function VaultContentFactoryPage() {
         </div>
         <h1 className="text-white mb-4">Content Factory</h1>
         <p className="text-white/60 text-lg max-w-3xl">
-          The complete autonomous pipeline from raw market signals to formatted clips ready for distribution. 
+          The complete autonomous pipeline from raw market signals to formatted clips ready for distribution.
           8 stages, zero staff, runs continuously during market hours.
         </p>
       </motion.div>
@@ -56,8 +56,8 @@ export function VaultContentFactoryPage() {
           </p>
         </motion.div>
 
-        <NarrativeTimeline 
-          nodes={createContentFactoryNodes()} 
+        <NarrativeTimeline
+          nodes={createContentFactoryNodes()}
           theme="cyan"
         />
       </div>
@@ -193,7 +193,7 @@ export function VaultContentFactoryPage() {
           <h2 className="text-white mb-2">Multi-format production schedule</h2>
           <p className="text-white/60 text-sm">5 content products running on market hours</p>
         </div>
-        
+
         <MarketDaySchedule />
       </motion.div>
     </div>
@@ -369,7 +369,7 @@ function createContentFactoryNodes(): TimelineNode[] {
               <Cpu size={16} className="text-cyan-400" />
               <span className="text-white/60 text-xs">GPT-4 Script Generation</span>
             </div>
-            
+
             <div className="space-y-2">
               <div className="flex items-center gap-2 mb-2">
                 <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
@@ -461,7 +461,7 @@ function createContentFactoryNodes(): TimelineNode[] {
                 </div>
                 <Radio size={14} className="text-cyan-400" />
               </div>
-              
+
               {/* Simulated waveform */}
               <div className="flex items-center gap-0.5 h-8">
                 {Array.from({ length: 40 }).map((_, idx) => {
@@ -566,12 +566,11 @@ function createContentFactoryNodes(): TimelineNode[] {
                 className={`bg-gradient-to-br from-${item.color}-900/20 to-${item.color}-800/20 border border-${item.color}-500/30 rounded-lg p-3 text-center relative overflow-hidden`}
               >
                 <div className="text-white/60 text-xs mb-2">{item.format}</div>
-                <div 
-                  className={`mx-auto bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 border border-cyan-500/40 rounded ${
-                    item.format === '16:9' ? 'w-full h-8' :
-                    item.format === '9:16' ? 'w-6 h-12 mx-auto' :
-                    'w-12 h-12 mx-auto'
-                  }`}
+                <div
+                  className={`mx-auto bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 border border-cyan-500/40 rounded ${item.format === '16:9' ? 'w-full h-8' :
+                      item.format === '9:16' ? 'w-6 h-12 mx-auto' :
+                        'w-12 h-12 mx-auto'
+                    }`}
                 />
                 <div className="text-cyan-400 text-[10px] mt-2">{item.platform}</div>
               </motion.div>
@@ -623,4 +622,3 @@ function createContentFactoryNodes(): TimelineNode[] {
     }
   ];
 }
-export default VaultContentFactoryPage;

@@ -1,0 +1,149 @@
+
+> rest-express@1.0.0 build
+> tsx script/build.ts
+
+building client...
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2530 modules transformed.
+✗ Build failed in 1.50s
+client/src/components/TopNav.tsx (2:9): "Button" is not exported by "client/src/components/ui/button.tsx", imported by "client/src/components/TopNav.tsx".
+file: /Users/ian/Downloads/Launch-Pad/client/src/components/TopNav.tsx:2:9
+
+1: import { Link, useLocation } from 'wouter';
+2: import { Button } from '@/components/ui/button';
+            ^
+3: import { cn } from '@/lib/utils';
+4: import { Lock } from 'lucide-react';
+
+    at getRollupError (file:///Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at error (file:///Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/parseAst.js:397:42)
+    at Module.error (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:16994:16)
+    at Module.traceVariable (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:17450:29)
+    at ModuleScope.findVariable (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:15113:39)
+    at FunctionScope.findVariable (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:5674:38)
+    at FunctionBodyScope.findVariable (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:5674:38)
+    at Identifier.bind (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:5448:40)
+    at CallExpression.bind (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:2813:28)
+    at CallExpression.bind (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:12148:15) {
+  binding: 'Button',
+  code: 'MISSING_EXPORT',
+  exporter: '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/button.tsx',
+  id: '/Users/ian/Downloads/Launch-Pad/client/src/components/TopNav.tsx',
+  url: 'https://rollupjs.org/troubleshooting/#error-name-is-not-exported-by-module',
+  pos: 100,
+  loc: {
+    column: 9,
+    file: '/Users/ian/Downloads/Launch-Pad/client/src/components/TopNav.tsx',
+    line: 2
+  },
+  frame: "1: import { Link, useLocation } from 'wouter';\n" +
+    "2: import { Button } from '@/components/ui/button';\n" +
+    '            ^\n' +
+    "3: import { cn } from '@/lib/utils';\n" +
+    "4: import { Lock } from 'lucide-react';",
+  watchFiles: [
+    '/Users/ian/Downloads/Launch-Pad/client/index.html',
+    '/Users/ian/Downloads/Launch-Pad/client/src/main.tsx',
+    '/Users/ian/Downloads/Launch-Pad/package.json',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/client.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/jsx-runtime.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/index.css',
+    '/Users/ian/Downloads/Launch-Pad/client/src/App.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/cjs/react-jsx-runtime.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/cjs/react-dom.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/lib/queryClient.ts',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/index.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/toaster.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/index.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/tooltip.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/TopNav.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/not-found.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Apply.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/context/AccessContext.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Terms.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/PitchLanding.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/FAQ.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/AccessGrant.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalHub.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalEngine.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalSponsorship.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalROI.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalTerms.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/VaultAccess.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Vault.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalOnboarding.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/scheduler/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/cjs/react.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useQueries.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/query-core/build/modern/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/types.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/queryOptions.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseQueries.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/usePrefetchInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/infiniteQueryOptions.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/HydrationBoundary.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/usePrefetchQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/QueryErrorResetBoundary.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useIsFetching.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useMutationState.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useMutation.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/isRestoring.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/use-browser-location.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/regexparam/dist/index.mjs',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/react-deps.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/illustrations/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/layout/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/use-mobile.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/utils.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/vault-visuals/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/dayradePitch.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/engine.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/funnel.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/league.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/overview.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/types.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/activation.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/community.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/components.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/content.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/conversion.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/dealTerms.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/economics.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/ecosystem.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/faq.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/features.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/identity.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/journey.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/operations.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/rewards.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/social.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/tech.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/vault/tournament.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/pitch/seronnDayradeLanding.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/hooks/use-subscribers.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/hooks/use-toast.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/lib/utils.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/vault/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AIEngine.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AnimatedSectionRenderer.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AudioControls.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AutoEngagement.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ConnectorPath.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/Dashboard.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/FilmStrip.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/FlywheelTeaser.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/Footer.tsx',
+    ... 2557 more items
+  ],
+  Symbol(augmented): true
+}

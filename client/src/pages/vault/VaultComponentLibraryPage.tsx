@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   Layers,
   Code,
   Copy,
@@ -54,7 +54,7 @@ export function VaultComponentLibraryPage() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -67,7 +67,7 @@ export function VaultComponentLibraryPage() {
         </div>
         <h1 className="text-white mb-4">Component Library</h1>
         <p className="text-white/60 text-lg max-w-3xl">
-          Reusable narrative components for visual storytelling. Clean, consistent, and designed 
+          Reusable narrative components for visual storytelling. Clean, consistent, and designed
           to explain complex operations with minimal text.
         </p>
       </motion.div>
@@ -87,8 +87,8 @@ export function VaultComponentLibraryPage() {
           codeSnippet={timelineCode}
         >
           <div className="bg-black/40 border border-white/10 rounded-xl p-6">
-            <NarrativeTimeline 
-              nodes={exampleTimelineNodes} 
+            <NarrativeTimeline
+              nodes={exampleTimelineNodes}
               theme="purple"
             />
           </div>
@@ -109,8 +109,8 @@ export function VaultComponentLibraryPage() {
           <div className="bg-black/40 border border-white/10 rounded-xl p-6">
             <FilmStrip
               frames={exampleFilmFrames}
-              title="Content Pipeline"
-              subtitle="8 automated stages"
+              variant="full"
+              episodeTitle="Content Pipeline"
             />
           </div>
         </ComponentCard>
@@ -153,8 +153,7 @@ export function VaultComponentLibraryPage() {
             <TrafficGravity
               title="Social to Website"
               subtitle="Traffic flows from 8 platforms"
-              destinationLabel="dayrade.com"
-              particleCount={30}
+              dashboardTitle="dayrade.com"
               theme="green"
             />
           </div>
@@ -174,8 +173,8 @@ export function VaultComponentLibraryPage() {
         >
           <div className="bg-black/40 border border-white/10 rounded-xl p-6">
             <ConversionStates
-              states={exampleConversionStates}
               theme="cyan"
+              autoProgress={true}
             />
           </div>
         </ComponentCard>
@@ -562,20 +561,20 @@ const exampleFilmFrames: FilmFrame[] = [
   {
     id: '1',
     label: 'Signal',
-    thumbnailGradient: 'bg-gradient-to-br from-blue-900/40 to-cyan-900/40',
-    icon: Search
+    timestamp: '00:00',
+    thumbnailGradient: 'bg-gradient-to-br from-blue-900/40 to-cyan-900/40'
   },
   {
     id: '2',
     label: 'Script',
-    thumbnailGradient: 'bg-gradient-to-br from-purple-900/40 to-pink-900/40',
-    icon: Film
+    timestamp: '00:15',
+    thumbnailGradient: 'bg-gradient-to-br from-purple-900/40 to-pink-900/40'
   },
   {
     id: '3',
     label: 'Edit',
-    thumbnailGradient: 'bg-gradient-to-br from-orange-900/40 to-red-900/40',
-    icon: Scissors
+    timestamp: '00:45',
+    thumbnailGradient: 'bg-gradient-to-br from-orange-900/40 to-red-900/40'
   }
 ];
 
@@ -597,41 +596,6 @@ const exampleClips: ClipDistribution[] = [
     label: 'Alert',
     thumbnailGradient: 'bg-gradient-to-br from-blue-900/40 to-cyan-900/40',
     platforms: ['X', 'Discord']
-  }
-];
-
-const exampleConversionStates: ConversionState[] = [
-  {
-    id: 'viewer',
-    title: 'Viewer',
-    description: 'Anonymous visitor',
-    icon: Eye,
-    unlocks: ['Watch content'],
-    locked: false
-  },
-  {
-    id: 'user',
-    title: 'User',
-    description: 'Signed up',
-    icon: Users,
-    unlocks: ['Comment', 'Follow', 'Points'],
-    locked: false
-  },
-  {
-    id: 'verified',
-    title: 'Verified',
-    description: 'Identity confirmed',
-    icon: Check,
-    unlocks: ['Verified badge', '10x limits', '2.5x multiplier'],
-    locked: false
-  },
-  {
-    id: 'player',
-    title: 'Player',
-    description: 'Tournament active',
-    icon: Trophy,
-    unlocks: ['Compete', 'Win prizes', 'Leaderboard'],
-    locked: false
   }
 ];
 
@@ -659,12 +623,12 @@ const filmStripCode = `import { FilmStrip } from '@/components/narrative/FilmStr
     {
       id: '1',
       label: 'Signal',
-      thumbnailGradient: 'bg-gradient-to-br from-blue-900/40...',
-      icon: Search
+      timestamp: '00:00',
+      thumbnailGradient: 'bg-gradient-to-br from-blue-900/40...'
     }
   ]}
-  title="Content Pipeline"
-  subtitle="8 automated stages"
+  variant="full"
+  episodeTitle="Content Pipeline"
 />`;
 
 const fanOutCode = `import { DistributionFanOut } from '@/components/narrative/DistributionFanOut';
@@ -687,25 +651,15 @@ const gravityCode = `import { TrafficGravity } from '@/components/narrative/Traf
 <TrafficGravity
   title="Social to Website"
   subtitle="Traffic flows from 8 platforms"
-  destinationLabel="dayrade.com"
-  particleCount={30}
+  dashboardTitle="dayrade.com"
   theme="green"
 />`;
 
 const conversionCode = `import { ConversionStates } from '@/components/narrative/ConversionStates';
 
 <ConversionStates
-  states={[
-    {
-      id: 'viewer',
-      title: 'Viewer',
-      description: 'Anonymous visitor',
-      icon: Eye,
-      unlocks: ['Watch content'],
-      locked: false
-    }
-  ]}
   theme="cyan"
+  autoProgress={true}
 />`;
 
 const broadcastCode = `// Custom broadcast overlay component
@@ -793,4 +747,3 @@ function BroadcastOverlayDemo() {
     </div>
   );
 }
-export default VaultComponentLibraryPage;

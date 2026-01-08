@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   Rocket,
   Search,
   Hammer,
@@ -171,7 +171,7 @@ export function VaultActivationPlanPage() {
   const selectedData = milestones.find(m => m.id === selectedMilestone);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -210,7 +210,7 @@ export function VaultActivationPlanPage() {
           <div className="relative flex justify-between">
             {milestones.map((milestone, index) => {
               const Icon = milestone.icon;
-              
+
               return (
                 <motion.div
                   key={milestone.id}
@@ -223,7 +223,7 @@ export function VaultActivationPlanPage() {
                   <div className={`w-16 h-16 bg-gradient-to-br ${milestone.color} border-2 border-cyan-400 rounded-full flex items-center justify-center backdrop-blur-sm mb-3`}>
                     <Icon size={24} className="text-cyan-400" strokeWidth={1.5} />
                   </div>
-                  
+
                   {/* Label */}
                   <div className="text-center">
                     <div className="text-white text-sm mb-1">{milestone.title}</div>
@@ -272,7 +272,7 @@ export function VaultActivationPlanPage() {
         <div className="space-y-4">
           {milestones.map((milestone, index) => {
             const Icon = milestone.icon;
-            
+
             return (
               <motion.div
                 key={milestone.id}
@@ -559,4 +559,3 @@ export function VaultActivationPlanPage() {
     </div>
   );
 }
-export default VaultActivationPlanPage;

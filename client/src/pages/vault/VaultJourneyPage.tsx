@@ -3,14 +3,14 @@ import { FilmStrip, FilmFrame } from '@/components/narrative/FilmStrip';
 import { DistributionFanOut, ClipDistribution } from '@/components/narrative/DistributionFanOut';
 import { TrafficGravity } from '@/components/narrative/TrafficGravity';
 import { ConversionStates } from '@/components/narrative/ConversionStates';
-import { 
+import {
   EpisodeTimelineThumbnail,
   ClipPreviewThumbnail,
   SocialPostThumbnail,
   DashboardThumbnail,
   VerificationBadgeThumbnail
 } from '@/components/narrative';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import {
   Search,
   Cpu,
@@ -35,14 +35,15 @@ import {
   Award
 } from 'lucide-react';
 
-export interface VaultJourneyPageProps {
-  onNavigate: (id: string) => void;
-}
+// interface removed
 
-export function VaultJourneyPage({ onNavigate }: VaultJourneyPageProps) {
+import { useVaultNavigation } from '@/hooks/useVaultNavigation';
+
+export function VaultJourneyPage() {
+  const { onNavigate } = useVaultNavigation();
   return (
-    <div className="min-h-screen pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="space-y-12 py-8">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -55,14 +56,14 @@ export function VaultJourneyPage({ onNavigate }: VaultJourneyPageProps) {
           </div>
           <h1 className="text-white mb-4">Signal to advocate in 15 autonomous stages</h1>
           <p className="text-white/60 text-lg max-w-3xl mx-auto">
-            Watch the complete loop: market signals transform into broadcasts, broadcasts become viral content, 
+            Watch the complete loop: market signals transform into broadcasts, broadcasts become viral content,
             content converts to players, players become advocates who drive the next cycle. Zero staff, fully autonomous.
           </p>
         </motion.div>
 
         {/* The Timeline */}
-        <NarrativeTimeline 
-          nodes={createExpandedJourneyNodes()} 
+        <NarrativeTimeline
+          nodes={createExpandedJourneyNodes()}
           theme="cyan"
         />
 
@@ -78,7 +79,7 @@ export function VaultJourneyPage({ onNavigate }: VaultJourneyPageProps) {
             <Repeat size={48} className="text-cyan-400 mx-auto mb-6" />
             <h2 className="text-white mb-4">The loop completes itself</h2>
             <p className="text-white/60 text-lg max-w-2xl mx-auto mb-8">
-              Every new advocate shares their player card. Every share brings new viewers. 
+              Every new advocate shares their player card. Every share brings new viewers.
               Every viewer can become the next advocate. Autonomous growth, compounding daily.
             </p>
             <button
@@ -223,7 +224,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
               </p>
             </div>
           </div>
-          
+
           {/* 4 Avatar Commentators */}
           <div className="grid grid-cols-4 gap-2">
             {['Bull', 'Bear', 'Tech', 'Macro'].map((role, i) => (
@@ -348,7 +349,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
               </motion.div>
             ))}
           </div>
-          
+
           <div className="bg-black/40 border border-cyan-500/30 rounded-lg p-4 text-center">
             <div className="text-cyan-400 text-2xl md:text-3xl mb-1">183K+</div>
             <div className="text-white/60 text-xs leading-snug tracking-tight">Total Daily Views</div>
@@ -407,11 +408,10 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                 </div>
               </div>
               <p className="text-white/60 text-xs">{item.comment}</p>
-              <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[10px] ${
-                item.sentiment === 'question' 
-                  ? 'bg-purple-500/10 border border-purple-500/20 text-purple-400'
-                  : 'bg-green-500/10 border border-green-500/20 text-green-400'
-              }`}>
+              <div className={`mt-2 inline-block px-2 py-0.5 rounded text-[10px] ${item.sentiment === 'question'
+                ? 'bg-purple-500/10 border border-purple-500/20 text-purple-400'
+                : 'bg-green-500/10 border border-green-500/20 text-green-400'
+                }`}>
                 {item.sentiment}
               </div>
             </motion.div>
@@ -430,7 +430,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
       visual: (
         <div className="space-y-3">
           {[
-            { 
+            {
               original: 'What do you think about NVDA earnings?',
               reply: 'Great question! We\'ll cover NVDA earnings in tomorrow\'s episode. In the meantime, check out our analysis dashboard for real-time insights.',
               type: 'question-answer'
@@ -493,7 +493,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
               ))}
             </div>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -579,7 +579,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
               <BadgeCheck size={36} className="text-white" strokeWidth={2.5} />
             </div>
           </motion.div>
-          
+
           <div className="grid grid-cols-3 gap-2">
             {[
               { label: 'Verified Badge', value: '✓' },
@@ -746,14 +746,14 @@ function createExpandedJourneyNodes(): TimelineNode[] {
         const onNavigate = (page: string) => {
           window.dispatchEvent(new CustomEvent('navigate', { detail: { page } }));
         };
-        
+
         return (
           <div className="space-y-6 max-w-[600px] mx-auto">
             {/* Compact Loop Graphic */}
             <div className="relative h-48 flex items-center justify-center">
               {/* Circular path */}
-              <svg 
-                viewBox="0 0 200 200" 
+              <svg
+                viewBox="0 0 200 200"
                 className="w-full h-full max-w-[300px]"
               >
                 <defs>
@@ -763,7 +763,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                     <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.6" />
                   </linearGradient>
                 </defs>
-                
+
                 {/* Circle path */}
                 <circle
                   cx="100"
@@ -774,7 +774,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   strokeWidth="3"
                   strokeDasharray="8 4"
                 />
-                
+
                 {/* Animated flow particles */}
                 <motion.circle
                   cx="100"
@@ -833,7 +833,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   }}
                 />
               </svg>
-              
+
               {/* Center icon */}
               <motion.div
                 initial={{ scale: 0, rotate: -180 }}
@@ -846,7 +846,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   <Repeat size={32} className="text-white" strokeWidth={2.5} />
                 </div>
               </motion.div>
-              
+
               {/* Loop labels at cardinal points */}
               <motion.div
                 initial={{ opacity: 0 }}
@@ -859,7 +859,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   Watch
                 </div>
               </motion.div>
-              
+
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -871,7 +871,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   Join
                 </div>
               </motion.div>
-              
+
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -883,7 +883,7 @@ function createExpandedJourneyNodes(): TimelineNode[] {
                   Share
                 </div>
               </motion.div>
-              
+
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -932,4 +932,3 @@ function createExpandedJourneyNodes(): TimelineNode[] {
     }
   ];
 }
-export default VaultJourneyPage;

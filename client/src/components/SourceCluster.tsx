@@ -1,28 +1,81 @@
-import { Node } from "./Node";
-import { Database, FolderGit2, HardDrive } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from 'motion/react';
+import { MessageCircle, Hash, MessageSquare, Play } from 'lucide-react';
+import { Node } from './Node';
+import { useEffect, useRef, useState } from 'react';
 
-export function SourceCluster({ scrollProgress, chapterProgress }: { scrollProgress: number, chapterProgress: number }) {
+interface SourceClusterProps {
+  scrollProgress: number;
+  chapterProgress: number;
+}
+
+const sources = [
+  { name: 'Reddit', icon: MessageCircle, color: '#FF4500' },
+  { name: 'X', icon: Hash, color: '#000000' },
+  { name: 'Discord', icon: MessageSquare, color: '#5865F2' },
+  { name: 'YouTube', icon: Play, color: '#FF0000' },
+];
+
+export function SourceCluster({ scrollProgress, chapterProgress }: SourceClusterProps) {
+  const [isFocused, setIsFocused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      const viewportCenter = window.innerHeight / 2;
+      const nodeCenter = rect.top + rect.height / 2;
+      const distanceFromCenter = Math.abs(nodeCenter - viewportCenter);
+      const threshold = window.innerHeight * 0.25;
+      setIsFocused(distanceFromCenter < threshold);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <Node position="center" className="mt-32">
-      <div className="flex flex-col items-center gap-8">
-        <motion.div 
-          className="relative"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
-        >
-          <div className="absolute inset-0 bg-cyan-500/20 blur-3xl rounded-full" />
-          <div className="grid grid-cols-2 gap-4 relative z-10">
-            {[Database, FolderGit2, HardDrive, Database].map((Icon, i) => (
-              <div key={i} className="w-20 h-20 glass-panel rounded-2xl flex items-center justify-center border-white/5">
-                <Icon className="text-white/60 w-8 h-8" strokeWidth={1} />
+    <Node scrollProgress={scrollProgress} chapterProgress={chapterProgress} position="center">
+      <div ref={ref} className="flex flex-col items-center gap-8">
+        <div className="text-white/60 tracking-wide text-sm">SOURCES</div>
+        <div className="grid grid-cols-2 gap-4">
+          {sources.map((source, index) => (
+            <motion.div
+              key={source.name}
+              className="relative bg-white/5 border border-white/10 rounded-2xl px-6 py-4 flex items-center gap-3 backdrop-blur-sm"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ 
+                opacity: isFocused ? 1 : 0.5,
+                y: 0,
+              }}
+              transition={{ 
+                delay: isFocused ? index * 0.1 : 0,
+                duration: 0.5,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              {/* Pulse animation */}
+              {isFocused && (
+                <motion.div
+                  className="absolute -right-2 -top-2 w-3 h-3 rounded-full bg-cyan-400"
+                  animate={{
+                    scale: [1, 1.5, 1],
+                    opacity: [1, 0.3, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    delay: index * 0.2,
+                  }}
+                />
+              )}
+              <div className="w-6 h-6 text-white/80 flex items-center justify-center">
+                <source.icon size={20} strokeWidth={1.5} />
               </div>
-            ))}
-          </div>
-        </motion.div>
-        <div className="text-center">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40 mb-2">Ingest Sources</h2>
-          <p className="text-white/40 font-mono">Raw Footage • Game Data • Audio Streams</p>
+              <span className="text-white/90 text-sm">{source.name}</span>
+            </motion.div>
+          ))}
         </div>
       </div>
     </Node>

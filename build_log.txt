@@ -1,0 +1,113 @@
+
+> rest-express@1.0.0 build
+> tsx script/build.ts
+
+building client...
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 74 modules transformed.
+✗ Build failed in 632ms
+[vite]: Rollup failed to resolve import "motion/react" from "/Users/ian/Downloads/Launch-Pad/client/src/components/SourceCluster.tsx".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`
+    at viteLog (/Users/ian/Downloads/Launch-Pad/node_modules/vite/dist/node/chunks/config.js:33634:57)
+    at <anonymous> (/Users/ian/Downloads/Launch-Pad/node_modules/vite/dist/node/chunks/config.js:33668:73)
+    at onwarn (/Users/ian/Downloads/Launch-Pad/node_modules/@vitejs/plugin-react/dist/index.js:90:7)
+    at <anonymous> (/Users/ian/Downloads/Launch-Pad/node_modules/vite/dist/node/chunks/config.js:33668:28)
+    at onRollupLog (/Users/ian/Downloads/Launch-Pad/node_modules/vite/dist/node/chunks/config.js:33663:63)
+    at onLog (/Users/ian/Downloads/Launch-Pad/node_modules/vite/dist/node/chunks/config.js:33466:4)
+    at <anonymous> (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:21004:32)
+    at Object.logger (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:22891:9)
+    at ModuleLoader.handleInvalidResolvedId (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:21635:26)
+    at <anonymous> (/Users/ian/Downloads/Launch-Pad/node_modules/rollup/dist/es/shared/node-entry.js:21593:26) {
+  watchFiles: [
+    '/Users/ian/Downloads/Launch-Pad/client/index.html',
+    '/Users/ian/Downloads/Launch-Pad/client/src/main.tsx',
+    '/Users/ian/Downloads/Launch-Pad/package.json',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/client.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/jsx-runtime.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/App.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/index.css',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/cjs/react-jsx-runtime.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/index.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/lib/queryClient.ts',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/index.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/TopNav.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/toaster.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/tooltip.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/context/AccessContext.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/not-found.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Apply.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Terms.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalHub.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/AccessGrant.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalEngine.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalSponsorship.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/PitchLanding.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalOnboarding.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/FAQ.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalTerms.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/InternalROI.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/VaultAccess.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/pages/Vault.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-dom/cjs/react-dom.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/query-core/build/modern/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/types.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseQueries.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useQueries.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useSuspenseQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/usePrefetchQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/queryOptions.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/infiniteQueryOptions.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/usePrefetchInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/HydrationBoundary.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/QueryErrorResetBoundary.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useMutationState.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useIsFetching.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useInfiniteQuery.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/isRestoring.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@tanstack/react-query/build/modern/useMutation.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/use-browser-location.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/wouter/esm/react-deps.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/regexparam/dist/index.mjs',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react/cjs/react.production.min.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/lib/utils.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/button.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/hooks/use-toast.ts',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@radix-ui/react-tooltip/dist/index.mjs',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/toast.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/utils.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/card.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ScrollytellingPage.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/engine.ts',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/framer-motion/dist/es/index.mjs',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/slider.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/journeys/funnel.ts',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/zod/index.js',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/lucide-react/dist/esm/lucide-react.js',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/input.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/react-hook-form/dist/index.esm.mjs',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/select.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/@hookform/resolvers/zod/dist/zod.mjs',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/textarea.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/form.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/illustrations/index.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/SourceCluster.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AIEngine.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/content/pitch/seronnDayradeLanding.ts',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ViralClips.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/PlatformCluster.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/TournamentJoin.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/GlobalAudience.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/Dashboard.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/ui/dialog.tsx',
+    '/Users/ian/Downloads/Launch-Pad/client/src/components/AutoEngagement.tsx',
+    '/Users/ian/Downloads/Launch-Pad/node_modules/scheduler/index.js'
+  ]
+}

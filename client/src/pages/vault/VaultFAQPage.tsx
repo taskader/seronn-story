@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   HelpCircle,
   ChevronRight,
   Shield,
@@ -132,7 +132,7 @@ export function VaultFAQPage() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -190,7 +190,7 @@ export function VaultFAQPage() {
       >
         {categories.map((category, catIndex) => {
           const categoryFaqs = faqs.filter(f => f.category === category);
-          
+
           return (
             <div key={category}>
               <motion.div
@@ -208,7 +208,7 @@ export function VaultFAQPage() {
                   const globalIndex = faqs.indexOf(faq);
                   const isOpen = openIndex === globalIndex;
                   const Icon = faq.icon;
-                  
+
                   return (
                     <motion.div
                       key={globalIndex}
@@ -216,9 +216,8 @@ export function VaultFAQPage() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5 + catIndex * 0.1 + faqIndex * 0.05 }}
-                      className={`bg-white/5 border ${
-                        isOpen ? 'border-cyan-500/30' : 'border-white/10'
-                      } rounded-xl overflow-hidden transition-colors`}
+                      className={`bg-white/5 border ${isOpen ? 'border-cyan-500/30' : 'border-white/10'
+                        } rounded-xl overflow-hidden transition-colors`}
                     >
                       {/* Question */}
                       <button
@@ -226,17 +225,15 @@ export function VaultFAQPage() {
                         className="w-full p-6 flex items-center gap-4 text-left hover:bg-white/[0.02] transition-colors"
                       >
                         {/* Icon */}
-                        <div className={`p-3 ${
-                          isOpen ? 'bg-cyan-500/20 border-cyan-500/30' : 'bg-white/5 border-white/10'
-                        } border rounded-lg flex-shrink-0 transition-colors`}>
+                        <div className={`p-3 ${isOpen ? 'bg-cyan-500/20 border-cyan-500/30' : 'bg-white/5 border-white/10'
+                          } border rounded-lg flex-shrink-0 transition-colors`}>
                           <Icon size={20} className={isOpen ? 'text-cyan-400' : 'text-white/60'} />
                         </div>
 
                         {/* Question text */}
                         <div className="flex-1">
-                          <div className={`${
-                            isOpen ? 'text-cyan-400' : 'text-white'
-                          } transition-colors`}>
+                          <div className={`${isOpen ? 'text-cyan-400' : 'text-white'
+                            } transition-colors`}>
                             {faq.question}
                           </div>
                         </div>
@@ -377,4 +374,3 @@ export function VaultFAQPage() {
     </div>
   );
 }
-export default VaultFAQPage;

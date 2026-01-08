@@ -1,12 +1,12 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import { 
-  Lock, 
-  Unlock, 
-  MessageSquare, 
-  UserPlus, 
-  Zap, 
-  User, 
+import { motion, AnimatePresence } from 'motion/react';
+import { useRef, useState, useEffect } from 'react';
+import {
+  Lock,
+  Unlock,
+  MessageSquare,
+  UserPlus,
+  Zap,
+  User,
   Image as ImageIcon,
   ShieldCheck,
   TrendingUp,
@@ -55,29 +55,44 @@ export function ConversionStates({
 }: ConversionStatesProps) {
   const [currentState, setCurrentState] = useState<ConversionState>(state);
   const [completedStates, setCompletedStates] = useState<ConversionState[]>([]);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (!autoProgress || isPaused) return;
+
     if (!autoProgress) {
       setCurrentState(state);
       return;
     }
 
     const states: ConversionState[] = ['browse', 'signup', 'verified', 'join'];
-    let currentIndex = 0;
+    let currentIndex = states.indexOf(currentState);
 
     const interval = setInterval(() => {
       currentIndex = (currentIndex + 1) % states.length;
       setCurrentState(states[currentIndex]);
-      
-      if (currentIndex > 0) {
-        setCompletedStates(states.slice(0, currentIndex));
-      } else {
-        setCompletedStates([]);
-      }
     }, progressInterval);
 
     return () => clearInterval(interval);
-  }, [autoProgress, progressInterval, state]);
+  }, [autoProgress, progressInterval, state, isPaused, currentState]);
+
+  // Update completed states based on current state
+  useEffect(() => {
+    const states: ConversionState[] = ['browse', 'signup', 'verified', 'join'];
+    const currentIndex = states.indexOf(currentState);
+    if (currentIndex > 0) {
+      setCompletedStates(states.slice(0, currentIndex));
+    } else {
+      setCompletedStates([]);
+    }
+  }, [currentState]);
+
+  const handleStateClick = (s: ConversionState) => {
+    setCurrentState(s);
+    setIsPaused(true);
+    // Resume auto-progress after 10s of inactivity
+    setTimeout(() => setIsPaused(false), 10000);
+  };
 
   if (showAllStates) {
     return (
@@ -93,42 +108,79 @@ export function ConversionStates({
   return (
     <div className="space-y-6">
       {/* Progress indicator */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-8 px-4">
         {(['browse', 'signup', 'verified', 'join'] as ConversionState[]).map((s, index) => (
-          <div key={s} className="flex items-center flex-1">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ 
-                scale: currentState === s ? 1.2 : 1,
-                backgroundColor: currentState === s 
-                  ? `var(--${theme}-500)` 
-                  : completedStates.includes(s)
-                  ? `var(--${theme}-600)`
-                  : 'rgba(255,255,255,0.1)'
-              }}
-              className={`w-3 h-3 rounded-full ${
-                currentState === s ? `bg-${theme}-500` : 
-                completedStates.includes(s) ? `bg-${theme}-600` : 
-                'bg-white/10'
-              }`}
-            />
+          <div key={s} className="flex items-center flex-1 last:flex-none relative h-10">
+            {/* Connecting Line */}
             {index < 3 && (
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: completedStates.includes(s) ? 1 : 0 }}
-                className={`flex-1 h-px bg-${theme}-500/40 origin-left mx-2`}
-              />
+              <div className="absolute left-[50%] top-1/2 w-full h-px bg-white/10 -z-10">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{
+                    scaleX: completedStates.includes(['browse', 'signup', 'verified', 'join'][index + 1] as ConversionState) ? 1 : 0
+                  }}
+                  style={{ originX: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className={`h-full bg-${theme}-500/50`}
+                />
+              </div>
             )}
+
+            <button
+              onClick={() => handleStateClick(s)}
+              className="relative w-full flex flex-col items-center justify-center group focus:outline-none"
+            >
+              <div className="relative">
+                {/* Active Indicator Ring */}
+                {currentState === s && (
+                  <motion.div
+                    layoutId="activeStateRing"
+                    className={`absolute -inset-2 rounded-full border border-${theme}-500/50 bg-${theme}-500/10`}
+                    transition={{ duration: 0.3 }}
+                  />
+                )}
+
+                <motion.div
+                  animate={{
+                    scale: currentState === s ? 1.1 : 1,
+                    backgroundColor: currentState === s || completedStates.includes(s)
+                      ? `var(--${theme}-500)`
+                      : 'rgba(255,255,255,0.1)'
+                  }}
+                  className={`w-3 h-3 rounded-full transition-colors duration-300 ${currentState === s ? `shadow-[0_0_10px_rgba(var(--${theme}-500),0.5)]` : ''
+                    }`}
+                />
+              </div>
+
+              {/* Label */}
+              <div className="absolute top-6 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                <motion.span
+                  animate={{
+                    color: currentState === s ? `var(--${theme}-400)` : 'rgba(255,255,255,0.4)',
+                    y: currentState === s ? 0 : 0
+                  }}
+                  className="text-[10px] uppercase tracking-wider font-medium"
+                >
+                  {s}
+                </motion.span>
+                {currentState === s && (
+                  <motion.div
+                    layoutId="activeStateUnderline"
+                    className={`h-0.5 w-full bg-${theme}-500/50 mt-0.5 rounded-full`}
+                  />
+                )}
+              </div>
+            </button>
           </div>
         ))}
       </div>
 
       {/* Active state */}
       <AnimatePresence mode="wait">
-        <StateCard 
+        <StateCard
           key={currentState}
-          state={currentState} 
-          theme={theme} 
+          state={currentState}
+          theme={theme}
           isActive={true}
         />
       </AnimatePresence>
@@ -160,6 +212,18 @@ function StateCard({ state, theme, isActive }: StateCardProps) {
 // ============================================================================
 
 function BrowseLocked({ theme, isActive }: { theme: string; isActive: boolean }) {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -176,9 +240,21 @@ function BrowseLocked({ theme, isActive }: { theme: string; isActive: boolean })
       </div>
 
       {/* Locked UI Card */}
-      <div className="relative bg-black/60 backdrop-blur-sm border border-white/10 rounded-2xl p-6 overflow-hidden">
+      <div
+        ref={containerRef}
+        onMouseMove={handleMouseMove}
+        className="relative bg-black/60 backdrop-blur-sm border border-white/10 rounded-2xl p-6 overflow-hidden group"
+      >
+        {/* Spotlight Effect */}
+        <div
+          className="absolute pointer-events-none -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+          style={{
+            background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,255,255,0.06), transparent 40%)`
+          }}
+        />
+
         {/* Mock content - tournament card */}
-        <div className="relative z-0">
+        <div className="relative z-0 opacity-50 grayscale-[0.5] transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-80">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-purple-500/30 flex items-center justify-center">
@@ -222,31 +298,28 @@ function BrowseLocked({ theme, isActive }: { theme: string; isActive: boolean })
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="absolute inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-10"
+              className="absolute inset-0 flex items-center justify-center z-20"
             >
               <motion.div
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                exit={{ scale: 0, rotate: 180 }}
-                transition={{ type: "spring", duration: 0.6 }}
-                className={`relative bg-gradient-to-br from-${theme}-500/20 to-${theme}-600/20 border border-${theme}-500/40 rounded-2xl p-8 text-center`}
+                whileHover={{ scale: 1.05 }}
+                className={`relative bg-black/80 backdrop-blur-md border border-${theme}-500/30 rounded-2xl p-8 text-center max-w-xs shadow-2xl`}
               >
                 <motion.div
                   animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className={`w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-${theme}-500 to-${theme}-600 flex items-center justify-center`}
+                  className={`w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-${theme}-500 to-${theme}-600 flex items-center justify-center border-4 border-black`}
                 >
                   <Lock size={28} className="text-white" />
                 </motion.div>
-                <div className="text-white mb-2">Sign Up to Unlock</div>
-                <div className="text-white/60 text-sm">Join to comment, follow, and compete</div>
-                
+                <div className="text-white mb-2 font-medium">Sign Up to Unlock</div>
+                <div className="text-white/60 text-sm mb-6">Join to comment, follow, and compete in daily tournaments</div>
+
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`mt-4 px-6 py-2 bg-gradient-to-r from-${theme}-500 to-${theme}-600 text-white rounded-lg shadow-lg shadow-${theme}-500/20`}
+                  className={`w-full px-6 py-2.5 bg-gradient-to-r from-${theme}-500 to-${theme}-600 text-white rounded-lg shadow-lg shadow-${theme}-500/25 font-medium text-sm`}
                 >
-                  Create Account
+                  Create Free Account
                 </motion.button>
               </motion.div>
             </motion.div>
@@ -315,7 +388,7 @@ function SignupUnlocks({ theme, isActive }: { theme: string; isActive: boolean }
                     key={unlock.id}
                     initial={{ scale: 0, y: 20, opacity: 0 }}
                     animate={{ scale: 1, y: 0, opacity: 1 }}
-                    transition={{ 
+                    transition={{
                       type: "spring",
                       stiffness: 300,
                       damping: 20,
@@ -438,7 +511,7 @@ function VerifiedUnlocks({ theme, isActive }: { theme: string; isActive: boolean
                 <motion.div
                   initial={{ scale: 0, rotate: -180, y: -50 }}
                   animate={{ scale: 1, rotate: 0, y: 0 }}
-                  transition={{ 
+                  transition={{
                     type: "spring",
                     stiffness: 200,
                     damping: 15,
@@ -470,7 +543,7 @@ function VerifiedUnlocks({ theme, isActive }: { theme: string; isActive: boolean
                   <motion.div
                     key={i}
                     initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
-                    animate={{ 
+                    animate={{
                       scale: [0, 1, 0],
                       opacity: [0, 1, 0],
                       x: Math.cos((i / 8) * Math.PI * 2) * 60,
@@ -551,6 +624,31 @@ function VerifiedUnlocks({ theme, isActive }: { theme: string; isActive: boolean
 function OneClickJoin({ theme, isActive }: { theme: string; isActive: boolean }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
+  const [particles, setParticles] = useState<{ id: number; x: number; y: number; color: string }[]>([]);
+
+  const confettiColors = [
+    `var(--${theme}-400)`,
+    `var(--${theme}-200)`,
+    '#ffffff',
+    '#fbbf24' // amber
+  ];
+
+  const explodeParticles = () => {
+    const newParticles = Array.from({ length: 20 }).map((_, i) => ({
+      id: Date.now() + i,
+      x: 0,
+      y: 0,
+      color: confettiColors[Math.floor(Math.random() * confettiColors.length)]
+    }));
+    setParticles(newParticles);
+    setTimeout(() => setParticles([]), 1000);
+  };
+
+  const handleTap = () => {
+    setIsPressed(true);
+    explodeParticles();
+    setTimeout(() => setIsPressed(false), 2000);
+  }
 
   return (
     <motion.div
@@ -578,7 +676,7 @@ function OneClickJoin({ theme, isActive }: { theme: string; isActive: boolean })
             <Trophy size={16} />
             <span>Daily Tournament Starting</span>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -597,12 +695,27 @@ function OneClickJoin({ theme, isActive }: { theme: string; isActive: boolean })
             transition={{ type: "spring", delay: 0.5 }}
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
-            onTapStart={() => setIsPressed(true)}
-            onTap={() => setTimeout(() => setIsPressed(false), 200)}
+            onTap={handleTap}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className={`relative px-12 py-5 bg-gradient-to-r from-${theme}-500 to-${theme}-600 text-white rounded-xl shadow-2xl shadow-${theme}-500/50 overflow-hidden group`}
+            className={`relative px-12 py-5 bg-gradient-to-r from-${theme}-500 to-${theme}-600 text-white rounded-xl shadow-2xl shadow-${theme}-500/50 overflow-visible group`}
           >
+            {/* Particles */}
+            {particles.map((p, i) => (
+              <motion.div
+                key={p.id}
+                initial={{ x: 0, y: 0, scale: 0 }}
+                animate={{
+                  x: (Math.random() - 0.5) * 300,
+                  y: (Math.random() - 0.5) * 300,
+                  scale: [1, 0],
+                  opacity: [1, 0]
+                }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="absolute left-1/2 top-1/2 w-2 h-2 rounded-full pointer-events-none"
+                style={{ backgroundColor: p.color }}
+              />
+            ))}
             {/* Animated background */}
             <motion.div
               animate={isHovered ? { x: [0, 100, 0] } : {}}
@@ -619,7 +732,7 @@ function OneClickJoin({ theme, isActive }: { theme: string; isActive: boolean })
 
             {/* Glow pulse */}
             <motion.div
-              animate={{ 
+              animate={{
                 scale: [1, 1.1, 1],
                 opacity: [0.5, 0.8, 0.5]
               }}

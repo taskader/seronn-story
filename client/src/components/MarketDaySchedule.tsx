@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Sun, Radio, Scissors, Share2, Moon, Clock } from 'lucide-react';
 
 interface ScheduleSegment {

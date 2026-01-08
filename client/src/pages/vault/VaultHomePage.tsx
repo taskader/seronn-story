@@ -1,12 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Unlock, ChevronRight, Map, DollarSign, Blocks, Trophy, Zap, Server, Target, Clock } from 'lucide-react';
 
-import { useLocation } from 'wouter';
-
-interface VaultHomePageProps {
-  isUnlocked?: boolean;
-  onNavigate?: (page: string) => void;
-}
+// interface removed
 
 const guidedPath = [
   {
@@ -75,39 +70,14 @@ const guidedPath = [
   }
 ];
 
-export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePageProps) {
-  const [, navigate] = useLocation();
-  
-  const handleNavigate = (pageId: string) => {
-    if (onNavigate) {
-      onNavigate(pageId);
-    } else {
-      const routeMap: Record<string, string> = {
-        'vault-journey': '/vault/journey',
-        'vault-operations': '/vault/operations',
-        'vault-economics': '/vault/economics',
-        'vault-content-factory': '/vault/content',
-        'vault-social-engine': '/vault/social',
-        'vault-live-tournaments': '/vault/tournament',
-        'vault-tech-architecture': '/vault/tech',
-        'vault-activation-plan': '/vault/activation',
-        'vault-activation': '/vault/activation',
-        'vault-player-cards': '/vault/identity',
-        'vault-roadmap': '/vault/activation',
-        'vault-metrics': '/vault/economics',
-        'vault-team': '/vault/tech',
-        'vault-legal': '/vault/faq',
-      };
-      navigate(routeMap[pageId] || '/vault');
-    }
-  };
+import { useVaultNavigation } from '@/hooks/useVaultNavigation';
 
-  if (!isUnlocked) {
-    return null;
-  }
+
+export function VaultHomePage() {
+  const { onNavigate } = useVaultNavigation();
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Welcome Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -193,14 +163,14 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
         <div className="space-y-4">
           {guidedPath.map((item, index) => {
             const Icon = item.icon;
-            
+
             return (
               <motion.button
                 key={item.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                onClick={() => handleNavigate(item.id)}
+                onClick={() => onNavigate(item.id)}
                 className="group w-full bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all"
               >
                 <div className="flex items-start gap-6">
@@ -218,7 +188,7 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
                       backgroundImage: 'linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px)',
                       backgroundSize: '12px 12px'
                     }} />
-                    
+
                     {/* Icon overlay */}
                     <div className="absolute inset-0 flex items-center justify-center">
                       <Icon size={32} className="text-cyan-400/40" strokeWidth={1.5} />
@@ -246,9 +216,9 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
 
                   {/* Arrow */}
                   <div className="flex-shrink-0 self-center">
-                    <ChevronRight 
-                      size={24} 
-                      className="text-white/40 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" 
+                    <ChevronRight
+                      size={24}
+                      className="text-white/40 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all"
                       strokeWidth={1.5}
                     />
                   </div>
@@ -273,7 +243,7 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
             Jump directly to any section you need
           </p>
         </div>
-        
+
         <div className="grid grid-cols-3 gap-4">
           {[
             { id: 'vault-player-cards', title: 'Player Cards', desc: 'Affiliate system' },
@@ -288,7 +258,7 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 1.5 + i * 0.05 }}
-              onClick={() => handleNavigate(page.id)}
+              onClick={() => onNavigate(page.id)}
               className="text-left p-4 bg-white/5 border border-white/10 rounded-lg hover:border-cyan-500/30 hover:bg-white/[0.07] transition-all"
             >
               <div className="text-white mb-1 text-sm">{page.title}</div>
@@ -300,5 +270,3 @@ export function VaultHomePage({ isUnlocked = true, onNavigate }: VaultHomePagePr
     </div>
   );
 }
-
-export default VaultHomePage;

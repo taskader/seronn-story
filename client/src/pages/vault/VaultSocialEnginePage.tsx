@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion';
-import { 
-  Send, 
-  MessageSquare, 
+import { motion } from 'motion/react';
+import {
+  Send,
+  MessageSquare,
   GitBranch,
-  Sparkles, 
+  Sparkles,
   Reply,
   MousePointerClick,
   Zap,
@@ -20,7 +20,7 @@ import { DistributionFanOut, ClipDistribution } from '@/components/narrative/Dis
 
 export function VaultSocialEnginePage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -33,7 +33,7 @@ export function VaultSocialEnginePage() {
         </div>
         <h1 className="text-white mb-4">Social Engine</h1>
         <p className="text-white/60 text-lg max-w-3xl">
-          The autonomous engagement loop: posts distribute to 8+ platforms, comments flow in, 
+          The autonomous engagement loop: posts distribute to 8+ platforms, comments flow in,
           AI triages and responds, clicks drive back to website. Zero manual moderation required.
         </p>
       </motion.div>
@@ -49,13 +49,13 @@ export function VaultSocialEnginePage() {
           <div className="text-cyan-400 text-xs tracking-wider mb-4">ENGAGEMENT LOOP</div>
           <h2 className="text-white mb-4">6 Autonomous Stages</h2>
           <p className="text-white/60 max-w-2xl mx-auto">
-            From content distribution to community engagement to website conversion, 
+            From content distribution to community engagement to website conversion,
             all running on autopilot with AI-powered moderation.
           </p>
         </motion.div>
 
-        <NarrativeTimeline 
-          nodes={createSocialEngineNodes()} 
+        <NarrativeTimeline
+          nodes={createSocialEngineNodes()}
           theme="purple"
         />
       </div>
@@ -219,30 +219,30 @@ function createSocialEngineNodes(): TimelineNode[] {
       visual: (
         <div className="space-y-3">
           {[
-            { 
-              platform: 'X', 
-              user: '@trader_mike', 
+            {
+              platform: 'X',
+              user: '@trader_mike',
               comment: 'What do you think about NVDA earnings?',
               sentiment: 'question',
               color: 'blue'
             },
-            { 
-              platform: 'YouTube', 
-              user: 'StockWatcher', 
+            {
+              platform: 'YouTube',
+              user: 'StockWatcher',
               comment: 'Love this analysis! Best content on YouTube 🔥',
               sentiment: 'positive',
               color: 'green'
             },
-            { 
-              platform: 'TikTok', 
-              user: '@market_bull', 
+            {
+              platform: 'TikTok',
+              user: '@market_bull',
               comment: 'Can you cover SPY tomorrow?',
               sentiment: 'request',
               color: 'purple'
             },
-            { 
-              platform: 'Reddit', 
-              user: 'u/DayTrader2024', 
+            {
+              platform: 'Reddit',
+              user: 'u/DayTrader2024',
               comment: 'This seems too good to be true... Is this all AI?',
               sentiment: 'skeptical',
               color: 'orange'
@@ -271,7 +271,7 @@ function createSocialEngineNodes(): TimelineNode[] {
               <p className="text-white/60 text-xs">{item.comment}</p>
             </motion.div>
           ))}
-          
+
           <div className="bg-purple-500/10 border border-purple-500/30 rounded-lg p-3 text-center">
             <div className="text-purple-400 text-lg mb-1">1,247</div>
             <div className="text-white/60 text-xs">Comments today</div>
@@ -308,7 +308,7 @@ function createSocialEngineNodes(): TimelineNode[] {
               <p className="text-white/80 text-sm mb-3">
                 "Is there a mobile app for this? I want to join tournaments on the go!"
               </p>
-              
+
               {/* AI Analysis */}
               <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-2 space-y-1">
                 <div className="flex items-center justify-between text-[10px]">
@@ -670,7 +670,7 @@ function createSocialEngineNodes(): TimelineNode[] {
                 <div className="text-white text-2xl">1,247</div>
                 <div className="text-white/40 text-[10px]">comments today</div>
               </div>
-              
+
               <div className="flex items-center justify-center">
                 <ArrowRight size={20} className="text-cyan-400" />
               </div>
@@ -702,4 +702,3 @@ function createSocialEngineNodes(): TimelineNode[] {
     }
   ];
 }
-export default VaultSocialEnginePage;

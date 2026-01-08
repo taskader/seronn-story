@@ -9,7 +9,7 @@ type Scenario = 'base' | 'viral';
  */
 export function VaultEconomicsPage() {
   const [scenario, setScenario] = useState<Scenario>('base');
-  
+
   // Calculator state
   const [dailyViewers, setDailyViewers] = useState(5000);
   const [conversionRate, setConversionRate] = useState(2);
@@ -59,7 +59,7 @@ export function VaultEconomicsPage() {
   const offsetPercentage = Math.min(Math.round((totalOffset / current.retainer) * 100), 100);
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Header */}
       <div>
         <h1 className="text-white text-4xl mb-3">Economics Model</h1>
@@ -73,21 +73,19 @@ export function VaultEconomicsPage() {
         <div className="inline-flex bg-white/5 border border-white/10 rounded-xl p-1.5">
           <button
             onClick={() => setScenario('base')}
-            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
-              scenario === 'base'
+            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${scenario === 'base'
                 ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-400'
                 : 'text-white/60 hover:text-white'
-            }`}
+              }`}
           >
             Base Case
           </button>
           <button
             onClick={() => setScenario('viral')}
-            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${
-              scenario === 'viral'
+            className={`px-6 py-3 rounded-lg text-sm font-medium transition-all ${scenario === 'viral'
                 ? 'bg-purple-500/20 border border-purple-400/50 text-purple-400'
                 : 'text-white/60 hover:text-white'
-            }`}
+              }`}
           >
             Viral Case
           </button>
@@ -95,17 +93,15 @@ export function VaultEconomicsPage() {
       </div>
 
       {/* Key Message */}
-      <div className={`bg-gradient-to-br ${
-        scenario === 'base' 
-          ? 'from-cyan-500/5 via-cyan-500/3 to-transparent border-cyan-400/30' 
+      <div className={`bg-gradient-to-br ${scenario === 'base'
+          ? 'from-cyan-500/5 via-cyan-500/3 to-transparent border-cyan-400/30'
           : 'from-purple-500/5 via-purple-500/3 to-transparent border-purple-400/30'
-      } border rounded-2xl p-8`}>
+        } border rounded-2xl p-8`}>
         <div className="flex items-start gap-4">
-          <div className={`w-12 h-12 rounded-xl border flex items-center justify-center flex-shrink-0 ${
-            scenario === 'base'
+          <div className={`w-12 h-12 rounded-xl border flex items-center justify-center flex-shrink-0 ${scenario === 'base'
               ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-400'
               : 'bg-purple-500/20 border-purple-400/50 text-purple-400'
-          }`}>
+            }`}>
             <TrendingUp size={24} />
           </div>
           <div>
@@ -148,17 +144,15 @@ export function VaultEconomicsPage() {
         </div>
 
         {/* Potential Offset */}
-        <div className={`border rounded-xl p-8 ${
-          scenario === 'base'
+        <div className={`border rounded-xl p-8 ${scenario === 'base'
             ? 'bg-cyan-500/5 border-cyan-400/30'
             : 'bg-purple-500/5 border-purple-400/30'
-        }`}>
+          }`}>
           <div className="flex items-start gap-3 mb-6">
-            <div className={`w-10 h-10 rounded-lg border flex items-center justify-center flex-shrink-0 ${
-              scenario === 'base'
+            <div className={`w-10 h-10 rounded-lg border flex items-center justify-center flex-shrink-0 ${scenario === 'base'
                 ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-400'
                 : 'bg-purple-500/20 border-purple-400/50 text-purple-400'
-            }`}>
+              }`}>
               <TrendingUp size={20} />
             </div>
             <div>
@@ -174,10 +168,9 @@ export function VaultEconomicsPage() {
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <div className="flex-1 bg-white/10 rounded h-2 relative overflow-hidden">
-                <div 
-                  className={`absolute inset-y-0 left-0 rounded transition-all duration-500 ${
-                    scenario === 'base' ? 'bg-cyan-400' : 'bg-purple-400'
-                  }`}
+                <div
+                  className={`absolute inset-y-0 left-0 rounded transition-all duration-500 ${scenario === 'base' ? 'bg-cyan-400' : 'bg-purple-400'
+                    }`}
                   style={{ width: `${offsetPercentage}%` }}
                 />
               </div>
@@ -199,11 +192,10 @@ export function VaultEconomicsPage() {
           {/* Sponsor Revenue */}
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${
-                scenario === 'base'
+              <div className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${scenario === 'base'
                   ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-400'
                   : 'bg-purple-500/20 border-purple-400/50 text-purple-400'
-              }`}>
+                }`}>
                 <span className="text-xs font-mono">1</span>
               </div>
               <div className="flex-1">
@@ -221,11 +213,10 @@ export function VaultEconomicsPage() {
           {/* Acquisition Revenue */}
           <div className="space-y-4">
             <div className="flex items-start gap-3">
-              <div className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${
-                scenario === 'base'
+              <div className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${scenario === 'base'
                   ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-400'
                   : 'bg-purple-500/20 border-purple-400/50 text-purple-400'
-              }`}>
+                }`}>
                 <span className="text-xs font-mono">2</span>
               </div>
               <div className="flex-1">
@@ -318,11 +309,10 @@ export function VaultEconomicsPage() {
           />
 
           {/* Result Display */}
-          <div className={`border rounded-xl p-4 ${
-            scenario === 'base'
+          <div className={`border rounded-xl p-4 ${scenario === 'base'
               ? 'bg-cyan-500/10 border-cyan-400/30'
               : 'bg-purple-500/10 border-purple-400/30'
-          }`}>
+            }`}>
             <div className="text-white/60 text-xs uppercase tracking-wider mb-2">Annual Offset</div>
             <div className={`text-2xl font-mono ${scenario === 'base' ? 'text-cyan-400' : 'text-purple-400'}`}>
               ${(totalOffset / 1000000).toFixed(2)}M
@@ -338,17 +328,17 @@ export function VaultEconomicsPage() {
           <Info size={20} className="text-white/40 flex-shrink-0 mt-0.5" />
           <div className="space-y-2 text-white/40 text-sm leading-relaxed">
             <p>
-              <strong className="text-white/60">Modeling Assumptions:</strong> These projections are illustrative only and depend on 
-              vertical-specific metrics, content performance, sponsor demand, and market conditions. Actual results will vary. 
+              <strong className="text-white/60">Modeling Assumptions:</strong> These projections are illustrative only and depend on
+              vertical-specific metrics, content performance, sponsor demand, and market conditions. Actual results will vary.
               This is not a guarantee of revenue or cost offset.
             </p>
             <p>
-              <strong className="text-white/60">Revenue Share:</strong> User acquisition revenue assumes 5% of Net Revenue per the 
-              commercial agreement. Sponsor inventory revenue assumes partner controls ad placement and monetization. 
+              <strong className="text-white/60">Revenue Share:</strong> User acquisition revenue assumes 5% of Net Revenue per the
+              commercial agreement. Sponsor inventory revenue assumes partner controls ad placement and monetization.
               Both streams require active sponsor relationships and consistent content quality.
             </p>
             <p>
-              <strong className="text-white/60">Conservative Approach:</strong> Base case uses deliberately conservative assumptions. 
+              <strong className="text-white/60">Conservative Approach:</strong> Base case uses deliberately conservative assumptions.
               Viral case models organic growth through tournament engagement and clip virality. Neither scenario guarantees performance.
             </p>
           </div>
@@ -383,7 +373,7 @@ function CalculatorInput({ label, value, onChange, min, max, step, format, color
           {format(value)}
         </span>
       </div>
-      
+
       {/* Slider */}
       <div className="relative">
         <input
@@ -395,15 +385,12 @@ function CalculatorInput({ label, value, onChange, min, max, step, format, color
           onChange={(e) => onChange(parseFloat(e.target.value))}
           className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer slider"
           style={{
-            background: `linear-gradient(to right, ${
-              color === 'cyan' ? 'rgb(34, 211, 238)' : 'rgb(192, 132, 252)'
-            } 0%, ${
-              color === 'cyan' ? 'rgb(34, 211, 238)' : 'rgb(192, 132, 252)'
-            } ${percentage}%, rgba(255, 255, 255, 0.1) ${percentage}%, rgba(255, 255, 255, 0.1) 100%)`
+            background: `linear-gradient(to right, ${color === 'cyan' ? 'rgb(34, 211, 238)' : 'rgb(192, 132, 252)'
+              } 0%, ${color === 'cyan' ? 'rgb(34, 211, 238)' : 'rgb(192, 132, 252)'
+              } ${percentage}%, rgba(255, 255, 255, 0.1) ${percentage}%, rgba(255, 255, 255, 0.1) 100%)`
           }}
         />
       </div>
     </div>
   );
 }
-export default VaultEconomicsPage;

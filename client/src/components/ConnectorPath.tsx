@@ -1,39 +1,96 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from 'motion/react';
 
 interface ConnectorPathProps {
-  scrollProgress: number; // Global scroll progress passed from parent
+  scrollProgress: number;
   startProgress: number;
   endProgress: number;
-  fromPosition?: "left" | "right" | "center";
-  toPosition?: "left" | "right" | "center";
+  fromPosition?: 'left' | 'center' | 'right';
+  toPosition?: 'left' | 'center' | 'right';
 }
 
 export function ConnectorPath({ 
+  scrollProgress, 
   startProgress, 
-  endProgress 
+  endProgress,
+  fromPosition = 'center',
+  toPosition = 'center',
 }: ConnectorPathProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+  // Calculate if this path should be visible and animating
+  const isActive = scrollProgress >= startProgress && scrollProgress <= endProgress;
+  const pathProgress = isActive 
+    ? Math.min(1, Math.max(0, (scrollProgress - startProgress) / (endProgress - startProgress)))
+    : scrollProgress > endProgress ? 1 : 0;
 
-  const pathLength = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
+  // Calculate positions for curved path
+  const startX = fromPosition === 'left' ? 100 : fromPosition === 'right' ? 300 : 200;
+  const endX = toPosition === 'left' ? 100 : toPosition === 'right' ? 300 : 200;
 
   return (
-    <div ref={containerRef} className="absolute left-1/2 -translate-x-1/2 w-px h-64 -mt-32 -mb-32 z-0 pointer-events-none flex justify-center">
-      <div className="w-px h-full bg-white/5 relative overflow-hidden">
-        <motion.div 
-          className="absolute top-0 left-0 w-full bg-gradient-to-b from-transparent via-cyan-400 to-transparent"
-          style={{ 
-            height: "50%",
-            top: useTransform(scrollYProgress, [0, 1], ["-50%", "150%"]),
-            opacity
+    <div className="relative h-32 flex items-center justify-center -my-40 pointer-events-none">
+      <svg width="400" height="120" className="absolute">
+        <defs>
+          <linearGradient id="pathGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="rgba(0, 200, 255, 0.6)" />
+            <stop offset="100%" stopColor="rgba(0, 200, 255, 0.2)" />
+          </linearGradient>
+          
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Main path */}
+        <motion.path
+          d={`M ${startX} 20 Q ${(startX + endX) / 2} 60, ${endX} 100`}
+          fill="none"
+          stroke="url(#pathGradient)"
+          strokeWidth="2"
+          strokeDasharray="8 4"
+          initial={{ pathLength: 0, opacity: 0 }}
+          animate={{ 
+            pathLength: pathProgress,
+            opacity: isActive ? 0.6 : 0.3,
+          }}
+          transition={{
+            pathLength: { duration: 0.5, ease: 'easeInOut' },
+            opacity: { duration: 0.3 },
           }}
         />
-      </div>
+
+        {/* Arrow head */}
+        {pathProgress > 0.9 && (
+          <motion.polygon
+            points={`${endX},100 ${endX - 6},94 ${endX + 6},94`}
+            fill="rgba(0, 200, 255, 0.6)"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+          />
+        )}
+
+        {/* Traveling pulse dot */}
+        {isActive && pathProgress > 0 && (
+          <motion.circle
+            r="5"
+            fill="#00C8FF"
+            filter="url(#glow)"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            <animateMotion
+              dur="0s"
+              fill="freeze"
+              path={`M ${startX} 20 Q ${(startX + endX) / 2} 60, ${endX} 100`}
+              keyPoints={`${pathProgress};${pathProgress}`}
+              keyTimes="0;1"
+            />
+          </motion.circle>
+        )}
+      </svg>
     </div>
   );
 }

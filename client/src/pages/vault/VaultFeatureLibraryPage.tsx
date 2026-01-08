@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { 
+import {
   Search,
   X,
   Sparkles,
@@ -95,7 +95,7 @@ const features: Feature[] = [
     diagram: 'progression',
     demoType: 'counter'
   },
-  
+
   // Social
   {
     id: 'multi-platform',
@@ -137,7 +137,7 @@ const features: Feature[] = [
     diagram: 'progression',
     demoType: 'interaction'
   },
-  
+
   // Conversion
   {
     id: 'browse-mode',
@@ -179,7 +179,7 @@ const features: Feature[] = [
     diagram: 'progression',
     demoType: 'animation'
   },
-  
+
   // Tournaments
   {
     id: 'live-leaderboard',
@@ -221,7 +221,7 @@ const features: Feature[] = [
     diagram: 'stack',
     demoType: 'before-after'
   },
-  
+
   // Rewards
   {
     id: 'points-economy',
@@ -263,7 +263,7 @@ const features: Feature[] = [
     diagram: 'cycle',
     demoType: 'interaction'
   },
-  
+
   // Identity
   {
     id: 'avatar-vectorization',
@@ -305,7 +305,7 @@ const features: Feature[] = [
     diagram: 'pipeline',
     demoType: 'animation'
   },
-  
+
   // Tech
   {
     id: 'real-time-db',
@@ -360,7 +360,7 @@ export function VaultFeatureLibraryPage() {
   const filteredFeatures = features.filter(feature => {
     const matchesCategory = selectedCategory === 'all' || feature.category === selectedCategory;
     const matchesSearch = feature.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         feature.outcome.toLowerCase().includes(searchQuery.toLowerCase());
+      feature.outcome.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -391,7 +391,7 @@ export function VaultFeatureLibraryPage() {
             ))}
           </div>
         );
-      
+
       case 'flowchart':
         return (
           <div className="flex flex-col items-center gap-3">
@@ -417,7 +417,7 @@ export function VaultFeatureLibraryPage() {
             ))}
           </div>
         );
-      
+
       case 'network':
         return (
           <div className="relative w-full h-48">
@@ -443,7 +443,7 @@ export function VaultFeatureLibraryPage() {
             })}
           </div>
         );
-      
+
       case 'progression':
         return (
           <div className="flex items-end gap-2">
@@ -459,7 +459,7 @@ export function VaultFeatureLibraryPage() {
             ))}
           </div>
         );
-      
+
       case 'cycle':
         return (
           <div className="relative w-full h-48">
@@ -495,7 +495,7 @@ export function VaultFeatureLibraryPage() {
             })}
           </div>
         );
-      
+
       case 'stack':
         return (
           <div className="space-y-2">
@@ -513,7 +513,7 @@ export function VaultFeatureLibraryPage() {
             ))}
           </div>
         );
-      
+
       default:
         return null;
     }
@@ -536,7 +536,7 @@ export function VaultFeatureLibraryPage() {
             </motion.div>
           </div>
         );
-      
+
       case 'interaction':
         return (
           <div className="bg-black/40 border border-white/10 rounded-lg p-6">
@@ -558,7 +558,7 @@ export function VaultFeatureLibraryPage() {
             )}
           </div>
         );
-      
+
       case 'before-after':
         return (
           <div className="grid grid-cols-2 gap-3">
@@ -576,14 +576,14 @@ export function VaultFeatureLibraryPage() {
             </div>
           </div>
         );
-      
+
       case 'counter':
         return (
           <div className="bg-black/40 border border-white/10 rounded-lg p-8 text-center">
             <motion.div
               className="text-cyan-400 text-5xl mb-2"
-              animate={{ 
-                opacity: demoActive ? [1, 0.5, 1] : 1 
+              animate={{
+                opacity: demoActive ? [1, 0.5, 1] : 1
               }}
               transition={{ duration: 0.5, repeat: demoActive ? Infinity : 0 }}
             >
@@ -592,14 +592,14 @@ export function VaultFeatureLibraryPage() {
             <div className="text-white/60 text-sm">Live Count</div>
           </div>
         );
-      
+
       default:
         return null;
     }
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -648,16 +648,15 @@ export function VaultFeatureLibraryPage() {
           {categories.map((cat) => {
             const Icon = cat.icon;
             const isActive = selectedCategory === cat.id;
-            
+
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-2 ${
-                  isActive
+                className={`px-4 py-2 rounded-lg border transition-colors flex items-center gap-2 ${isActive
                     ? 'bg-cyan-500/20 border-cyan-500/30 text-cyan-400'
                     : 'bg-white/5 border-white/10 text-white/60 hover:border-white/20'
-                }`}
+                  }`}
               >
                 <Icon size={16} />
                 <span className="text-sm">{cat.label}</span>
@@ -682,7 +681,7 @@ export function VaultFeatureLibraryPage() {
       >
         {filteredFeatures.map((feature, index) => {
           const Icon = feature.icon;
-          
+
           return (
             <motion.button
               key={feature.id}
@@ -839,4 +838,3 @@ export function VaultFeatureLibraryPage() {
     </div>
   );
 }
-export default VaultFeatureLibraryPage;

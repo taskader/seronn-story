@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Eye, Lock, UserPlus, BadgeCheck, Trophy, Bell, Share2, Award, TrendingUp, MessageSquare, Zap, User, ImageIcon, CheckCircle2, Sparkles } from 'lucide-react';
 import { NarrativeTimeline, TimelineNode } from '@/components/narrative/NarrativeTimeline';
 import { ConversionStates } from '@/components/narrative/ConversionStates';
@@ -8,7 +8,7 @@ import { useState } from 'react';
 
 export function VaultWebsiteConversionPage() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 py-8">
       {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -21,7 +21,7 @@ export function VaultWebsiteConversionPage() {
         </div>
         <h1 className="text-white mb-4">Website Conversion</h1>
         <p className="text-white/60 text-lg max-w-3xl">
-          The zero-friction journey from first visit to active player. Progressive unlocks, 
+          The zero-friction journey from first visit to active player. Progressive unlocks,
           instant gratification, and viral sharing mechanics drive conversion and retention.
         </p>
       </motion.div>
@@ -37,13 +37,13 @@ export function VaultWebsiteConversionPage() {
           <div className="text-cyan-400 text-xs tracking-wider mb-4">CONVERSION JOURNEY</div>
           <h2 className="text-white mb-4">6 Progressive Stages</h2>
           <p className="text-white/60 max-w-2xl mx-auto">
-            From anonymous viewer to verified player with built-in viral sharing. 
+            From anonymous viewer to verified player with built-in viral sharing.
             Each unlock feels like progress, each share earns rewards.
           </p>
         </motion.div>
 
-        <NarrativeTimeline 
-          nodes={createConversionNodes()} 
+        <NarrativeTimeline
+          nodes={createConversionNodes()}
           theme="cyan"
         />
       </div>
@@ -81,7 +81,7 @@ export function VaultWebsiteConversionPage() {
               <div className="text-white/60 text-xs mb-2">{stat.stage}</div>
               <div className={`text-${stat.color}-400 text-2xl mb-1`}>{stat.rate}</div>
               <div className="text-white/40 text-xs">{stat.count} visitors</div>
-              
+
               {/* Flow arrow */}
               {i < 4 && (
                 <div className="absolute -right-2 top-1/2 -translate-y-1/2 text-white/20">
@@ -205,7 +205,7 @@ function createConversionNodes(): TimelineNode[] {
               ))}
             </div>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -272,7 +272,7 @@ function createConversionNodes(): TimelineNode[] {
                     <Icon size={14} className="text-cyan-400" />
                   </div>
                   <div className="text-white/80 text-[10px]">{item.label}</div>
-                  
+
                   {/* Checkmark */}
                   <motion.div
                     initial={{ scale: 0 }}
@@ -332,7 +332,7 @@ function createConversionNodes(): TimelineNode[] {
               <BadgeCheck size={36} className="text-white" strokeWidth={2.5} />
             </div>
           </motion.div>
-          
+
           <div className="grid grid-cols-3 gap-2">
             {[
               { label: 'Verified Badge', value: '✓', delay: 0 },
@@ -421,7 +421,7 @@ function createConversionNodes(): TimelineNode[] {
 
             {/* Glow pulse */}
             <motion.div
-              animate={{ 
+              animate={{
                 scale: [1, 1.1, 1],
                 opacity: [0.5, 0.8, 0.5]
               }}
@@ -495,9 +495,8 @@ function BellShareMicroDemo() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className={`w-2 h-2 rounded-full ${
-                i <= sharesUsed + 1 ? 'bg-cyan-400' : 'bg-white/20'
-              }`}
+              className={`w-2 h-2 rounded-full ${i <= sharesUsed + 1 ? 'bg-cyan-400' : 'bg-white/20'
+                }`}
             />
           ))}
           <span className="text-white/40 text-[10px] ml-1">{sharesUsed}/3 today</span>
@@ -532,7 +531,7 @@ function BellShareMicroDemo() {
               <Sparkles size={16} className="text-purple-400" />
               <span className="text-purple-400 text-xs tracking-wider">SHAREABLE MOMENT</span>
             </div>
-            
+
             <div className="text-white mb-2">Share this prediction!</div>
             <div className="text-white/60 text-sm mb-4">
               You just nailed a +12% call on TSLA. Share your win with your followers!
@@ -558,7 +557,7 @@ function BellShareMicroDemo() {
         >
           <div className="bg-black/40 border border-white/10 rounded-xl p-4">
             <div className="text-white/60 text-xs mb-3">Preview Post</div>
-            
+
             {/* Generated post */}
             <div className="bg-white/5 border border-white/10 rounded-lg p-3 mb-3">
               <div className="text-white/80 text-sm mb-2">
@@ -631,7 +630,7 @@ function BellShareMicroDemo() {
             <motion.div
               key={i}
               initial={{ scale: 0, opacity: 0, x: 0, y: 0 }}
-              animate={{ 
+              animate={{
                 scale: [0, 1, 0],
                 opacity: [0, 1, 0],
                 x: Math.cos((i / 8) * Math.PI * 2) * 60,
@@ -690,4 +689,3 @@ function BellShareMicroDemo() {
     </div>
   );
 }
-export default VaultWebsiteConversionPage;

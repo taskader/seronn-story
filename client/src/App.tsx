@@ -5,6 +5,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TopNav } from "@/components/TopNav";
+import ScrollToTop from "@/components/ScrollToTop";
 import { AccessProvider, ProtectedRoute } from "@/context/AccessContext";
 import NotFound from "@/pages/not-found";
 import PitchLanding from "@/pages/PitchLanding";
@@ -19,13 +20,14 @@ import InternalSponsorship from "@/pages/InternalSponsorship";
 import InternalROI from "@/pages/InternalROI";
 import InternalTerms from "@/pages/InternalTerms";
 import VaultAccess from "@/pages/VaultAccess";
-import { 
-  VaultHome, 
-  VaultOperations, 
-  VaultEconomics, 
-  VaultContent, 
-  VaultSocial, 
-  VaultTournament, 
+import {
+  VaultHome, // Force HMR
+  VaultLayout,
+  VaultOperations,
+  VaultEconomics,
+  VaultContent,
+  VaultSocial,
+  VaultTournament,
   VaultJourney,
   VaultConversion,
   VaultRewards,
@@ -39,9 +41,9 @@ import {
 
 function VaultGuard({ children }: { children: React.ReactNode }) {
   const [, navigate] = useLocation();
-  
+
   const hasAccess = typeof window !== 'undefined' && localStorage.getItem('vaultAccess') === 'true';
-  
+
   useEffect(() => {
     if (!hasAccess) {
       navigate('/vault-access');
@@ -68,53 +70,53 @@ function Router() {
       <Route path="/apply" component={Apply} />
       <Route path="/access/:token" component={AccessGrant} />
       <Route path="/vault-access" component={VaultAccess} />
-      
+
       <Route path="/vault">
-        <VaultGuard><VaultHome /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="home"><VaultHome /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/journey">
-        <VaultGuard><VaultJourney /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="journey" fullWidth={true}><VaultJourney /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/operations">
-        <VaultGuard><VaultOperations /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="operations"><VaultOperations /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/content">
-        <VaultGuard><VaultContent /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="content"><VaultContent /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/social">
-        <VaultGuard><VaultSocial /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="social"><VaultSocial /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/conversion">
-        <VaultGuard><VaultConversion /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="conversion"><VaultConversion /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/tournament">
-        <VaultGuard><VaultTournament /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="tournament"><VaultTournament /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/rewards">
-        <VaultGuard><VaultRewards /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="rewards"><VaultRewards /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/identity">
-        <VaultGuard><VaultIdentity /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="identity"><VaultIdentity /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/economics">
-        <VaultGuard><VaultEconomics /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="economics"><VaultEconomics /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/tech">
-        <VaultGuard><VaultTech /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="tech"><VaultTech /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/activation">
-        <VaultGuard><VaultActivation /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="activation"><VaultActivation /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/features">
-        <VaultGuard><VaultFeatures /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="features"><VaultFeatures /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/components">
-        <VaultGuard><VaultComponents /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="components"><VaultComponents /></VaultLayout></VaultGuard>
       </Route>
       <Route path="/vault/faq">
-        <VaultGuard><VaultFAQ /></VaultGuard>
+        <VaultGuard><VaultLayout currentSection="faq"><VaultFAQ /></VaultLayout></VaultGuard>
       </Route>
-      
+
       <Route path="/internal">
         <ProtectedRoute><InternalHub /></ProtectedRoute>
       </Route>
@@ -133,7 +135,7 @@ function Router() {
       <Route path="/internal/terms">
         <ProtectedRoute><InternalTerms /></ProtectedRoute>
       </Route>
-      
+
       <Route component={NotFound} />
     </Switch>
   );
@@ -145,6 +147,7 @@ function App() {
       <TooltipProvider>
         <AccessProvider>
           <TopNav />
+          <ScrollToTop />
           <Router />
           <Toaster />
         </AccessProvider>

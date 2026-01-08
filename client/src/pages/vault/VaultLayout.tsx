@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
-import { 
-  ChevronLeft, 
+import {
+  ChevronLeft,
   Home,
   Map,
   Clock,
@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-type VaultSection = 
+type VaultSection =
   | "home"
   | "journey"
   | "operations"
@@ -64,7 +64,7 @@ const sections = [
 
 export default function VaultLayout({ currentSection, children, fullWidth = false }: VaultLayoutProps) {
   const [location] = useLocation();
-  
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-black via-slate-950 to-black">
       <div className="flex">
@@ -75,21 +75,20 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
             </div>
             <span className="text-white font-display font-semibold">Partner Vault</span>
           </div>
-          
+
           <nav className="space-y-1">
             {sections.map((section) => {
               const Icon = section.icon;
-              const isActive = currentSection === section.id || 
+              const isActive = currentSection === section.id ||
                 (section.id === "home" && location === "/vault");
-              
+
               return (
                 <Link key={section.id} href={section.route}>
                   <div
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all cursor-pointer ${
-                      isActive
+                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all cursor-pointer ${isActive
                         ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
                         : "text-white/60 hover:text-white hover:bg-white/5"
-                    }`}
+                      }`}
                     data-testid={`nav-vault-${section.id}`}
                   >
                     <Icon className="w-4 h-4 flex-shrink-0" />
@@ -99,7 +98,7 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
               );
             })}
           </nav>
-          
+
           <div className="mt-8 pt-6 border-t border-white/10">
             <Link href="/">
               <Button variant="ghost" size="sm" className="w-full justify-start text-white/40 hover:text-white" data-testid="link-back-landing">
@@ -116,15 +115,14 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
               const Icon = section.icon;
               const isActive = currentSection === section.id ||
                 (section.id === "home" && location === "/vault");
-              
+
               return (
                 <Link key={section.id} href={section.route}>
                   <div
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
-                      isActive
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg whitespace-nowrap transition-all cursor-pointer ${isActive
                         ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
                         : "text-white/60 hover:text-white"
-                    }`}
+                      }`}
                   >
                     <Icon className="w-4 h-4" />
                     <span className="text-xs">{section.label}</span>
@@ -140,7 +138,7 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
-            className={fullWidth ? '' : 'max-w-4xl mx-auto'}
+            className={fullWidth ? '' : 'max-w-7xl mx-auto'}
           >
             {children}
           </motion.div>
