@@ -2,29 +2,41 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { 
   ChevronLeft, 
-  Map, 
-  Clock, 
-  DollarSign, 
-  Video, 
-  Zap, 
-  Trophy, 
-  Users, 
-  FileText,
-  LayoutGrid,
+  Home,
+  Map,
+  Clock,
+  Factory,
+  Share2,
+  Globe,
+  Trophy,
+  Repeat,
+  Shirt,
+  DollarSign,
+  Code,
+  CheckCircle2,
+  Layers,
+  Package,
+  HelpCircle,
   Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type VaultSection = 
   | "home"
-  | "ecosystem"
+  | "journey"
   | "operations"
-  | "economics"
   | "content"
   | "social"
+  | "conversion"
   | "tournament"
-  | "community"
-  | "terms";
+  | "rewards"
+  | "identity"
+  | "economics"
+  | "tech"
+  | "activation"
+  | "features"
+  | "components"
+  | "faq";
 
 interface VaultLayoutProps {
   currentSection: VaultSection;
@@ -33,15 +45,21 @@ interface VaultLayoutProps {
 }
 
 const sections = [
-  { id: "home", label: "Dashboard", icon: LayoutGrid, route: "/vault" },
-  { id: "ecosystem", label: "Ecosystem", icon: Map, route: "/vault/ecosystem" },
-  { id: "operations", label: "Operations", icon: Clock, route: "/vault/operations" },
+  { id: "home", label: "Vault Home", icon: Home, route: "/vault" },
+  { id: "journey", label: "The Journey", icon: Map, route: "/vault/journey" },
+  { id: "operations", label: "Daily Operations", icon: Clock, route: "/vault/operations" },
+  { id: "content", label: "Content Factory", icon: Factory, route: "/vault/content" },
+  { id: "social", label: "Social Engine", icon: Share2, route: "/vault/social" },
+  { id: "conversion", label: "Website Conversion", icon: Globe, route: "/vault/conversion" },
+  { id: "tournament", label: "Live Tournaments", icon: Trophy, route: "/vault/tournament" },
+  { id: "rewards", label: "Rewards & Growth", icon: Repeat, route: "/vault/rewards" },
+  { id: "identity", label: "Identity & Merch", icon: Shirt, route: "/vault/identity" },
   { id: "economics", label: "Economics", icon: DollarSign, route: "/vault/economics" },
-  { id: "content", label: "Content Factory", icon: Video, route: "/vault/content" },
-  { id: "social", label: "Distribution", icon: Zap, route: "/vault/social" },
-  { id: "tournament", label: "Tournaments", icon: Trophy, route: "/vault/tournament" },
-  { id: "community", label: "Community", icon: Users, route: "/vault/community" },
-  { id: "terms", label: "Deal Terms", icon: FileText, route: "/vault/deal-terms" }
+  { id: "tech", label: "Tech Architecture", icon: Code, route: "/vault/tech" },
+  { id: "activation", label: "Activation Plan", icon: CheckCircle2, route: "/vault/activation" },
+  { id: "features", label: "Feature Library", icon: Layers, route: "/vault/features" },
+  { id: "components", label: "Component Library", icon: Package, route: "/vault/components" },
+  { id: "faq", label: "FAQ", icon: HelpCircle, route: "/vault/faq" }
 ];
 
 export default function VaultLayout({ currentSection, children, fullWidth = false }: VaultLayoutProps) {
@@ -67,7 +85,7 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
               return (
                 <Link key={section.id} href={section.route}>
                   <div
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all cursor-pointer ${
+                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-all cursor-pointer ${
                       isActive
                         ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
                         : "text-white/60 hover:text-white hover:bg-white/5"
@@ -104,8 +122,8 @@ export default function VaultLayout({ currentSection, children, fullWidth = fals
                   <div
                     className={`flex items-center gap-2 px-3 py-2 rounded-lg whitespace-nowrap transition-all cursor-pointer ${
                       isActive
-                        ? "bg-cyan-500/10 text-cyan-400"
-                        : "text-white/60"
+                        ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                        : "text-white/60 hover:text-white"
                     }`}
                   >
                     <Icon className="w-4 h-4" />

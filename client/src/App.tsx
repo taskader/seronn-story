@@ -21,14 +21,11 @@ import InternalTerms from "@/pages/InternalTerms";
 import VaultAccess from "@/pages/VaultAccess";
 import { 
   VaultHome, 
-  VaultEcosystem, 
   VaultOperations, 
   VaultEconomics, 
   VaultContent, 
   VaultSocial, 
   VaultTournament, 
-  VaultCommunity, 
-  VaultDealTerms,
   VaultJourney,
   VaultConversion,
   VaultRewards,
@@ -75,14 +72,11 @@ function Router() {
       <Route path="/vault">
         <VaultGuard><VaultHome /></VaultGuard>
       </Route>
-      <Route path="/vault/ecosystem">
-        <VaultGuard><VaultEcosystem /></VaultGuard>
+      <Route path="/vault/journey">
+        <VaultGuard><VaultJourney /></VaultGuard>
       </Route>
       <Route path="/vault/operations">
         <VaultGuard><VaultOperations /></VaultGuard>
-      </Route>
-      <Route path="/vault/economics">
-        <VaultGuard><VaultEconomics /></VaultGuard>
       </Route>
       <Route path="/vault/content">
         <VaultGuard><VaultContent /></VaultGuard>
@@ -90,26 +84,20 @@ function Router() {
       <Route path="/vault/social">
         <VaultGuard><VaultSocial /></VaultGuard>
       </Route>
-      <Route path="/vault/tournament">
-        <VaultGuard><VaultTournament /></VaultGuard>
-      </Route>
-      <Route path="/vault/community">
-        <VaultGuard><VaultCommunity /></VaultGuard>
-      </Route>
-      <Route path="/vault/deal-terms">
-        <VaultGuard><VaultDealTerms /></VaultGuard>
-      </Route>
-      <Route path="/vault/journey">
-        <VaultGuard><VaultJourney /></VaultGuard>
-      </Route>
       <Route path="/vault/conversion">
         <VaultGuard><VaultConversion /></VaultGuard>
+      </Route>
+      <Route path="/vault/tournament">
+        <VaultGuard><VaultTournament /></VaultGuard>
       </Route>
       <Route path="/vault/rewards">
         <VaultGuard><VaultRewards /></VaultGuard>
       </Route>
       <Route path="/vault/identity">
         <VaultGuard><VaultIdentity /></VaultGuard>
+      </Route>
+      <Route path="/vault/economics">
+        <VaultGuard><VaultEconomics /></VaultGuard>
       </Route>
       <Route path="/vault/tech">
         <VaultGuard><VaultTech /></VaultGuard>
