@@ -40,7 +40,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Real-Time Leaderboards',
       shortSubtitle: 'Live Competition Tracking',
       narrationScript: 'Leaderboards update in real-time during market hours. Players see their ranking move, competitors rise and fall, and dramatic moments unfold live.',
-      componentId: 'trending',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Live Updates',
@@ -64,7 +64,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Division Progression',
       shortSubtitle: 'Skill-Based Advancement',
       narrationScript: 'Players advance between divisions based on tournament performance. Top performers in each division earn promotion. Skill earns advancement, not spending.',
-      componentId: 'star',
+      componentId: 'roiPillars',
       steps: [
         {
           headline: 'Performance-Based Promotion',
@@ -88,7 +88,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Tournament Formats',
       shortSubtitle: 'Variety & Flexibility',
       narrationScript: 'Multiple tournament formats keep competition fresh and accessible. Daily sessions, weekly championships, monthly leagues, and special events.',
-      componentId: 'layers',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Daily Tournaments',
@@ -118,7 +118,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Live Broadcasts',
       shortSubtitle: 'Tournament Coverage',
       narrationScript: 'Tournament action streams live on Twitch and YouTube. Virtual commentators provide play-by-play, player spotlights, and dramatic moment coverage.',
-      componentId: 'radio',
+      componentId: 'podcastStudio',
       steps: [
         {
           headline: 'Real-Time Commentary',
@@ -143,7 +143,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Rewards & Prizes',
       shortSubtitle: 'Performance Incentives',
       narrationScript: 'Tournament performance earns real rewards. Points, badges, prizes, and progression opportunities motivate engagement and create advocacy.',
-      componentId: 'award',
+      componentId: 'identityCard',
       steps: [
         {
           headline: 'Point Earnings',
@@ -173,7 +173,7 @@ export const tournamentJourney: JourneyData = {
       title: 'Expansion Potential',
       shortSubtitle: 'Beyond US Equities',
       narrationScript: 'The current beta focuses on US equities. The same system replicates to crypto, FX, commodities, and other asset classes as separate league instances.',
-      componentId: 'global',
+      componentId: 'accessGate',
       steps: [
         {
           headline: 'Current: US Equities',

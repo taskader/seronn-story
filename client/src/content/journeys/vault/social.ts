@@ -34,7 +34,7 @@ export const socialJourney: JourneyData = {
       title: 'YouTube Strategy',
       shortSubtitle: 'Long-Form & Shorts',
       narrationScript: 'YouTube receives both long-form shows and optimized Shorts. Full episodes build subscriber relationships, Shorts capture discovery traffic and funnel viewers to longer content.',
-      componentId: 'film',
+      componentId: 'podcastStudio',
       steps: [
         {
           headline: 'Full Episodes',
@@ -58,7 +58,7 @@ export const socialJourney: JourneyData = {
       title: 'TikTok & Instagram',
       shortSubtitle: 'Viral Short-Form',
       narrationScript: 'TikTok and Instagram Reels are the viral engines. Algorithm-optimized clips designed for discovery, trending sounds, and shareable moments that drive new audience acquisition.',
-      componentId: 'viral',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'TikTok Optimization',
@@ -88,7 +88,7 @@ export const socialJourney: JourneyData = {
       title: 'X (Twitter) Strategy',
       shortSubtitle: 'Trading Community Hub',
       narrationScript: 'X remains the center of trading conversation. Clips, threads, hot takes, and real-time engagement with Finance Twitter. Our AI knows how to engage without crossing lines.',
-      componentId: 'engagement',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Clip Distribution',
@@ -113,7 +113,7 @@ export const socialJourney: JourneyData = {
       title: 'Community Platforms',
       shortSubtitle: 'Reddit & Discord',
       narrationScript: 'Reddit and Discord serve different purposes than social feeds. Reddit for broader community engagement and discussion, Discord for real-time community building and player support.',
-      componentId: 'users',
+      componentId: 'identityCard',
       steps: [
         {
           headline: 'Reddit Presence',
@@ -138,7 +138,7 @@ export const socialJourney: JourneyData = {
       title: 'Live Streaming',
       shortSubtitle: 'Twitch & YouTube Live',
       narrationScript: 'Live tournament broadcasts stream on Twitch and YouTube. Real-time commentary, viewer interaction, and premium sponsorship inventory during peak engagement.',
-      componentId: 'radio',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Tournament Broadcasts',
@@ -164,7 +164,7 @@ export const socialJourney: JourneyData = {
       title: 'Automated Scheduling',
       shortSubtitle: 'Optimal Timing Per Platform',
       narrationScript: 'Content publishes at optimal times for each platform\'s algorithm and audience. Morning for YouTube, lunch for TikTok, market hours for Twitter. All automated, all optimized.',
-      componentId: 'zap',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Platform-Specific Timing',
@@ -188,7 +188,7 @@ export const socialJourney: JourneyData = {
       title: 'Engagement Responses',
       shortSubtitle: 'AI-Powered Community Interaction',
       narrationScript: 'AI monitors comments across all platforms and generates contextual responses. Every response drives traffic back to your tournament dashboard. Human approval before posting ensures brand safety.',
-      componentId: 'engagement',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Comment Monitoring',

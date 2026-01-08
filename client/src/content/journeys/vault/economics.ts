@@ -45,7 +45,7 @@ export const economicsJourney: JourneyData = {
       title: 'Dayrade Automation',
       shortSubtitle: 'Zero Dedicated Staff Required',
       narrationScript: 'Dayrade\'s autonomous pipeline replaces all these roles. No video editors. No social managers. No community staff. The AI does the work, humans provide oversight.',
-      componentId: 'ai',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Video Production',
@@ -78,7 +78,7 @@ export const economicsJourney: JourneyData = {
       title: 'Output Comparison',
       shortSubtitle: 'More Output, Less Cost',
       narrationScript: 'The comparison isn\'t just about cost savings. Dayrade produces more content, faster, with greater consistency than any human team could match.',
-      componentId: 'trending',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Content Volume',
@@ -111,7 +111,7 @@ export const economicsJourney: JourneyData = {
       title: 'ROI Calculation',
       shortSubtitle: 'Value Across All Pillars',
       narrationScript: 'Employee offset is just one pillar of value. Add sponsorship revenue, customer acquisition, brand amplification, and category ownership upside for total ROI.',
-      componentId: 'dashboard',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Employee Offset Value',
@@ -147,7 +147,7 @@ export const economicsJourney: JourneyData = {
       title: 'Infinite Scale Potential',
       shortSubtitle: 'No Marginal Headcount',
       narrationScript: 'The most powerful economic advantage: scaling without proportional cost. Double the tournaments, triple the content, expand to new languages, no new hires required.',
-      componentId: 'global',
+      componentId: 'accessGate',
       steps: [
         {
           headline: 'Content Scale',

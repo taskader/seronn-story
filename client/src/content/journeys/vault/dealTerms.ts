@@ -33,7 +33,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Mobilization Fee',
       shortSubtitle: 'One-Time Implementation',
       narrationScript: 'The mobilization fee covers implementation and setup. Branding integration, content templates, tournament configuration, and platform customization.',
-      componentId: 'zap',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Implementation Scope',
@@ -57,7 +57,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Monthly Operations',
       shortSubtitle: 'Ongoing Platform Costs',
       narrationScript: 'Monthly operations cover platform licensing, content production, distribution, community management, and technical infrastructure.',
-      componentId: 'layers',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Platform Licensing',
@@ -118,7 +118,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Sponsorship Model',
       shortSubtitle: '70/30 Revenue Share',
       narrationScript: 'Third-party sponsors can be brought in across all inventory. Partner receives 70% of sponsor revenue, Seronn receives 30%. Partner approval required for all sponsors.',
-      componentId: 'megaphone',
+      componentId: 'podcastStudio',
       steps: [
         {
           headline: 'Revenue Share',
@@ -143,7 +143,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Sponsorship Inventory',
       shortSubtitle: 'Where Sponsors Appear',
       narrationScript: 'Sponsorship inventory spans broadcast graphics, podcast segments, platform overlays, and social media. Multiple touchpoints across the entire ecosystem.',
-      componentId: 'platform',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Broadcast Graphics',
@@ -171,7 +171,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Buyout Option',
       shortSubtitle: 'Path to Ownership',
       narrationScript: 'Partners can acquire full platform ownership at 3-4x trailing twelve months revenue. Transition support, training, and full IP transfer included.',
-      componentId: 'crown',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Valuation Formula',
@@ -199,7 +199,7 @@ export const dealTermsJourney: JourneyData = {
       title: 'Summary Terms',
       shortSubtitle: 'What You\'re Getting',
       narrationScript: 'To summarize: exclusive partnership, autonomous content production, multi-platform distribution, tournament engagement, and customer acquisition. All with human oversight and buyout option.',
-      componentId: 'shield',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'Exclusive Partner Status',

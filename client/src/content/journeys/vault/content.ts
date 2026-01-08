@@ -29,7 +29,7 @@ export const contentJourney: JourneyData = {
       title: 'AI Commentary',
       shortSubtitle: 'Stage 2: Script Generation',
       narrationScript: 'Raw signals transform into show scripts. Our influencer commentator personas have consistent voices, styles, and entertainment value. AI writes the words, characters deliver the personality.',
-      componentId: 'ai',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Persona-Based Scripting',
@@ -55,7 +55,7 @@ export const contentJourney: JourneyData = {
       title: 'Full Episode Assembly',
       shortSubtitle: 'Stage 3: Video Production',
       narrationScript: 'Approved scripts flow into automated video production. Virtual commentators present, graphics overlay, sponsor placements appear, and full episodes emerge without manual editing.',
-      componentId: 'film',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'Virtual Commentator Rendering',
@@ -80,7 +80,7 @@ export const contentJourney: JourneyData = {
       title: 'Highlight Detection',
       shortSubtitle: 'Stage 4: Moment Identification',
       narrationScript: 'AI watches completed episodes and identifies the moments worth sharing. Dramatic trades, key insights, quotable lines, reaction-worthy content. The algorithm knows what goes viral.',
-      componentId: 'viral',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Engagement Prediction',
@@ -100,7 +100,7 @@ export const contentJourney: JourneyData = {
       title: 'Clip Extraction',
       shortSubtitle: 'Stage 5: Multi-Format Rendering',
       narrationScript: 'Marked highlights become platform-ready clips. Vertical for TikTok, square for Instagram, landscape for YouTube. 15 to 60 seconds optimized for each algorithm.',
-      componentId: 'viral',
+      componentId: 'identityCard',
       steps: [
         {
           headline: 'Multi-Aspect Rendering',
@@ -120,7 +120,7 @@ export const contentJourney: JourneyData = {
       title: 'Caption Generation',
       shortSubtitle: 'Stage 6: Copy & Hooks',
       narrationScript: 'Every clip needs captions, hashtags, and hooks. AI generates platform-specific copy that drives engagement and directs traffic.',
-      componentId: 'engagement',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Platform-Native Copy',
@@ -140,7 +140,7 @@ export const contentJourney: JourneyData = {
       title: 'Thumbnail Creation',
       shortSubtitle: 'Stage 7: Visual Hooks',
       narrationScript: 'Click-worthy thumbnails generated automatically. Text overlays, facial expressions, visual contrast designed for maximum click-through.',
-      componentId: 'film',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Attention-Grabbing Design',
@@ -160,7 +160,7 @@ export const contentJourney: JourneyData = {
       title: 'Quality Check',
       shortSubtitle: 'Stage 8: Human Approval',
       narrationScript: 'Before anything publishes, human review is available. Brand safety, accuracy, compliance all verified. AI proposes, humans approve.',
-      componentId: 'shield',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Editorial Review',

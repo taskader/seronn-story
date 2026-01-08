@@ -34,7 +34,7 @@ export const communityJourney: JourneyData = {
       title: 'Avatar Evolution',
       shortSubtitle: 'Growth Through Achievement',
       narrationScript: 'Avatars evolve with user achievement. Performance, engagement, and advocacy earn upgrades. Visual progression creates aspiration.',
-      componentId: 'trending',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Base Avatars',
@@ -82,7 +82,7 @@ export const communityJourney: JourneyData = {
       title: 'Badge System',
       shortSubtitle: 'Recognition & Status',
       narrationScript: 'Badges create visible status and aspiration. Verification badges, performance badges, and community badges all earned through action.',
-      componentId: 'award',
+      componentId: 'roiPillars',
       steps: [
         {
           headline: 'Identity Badges',
@@ -107,7 +107,7 @@ export const communityJourney: JourneyData = {
       title: 'Points Economy',
       shortSubtitle: 'Earn & Redeem',
       narrationScript: 'Reward points are the currency of engagement. Earned through performance, advocacy, and participation. Redeemable for entries, upgrades, and perks.',
-      componentId: 'gift',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Earning Points',
@@ -132,7 +132,7 @@ export const communityJourney: JourneyData = {
       title: 'Merch System',
       shortSubtitle: 'Physical Brand Presence',
       narrationScript: 'Users can redeem points to unlock merch designs featuring their Spirit Animal. They pay for materials and shipping, you get physical brand presence.',
-      componentId: 'gift',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'Design Unlocks',
@@ -156,7 +156,7 @@ export const communityJourney: JourneyData = {
       title: 'Viral Sharing',
       shortSubtitle: 'User-Generated Growth',
       narrationScript: 'Every achievement comes with shareable content. Tournament wins, badge unlocks, avatar upgrades all designed for social posting.',
-      componentId: 'viral',
+      componentId: 'accessGate',
       steps: [
         {
           headline: 'Achievement Graphics',
@@ -181,7 +181,7 @@ export const communityJourney: JourneyData = {
       title: 'Advocate Development',
       shortSubtitle: 'Users Become Ambassadors',
       narrationScript: 'The most engaged users become organic advocates. They create content, host watch parties, recruit friends, and champion your brand without compensation.',
-      componentId: 'megaphone',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Natural Advocacy',

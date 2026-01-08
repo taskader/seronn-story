@@ -33,7 +33,7 @@ export const operationsJourney: JourneyData = {
       title: 'Live Market Hours',
       shortSubtitle: '9:30 AM - 4:00 PM EST',
       narrationScript: 'During market hours, the engine runs at full capacity. Live broadcasts, real-time clip extraction, continuous social posting, tournament leaderboard updates, and human oversight for quality control.',
-      componentId: 'radio',
+      componentId: 'podcastStudio',
       steps: [
         {
           headline: 'Live Broadcast Production',
@@ -67,7 +67,7 @@ export const operationsJourney: JourneyData = {
       title: 'Post-Market Operations',
       shortSubtitle: '4:00 PM - 8:00 PM EST',
       narrationScript: 'After the close, highlight reels compile, post-match analysis shows generate, daily recaps distribute, and engagement responses prepare for overnight interaction.',
-      componentId: 'film',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'Highlight Reel Generation',
@@ -96,7 +96,7 @@ export const operationsJourney: JourneyData = {
       title: 'Overnight Operations',
       shortSubtitle: '8:00 PM - 6:00 AM EST',
       narrationScript: 'While you sleep, the system continues. Scheduled posts publish in optimal windows, comments are monitored and flagged, next-day assets generate, and analytics compile.',
-      componentId: 'zap',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Scheduled Social Posts',
@@ -125,7 +125,7 @@ export const operationsJourney: JourneyData = {
       title: 'Weekly Operations',
       shortSubtitle: 'Recurring Weekly Tasks',
       narrationScript: 'Beyond daily operations, weekly cycles manage podcast production, tournament progression, seasonal content, and performance optimization.',
-      componentId: 'layers',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'Podcast Production',
@@ -150,7 +150,7 @@ export const operationsJourney: JourneyData = {
       title: 'Human-in-the-Loop Gates',
       shortSubtitle: 'Quality & Compliance Controls',
       narrationScript: 'Throughout every operation, human approval gates ensure brand safety and quality. AI proposes, humans approve. Speed of automation with safety of human judgment.',
-      componentId: 'shield',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Content Approval',

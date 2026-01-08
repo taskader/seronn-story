@@ -35,7 +35,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'AI Analysis Engine',
       shortSubtitle: 'Intelligent Content Pipeline',
       narrationScript: 'Raw signals flow into our AI analysis engine. Here, market conversations transform into structured show scripts, commentary narratives, and content formats ready for production.',
-      componentId: 'ai',
+      componentId: 'podcastStudio',
       steps: [
         {
           headline: 'Script Generation',
@@ -62,7 +62,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Full Episode Production',
       shortSubtitle: 'Automated Show Assembly',
       narrationScript: 'Approved scripts flow into automated video production. Virtual commentators, graphics, overlays, and effects assembled without manual editing intervention.',
-      componentId: 'film',
+      componentId: 'complianceGate',
       steps: [
         {
           headline: 'Virtual Commentators',
@@ -87,7 +87,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Highlight Detection',
       shortSubtitle: 'Key Moment Identification',
       narrationScript: 'AI watches completed episodes and identifies shareable moments. Dramatic trades, key insights, quotable commentary, and reaction-worthy content flagged automatically.',
-      componentId: 'viral',
+      componentId: 'verificationGate',
       steps: [
         {
           headline: 'Moment Detection',
@@ -107,7 +107,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Clip Extraction',
       shortSubtitle: 'Platform-Optimized Shorts',
       narrationScript: 'Marked highlights become platform-ready clips. Vertical for TikTok and Reels, square for feeds, landscape for YouTube shorts. Each format optimized for its algorithm.',
-      componentId: 'viral',
+      componentId: 'oneClickOnboard',
       steps: [
         {
           headline: 'Multi-Format Rendering',
@@ -127,7 +127,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Multi-Platform Distribution',
       shortSubtitle: '10+ Simultaneous Channels',
       narrationScript: 'Ready content publishes simultaneously across ten or more platforms. YouTube, TikTok, Instagram, X, Facebook, Reddit, Discord, Twitch, Bluesky, Threads, and expanding.',
-      componentId: 'platform',
+      componentId: 'accessGate',
       steps: [
         {
           headline: 'Simultaneous Publishing',
@@ -154,7 +154,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Social Traffic Engine',
       shortSubtitle: 'Driving Platform Visits',
       narrationScript: 'Every piece of content includes calls-to-action driving viewers to the Dayrade platform. Comments, bio links, pinned posts, and stories all funnel traffic to your branded destination.',
-      componentId: 'engagement',
+      componentId: 'rewardsLoop',
       steps: [
         {
           headline: 'CTA Integration',
@@ -174,7 +174,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Landing Conversion',
       shortSubtitle: 'Viewer to User',
       narrationScript: 'Traffic lands on your branded Dayrade dashboard. Gamified onboarding, Spirit Animal avatar creation, and immediate engagement opportunities convert viewers into registered users.',
-      componentId: 'dashboard',
+      componentId: 'identityCard',
       steps: [
         {
           headline: 'Gamified Onboarding',
@@ -194,7 +194,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Tournament Entry',
       shortSubtitle: 'User to Player',
       narrationScript: 'Engaged users become tournament players. Real competition, real leaderboards, real prizes. This is where casual interest transforms into committed engagement.',
-      componentId: 'join',
+      componentId: 'leagueLadder',
       steps: [
         {
           headline: 'Tournament Access',
@@ -219,7 +219,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Rewards & Badges',
       shortSubtitle: 'Identity & Recognition',
       narrationScript: 'Players earn points, badges, and recognition. These create emotional investment and social proof that users share organically across their networks.',
-      componentId: 'award',
+      componentId: 'roiPillars',
       steps: [
         {
           headline: 'Badge System',
@@ -240,7 +240,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Identity Creation',
       shortSubtitle: 'Spirit Animal Personas',
       narrationScript: 'Users create Spirit Animal personas that reflect their trading style. These anthropomorphic avatars become personal brands users invest in emotionally.',
-      componentId: 'sparkles',
+      componentId: 'termsLock',
       steps: [
         {
           headline: 'Spirit Animal Selection',
@@ -264,7 +264,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Social Sharing',
       shortSubtitle: 'User-Generated Content',
       narrationScript: 'Users share achievements, badges, and player cards organically. Every share is free marketing that drives new viewers into the funnel.',
-      componentId: 'viral',
+      componentId: 'heroStadium',
       steps: [
         {
           headline: 'Achievement Sharing',
@@ -285,7 +285,7 @@ export const ecosystemJourney: JourneyData = {
       title: 'Advocate Loop',
       shortSubtitle: 'Self-Sustaining Growth',
       narrationScript: 'The most engaged users become brand advocates. They create content, invite friends, and drive growth without additional investment. The loop is complete.',
-      componentId: 'trending',
+      componentId: 'accessGate',
       steps: [
         {
           headline: 'User to Advocate',
