@@ -14,6 +14,19 @@ import { AutoEngagement } from '@/components/AutoEngagement';
 import { GlobalAudience } from '@/components/GlobalAudience';
 import { Dashboard } from '@/components/Dashboard';
 import { TournamentJoin } from '@/components/TournamentJoin';
+import { 
+  HeroStadium, 
+  ComplianceGate, 
+  PodcastStudio, 
+  IdentityCard, 
+  VerificationGate, 
+  OneClickOnboard, 
+  LeagueLadder, 
+  RewardsLoop, 
+  ROIPillars, 
+  TermsLock, 
+  AccessGate 
+} from '@/components/illustrations';
 import { JourneyData, JourneySection } from '@/content/journeys/types';
 import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award } from 'lucide-react';
 
@@ -27,6 +40,17 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
   global: GlobalAudience,
   dashboard: Dashboard,
   join: TournamentJoin,
+  heroStadium: HeroStadium,
+  complianceGate: ComplianceGate,
+  podcastStudio: PodcastStudio,
+  identityCard: IdentityCard,
+  verificationGate: VerificationGate,
+  oneClickOnboard: OneClickOnboard,
+  leagueLadder: LeagueLadder,
+  rewardsLoop: RewardsLoop,
+  roiPillars: ROIPillars,
+  termsLock: TermsLock,
+  accessGate: AccessGate,
 };
 
 const ICON_MAP: Record<string, { icon: React.ComponentType<any>; color: string }> = {

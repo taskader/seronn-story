@@ -11,8 +11,21 @@ import { Dashboard } from './Dashboard';
 import { TournamentJoin } from './TournamentJoin';
 import { SimpleNode } from './SimpleNode';
 import { ConnectorPath } from './ConnectorPath';
+import { 
+  HeroStadium, 
+  ComplianceGate, 
+  PodcastStudio, 
+  IdentityCard, 
+  VerificationGate, 
+  OneClickOnboard, 
+  LeagueLadder, 
+  RewardsLoop, 
+  ROIPillars, 
+  TermsLock, 
+  AccessGate 
+} from './illustrations';
 import { JourneySection } from '@/content/journeys/types';
-import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp } from 'lucide-react';
+import { Lock, Unlock, CheckCircle, Repeat, Users, Trophy, Zap, Target, Megaphone, Crown, Sparkles, TrendingUp, Layers, Radio, Gift, Shield, Star, Award } from 'lucide-react';
 
 export const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
   source: SourceCluster,
@@ -24,6 +37,17 @@ export const COMPONENT_REGISTRY: Record<string, React.ComponentType<any>> = {
   global: GlobalAudience,
   dashboard: Dashboard,
   join: TournamentJoin,
+  heroStadium: HeroStadium,
+  complianceGate: ComplianceGate,
+  podcastStudio: PodcastStudio,
+  identityCard: IdentityCard,
+  verificationGate: VerificationGate,
+  oneClickOnboard: OneClickOnboard,
+  leagueLadder: LeagueLadder,
+  rewardsLoop: RewardsLoop,
+  roiPillars: ROIPillars,
+  termsLock: TermsLock,
+  accessGate: AccessGate,
 };
 
 const ICON_MAP: Record<string, { icon: React.ComponentType<any>; color: string }> = {
@@ -38,6 +62,12 @@ const ICON_MAP: Record<string, { icon: React.ComponentType<any>; color: string }
   crown: { icon: Crown, color: 'text-yellow-500' },
   sparkles: { icon: Sparkles, color: 'text-pink-400' },
   trending: { icon: TrendingUp, color: 'text-green-400' },
+  layers: { icon: Layers, color: 'text-indigo-400' },
+  radio: { icon: Radio, color: 'text-cyan-400' },
+  gift: { icon: Gift, color: 'text-pink-400' },
+  shield: { icon: Shield, color: 'text-green-400' },
+  star: { icon: Star, color: 'text-yellow-400' },
+  award: { icon: Award, color: 'text-amber-400' },
   default: { icon: Repeat, color: 'text-white/60' },
 };
 
